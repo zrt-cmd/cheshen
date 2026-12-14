@@ -1,0 +1,21 @@
+# 国赛 物品抓取参数
+/**:
+  ros__parameters:
+    # 底盘靠近
+    vx_max: 0.10            # 径向逼近限速 (m/s)
+    radial_step_m: 0.05      # 每一步径向逼近距离 (m)（参考 brics _RADIAL_STEP_M）
+    max_approach: 3          # 靠近尝试次数上限（不可解 → 逼近；耗尽仍不可解 → 失败）
+
+    # 抓取
+    grasp_offset: [0.25, 0.0, 0.02, 3.14159]   # 兜底预设抓取点 [x,y,z,pitch]
+    max_grasp_height: 0.10    # 视觉 z 高于此视为异常 → 回落 grasp_offset[2]
+    empty_grasp_max: 2        # 空抓重做上限（夹爪完全闭合=没夹到）
+
+    # IK pitch 扫描（垂直 180°優先 → 下倾 145°）
+    grasp_pitch_start: [3.14159, 2.5307, 0.035]   # [start_rad, end_rad, step_rad]
+
+    # 检出重试
+    redetect_period: 0.5      # 靠近一步后重新 detect 的等待(s)
+
+    # 订阅入口
+    detected_topic: /explore/detected

@@ -1,0 +1,21 @@
+# Multimodal (image + text) inference request for RK3576 VLM (Qwen3.5-VL)
+#
+# Image source: pick one, priority image_path > image > use_latest_camera_frame
+string image_path                # absolute file path (e.g. /tmp/cube.jpg)
+sensor_msgs/Image image          # inline image (empty if unused)
+bool use_latest_camera_frame     # if true, use last frame cached from rgb topic
+
+# Prompt (no need to add "<image>" prefix; the node handles it)
+string prompt
+
+# Optional per-call system prompt override.
+# Empty string  -> keep the current chat template (loaded from config at startup)
+# Non-empty     -> rkllm_set_chat_template(handle, system_prompt, ...) before this call
+string system_prompt
+bool sticky_system_prompt        # if true, keep the new system prompt for later calls
+---
+bool success
+string answer                    # full assembled model reply
+float32 encode_ms                # image encoder (rknn) time
+float32 infer_ms                 # llm generate time
+string error                     # empty on success

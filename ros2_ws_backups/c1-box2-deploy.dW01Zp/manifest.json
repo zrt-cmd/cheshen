@@ -1,0 +1,47 @@
+{
+  "car1_brics_task/skills/warehouse_box.py": {
+    "before": null,
+    "after": "f03e60eda855d89c7e42a8b95b257c5e900acd29044bf708bddb66c81971e7d5",
+    "stage": "0.stage"
+  },
+  "car1_brics_task/skills/box_two_placement.py": {
+    "before": null,
+    "after": "143ba0531a7dc9276666105a98df43e0975ef48e26d08bb407b5788de63b1c28",
+    "stage": "1.stage"
+  },
+  "car1_brics_task/mission_context.py": {
+    "before": "bfa012ca8184fc257be7d063607e9a4370f436ea0d11bda90cd1f5a6b5a820ec",
+    "after": "4c4ab2dbf0d1b51b1c016b41eb794ddabfd32df8087af84481d8b52ab8440905",
+    "stage": "2.stage"
+  },
+  "car1_brics_task/states/mission_states.py": {
+    "before": "4bcb6231b601f4fe9c0068b7b4b89fda2ac4a50c1507d325b7d0eb3ea324fbcd",
+    "after": "f26a1e2985fdb65ac1989dd1157f669fefa7bf3720f43f0c24b03f178aba65b3",
+    "stage": "3.stage"
+  },
+  "config/waypoints.yaml": {
+    "before": "9eaaa77a8c934ba6e2875d55924023b7120f3f9f119c7278b0c35440e97ba4ed",
+    "after": "4aaa3154a3341ff84cea756356440dc391719733e9345fa7cf737672d6e4c3b2",
+    "stage": "4.stage"
+  },
+  "config/arm_poses.yaml": {
+    "before": "373d5667b37efad2ce1b7e817cadf43ad8711c43f2e705b255a193952000a89c",
+    "after": "a2dcc2137b78a74bedf6ca3759785857a89dee664bc1627a93ff1ef58ad4eae1",
+    "stage": "5.stage"
+  },
+  "config/mission.yaml": {
+    "before": "077b8ff77987eace0f73dd333646b5eaede1dc0bb8394ce143b40643dc31ce36",
+    "after": "9f09fc5a90ad3858f407f2bb83c315246de96929758673a6f5401b21bec02754",
+    "stage": "6.stage"
+  },
+  "package.xml": {
+    "before": "731e27222d16010eb62ade5f29fffdeca16e569c55aad786456b57b0759daf27",
+    "after": "b168b773a2567c8125b5e02fe6ee3529f5faa7057ae435d0208c30cd4875f28e",
+    "stage": "7.stage"
+  },
+  "car1_brics_task/mission_orchestrator.py": {
+    "before": "4a97dc6c487528915752e9485c2f53fb5fb2d7046a1f4641242f5512f2e67299",
+    "after": "700527b1191c54c69e2099f8fe061b8bb664407939a920801067c4d3a3ada4eb",
+    "stage": "8.stage"
+  }
+}

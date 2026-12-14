@@ -1,0 +1,29 @@
+# 国赛 M1 唤醒触发节点参数
+/**:
+  ros__parameters:
+    # 三个唤醒词，任一命中即触发启动（KWS keywords_file 多行，拼音见节点内 _default_keywords_file）
+    wake_words: ["小飞小飞", "快速出发", "执行任务"]
+
+    # 触发方式：service（只调 start）/ topic（只发 detected）/ both（默认，两者都做）
+    trigger_mode: "both"
+
+    # 触发 start 服务（任务状态机唯一入口）
+    start_service: "/mission_orchestrator/start"
+
+    # 命中一次即禁用唤醒（防重复触发）；验证后可复位
+    single_shot: true
+
+    # KWS 灵敏度（0-1，越低越灵敏/越多误触发）
+    sensitivity: 0.25
+
+    # KWS 模型（sherpa-onnx zipformer_kws）
+    kws_model_dir: "/home/iflytek/models/zipformer_kws"
+    keywords_file: ""   # 空=节点内生成三词 keywords 文件
+
+    # 唤醒后播报提示词「出发」
+    play_prompt: true
+    prompt_text: "出发"
+
+    # 音频设备（-1=自动检测 ES8388）
+    audio_device_index: -1
+    capture_volume: 88

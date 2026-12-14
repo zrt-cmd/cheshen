@@ -1,0 +1,66 @@
+# BRICS-FS-57 场地关键位姿
+# 坐标系: map (SLAM 原点)
+# 单位: x/y 米, yaw 弧度
+# 采集方式: 遥控机器人到位后运行 record_waypoint.py 追加
+#
+# 每个 waypoint 支持字段:
+#   x, y, yaw        必填, 位姿
+#   description      可选, 用途说明
+#   task             可选, 到达后执行的任务名 (由 waypoint_mission.py 分派)
+#                    留空/不写 = 只导航不做任务
+
+waypoints:
+  parking:
+    x: 0.232
+    y: -0.066
+    yaw: 3.14
+    description: 停车区中心
+    task: finish
+  pickup_1:
+    x: 0.219
+    y: -0.508
+    yaw: -0.018
+    description: 领取区1
+    task: pickup
+  pickup_2:
+    x: 1.431
+    y: -0.892
+    yaw: -3.09
+    description: 领取区2
+    task: pickup
+  pickup_3:
+    x: 1.587
+    y: -1.298
+    yaw: -3.035
+    description: 领取区3
+    task: pickup
+  warehouse_A:
+    x: 2.167
+    y: -0.41
+    yaw: 0.049
+    description: 仓库A
+    task: deliver
+  warehouse_B:
+    x: 2.325
+    y: -0.822
+    yaw: 0.012
+    description: 仓库B
+    task: deliver
+  warehouse_C:
+    x: 2.338
+    y: -1.233
+    yaw: 0.004
+    description: 仓库C
+    task: deliver
+  center:
+    x: 1.982
+    y: -0.941
+    yaw: -0.026
+    description: 场地中心
+    task: none
+  warehouse_scan:
+    x: 1.715
+    y: -0.812
+    yaw: -0.002
+    description: 仓库标识牌观察点
+    task: ocr

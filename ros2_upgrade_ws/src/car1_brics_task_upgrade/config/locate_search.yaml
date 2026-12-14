@@ -1,0 +1,49 @@
+# config/locate_search.yaml —— LOCATE 搜索框架配置（单一真相源）
+#
+# 用途：小车导航到 pickup waypoint 有到位误差，导致物块相对小车的实际位置不确定。
+# 本文件声明【误差来源 / 安全约束 / 搜索偏好】；【工作带 / 扫角序列 / 后退量】等
+# 全部下游动作参数由 utils/search_geometry.py 的 compute_search_range() 据本文件动态算出。
+#
+# 数值为占位，需现场标定后填：导航到 pickup 停稳多次，量物块相对车的实际偏差。
+
+# 物块相对 pickup 理想停位的名义位置（车头前方，base 系）
+nominal:
+  forward_m: 0.30        # 物块名义在车前 0.30m
+  lateral_m: 0.0         # 名义居中
+
+# 导航到位误差（三层"源误差"，统计上界，现场标定填；单位 m / 度）
+arrival_error:
+  longitudinal_m: 0.10   # 前后 ±0.10m：车沿车头方向停偏（离物块偏近/偏远）
+  lateral_m: 0.08        # 左右 ±0.08m：车横向停偏（偏左/偏右）
+  yaw_deg: 15.0          # 偏航 ±15°：车没正对物块
+  # 注：偏航会随距离被放大成横向偏移（tan(yaw)×nominal.forward），
+  #     由 compute_search_range 与 lateral_m 几何合成，得到车系下横向不确定带。
+
+# 基于 base_link 的安全/碰撞近距约束：物块相对 base_link 前方距离 < 此值的区域
+# 视为近距盲区（可能被车体遮挡/相机看不到/有碰撞风险），视觉搜索与抓取不进入。
+# 搜索规划据此把工作带近端抬到该值（0.17→0.20），近距盲区交给别的策略（如 preset 盲抓）。
+safety:
+  min_forward_m: 0.20       # 物块距 base_link 前方 <0.20m 不搜/不抓（可现场调整）
+
+# 搜索偏好（执行循环 handle_locate_cube 使用）
+search:
+  prefer_arm_search: true     # true=先臂扫(相机在臂上，动臂不动轮)；false=直接挪车
+
+  # 观察位基准关节角(rad)：located_item 姿态（arm_poses.yaml: J1=1500 J2=1350 J3=2100 J4=2200
+  # → 换算 rad: 0 / -0.353 / 1.414 / 1.649）。机械臂搜索在【此基准】上摆动——J1 横向扫 / J4 纵向扫，
+  # J2/J3 保持观察位。改 located_item 时同步改这里。
+  observe_joints_rad:
+    arm_joint1: 0.0
+    arm_joint2: -0.353
+    arm_joint3: 1.414
+    arm_joint4: 1.649
+
+  # 搜索摆动范围(相对观察位，度)：档位由建模层用 FK 算相机覆盖区动态铺，此处只给机械限位/安全边界
+  j1_pan_deg: [-37, 37]      # arm_joint1 横向扫范围（覆盖方向角带约±37°，见 01_技术方案 §11.5）
+  j4_tilt_deg: [-25, 25]     # arm_joint4 纵向倾范围（机械/自碰限位现场确认）
+
+  drive_as_last_resort: true # 臂扫+逼近仍找不到才挪车兜底
+  drive_step_m: 0.10         # 兜底挪车步长(m)
+
+  # 注：横向/纵向档位序列、后退量 backup_m 均由 compute_search_range() 据 nominal/arrival_error/
+  #     safety/observe_joints 动态算（离线 FK 驱动），决策层只消费不硬编码。

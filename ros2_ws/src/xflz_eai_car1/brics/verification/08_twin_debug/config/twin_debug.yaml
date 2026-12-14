@@ -1,0 +1,26 @@
+# 真机数字孪生调试台 —— 参数说明
+# 实际生效值见 twin_bridge_node.py 顶部的 argparse 默认值与下方话题常量。
+
+# 订阅话题（复用真机已有话题，零侵入）
+topics:
+  joint_states: /joint_states                    # 关节角（base_link 帧，弧度）
+  target_pose: /arm_controller/target_pose       # 目标 TCP（base_footprint 系）
+  rgb: /ascamera_hp60c/camera_publisher/rgb0/image
+  depth: /ascamera_hp60c/camera_publisher/depth0/image_raw
+  joint_cmd_pub: /arm_controller/joint_command   # 阶段5 下发执行
+
+# 服务
+server:
+  port: 8001         # 浏览器访问 http://<板子IP>:8001/
+  push_hz: 15        # 孪生状态推送频率
+
+# 坐标系约定（重要）
+#   - /joint_states         关节角相对 base_link，但关节角本身与基准平移无关
+#   - FK / IK (car1_kinematics)  从 base_footprint 起算
+#   - base_link 在 base_footprint 正上方 0.029m（car1.urdf）
+#   - 相机 camera_depth_optical_frame 挂在 arm_link4 下（随机械臂转动）
+#   - pitch 约定：0=竖直向上，+90°=水平向前，180°=竖直向下
+#   - 前端孪生场景 = base_footprint 系；robot 父节点 = odom→base_footprint
+#   - 所有关键坐标系/点统一换算到 base_footprint 系后推前端
+
+# 相机话题 QoS：BEST_EFFORT + KEEP_LAST(1)；深度为 16UC1 毫米

@@ -1,0 +1,30 @@
+# 国赛 M3 探索搜索参数（矩形四边闭环 + 边走边实时 YOLO + 检出暂停续搜）
+/**:
+  ros__parameters:
+    # 移动（搜索限速 ≤0.1 m/s）
+    vx_max: 0.10            # 前进速度上限 (m/s)
+    vy_max: 0.10            # 横移速度上限 (m/s)
+    wz_max: 0.6             # 转向角速度上限 (rad/s)
+    edge_gain_yaw: 1.5      # 贴墙段偏航 P（墙线角度→w，现场标定符号）
+    edge_gain_lat: 1.2      # 贴墙段横向 P（墙垂直距离→vy）
+    wall_gap: 0.30          # 贴墙间距（车体一侧到墙，m；物品距墙 0.3m 内可被臂端相机看到）
+    yaw_tol_deg: 2.0        # 转弯到位容差
+
+    # 检测
+    detect_period: 0.12      # 边走边 YOLO 检测周期(s)。<0 关闭（只沿边走，不检测）
+    cube_service: /cube_detector/detect   # YOLO 服务
+    depth_topic: /ascamera_hp60c/camera_publisher/depth0/image_raw
+    max_targets: 3           # 找到 3 件即提前结束
+
+    # 矩形场地（物品领取区 1.8 × 1.35 m）
+    rect_origin_x: 0.0
+    rect_origin_y: 0.0       # 领区一角（map/odom）
+    rect_len: 1.8            # 长边（北/南）
+    rect_wid: 1.35           # 短边（东/西）
+    start_yaw: 0.0           # 进入领区时车头朝向（rad），北墙延伸方向
+    loops_reverse: true      # 一圈未找齐 → 反向再绕一圈
+
+    # 沿边行走驱动方式：wall(雷达墙线贴墙) / waypoint(按规划点直线导航)
+    drive_mode: waypoint
+    # waypoint 模式用的终点容差
+    waypoint_tol_m: 0.05

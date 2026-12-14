@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+    <transport_descriptors>
+        <transport_descriptor>
+            <transport_id>shm_transport</transport_id>
+            <type>SHM</type>
+        </transport_descriptor>
+        <transport_descriptor>
+            <transport_id>udp_transport</transport_id>
+            <type>UDPv4</type>
+            <maxInitialPeersRange>36</maxInitialPeersRange>
+        </transport_descriptor>
+    </transport_descriptors>
+
+    <participant profile_name="car1_unicast_profile" is_default_profile="true">
+        <rtps>
+            <useBuiltinTransports>false</useBuiltinTransports>
+            <userTransports>
+                <transport_id>shm_transport</transport_id>
+                <transport_id>udp_transport</transport_id>
+            </userTransports>
+            <builtin>
+                <discovery_config>
+                    <leaseDuration>
+                        <sec>20</sec>
+                    </leaseDuration>
+                    <leaseAnnouncement>
+                        <sec>5</sec>
+                    </leaseAnnouncement>
+                </discovery_config>
+                <!-- 禁用 UDP 组播，避免 wlan0 广播风暴 -->
+                <metatrafficUnicastLocatorList>
+                    <locator/>
+                </metatrafficUnicastLocatorList>
+                <!-- 车内回环 + 3 台 Ubuntu RViz 电脑单播发现 -->
+                <initialPeersList>
+                    <locator><udpv4><address>127.0.0.1</address></udpv4></locator>
+                    <locator><udpv4><address>192.168.1.122</address></udpv4></locator>
+                    <locator><udpv4><address>192.168.1.195</address></udpv4></locator>
+                    <locator><udpv4><address>192.168.1.148</address></udpv4></locator>
+                </initialPeersList>
+            </builtin>
+        </rtps>
+    </participant>
+</profiles>

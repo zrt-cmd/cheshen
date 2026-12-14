@@ -1,0 +1,29 @@
+# 国赛 cube 识别标签映射（item_detect.rknn 18 类 class_id -> 物品名 -> 大类）
+# 参考 brics cube_labels.yaml（类目 index：日用品=1 食品=2 电子=3）
+items:
+  # 食品类（index 2）
+  - {name: "苹果", category: "食品类", index: 2, class_id: 0}
+  - {name: "香蕉", category: "食品类", index: 2, class_id: 1}
+  - {name: "猪肉", category: "食品类", index: 2, class_id: 2}
+  - {name: "汉堡", category: "食品类", index: 2, class_id: 3}
+  - {name: "葡萄", category: "食品类", index: 2, class_id: 4}
+  - {name: "西瓜", category: "食品类", index: 2, class_id: 5}
+  # 日用品类（index 1）
+  - {name: "牙刷", category: "日用品类", index: 1, class_id: 6}
+  - {name: "杯子", category: "日用品类", index: 1, class_id: 7}
+  - {name: "洗头膏", category: "日用品类", index: 1, class_id: 8}
+  - {name: "洗手液", category: "日用品类", index: 1, class_id: 9}
+  - {name: "卷尺", category: "日用品类", index: 1, class_id: 10}
+  - {name: "书包", category: "日用品类", index: 1, class_id: 11}
+  # 电子产品类（index 3）
+  - {name: "鼠标", category: "电子产品类", index: 3, class_id: 12}
+  - {name: "耳机", category: "电子产品类", index: 3, class_id: 13}
+  - {name: "U盘", category: "电子产品类", index: 3, class_id: 14, aliases: ["U盘", "U 盘", "U盾"]}
+  - {name: "手机", category: "电子产品类", index: 3, class_id: 15}
+  - {name: "显示器", category: "电子产品类", index: 3, class_id: 16}
+  - {name: "无人机", category: "电子产品类", index: 3, class_id: 17}
+
+categories:
+  "食品类": 2
+  "日用品类": 1
+  "电子产品类": 3

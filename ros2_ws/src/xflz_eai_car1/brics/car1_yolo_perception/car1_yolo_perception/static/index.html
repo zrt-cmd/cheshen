@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>视觉四画面实时监控</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Microsoft YaHei", sans-serif;
+      background: #0f1115; color: #e6e6e6;
+      height: 100vh; display: flex; flex-direction: column;
+    }
+    header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 12px 20px; background: #181b22;
+      border-bottom: 1px solid #2a2f3a; flex: 0 0 auto;
+    }
+    header h1 { font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; color: #9aa3b2;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #fa5252; transition: background 0.3s;
+    }
+    .dot.connected { background: #40c057; }
+    .spacer { flex: 1; }
+    .fps {
+      font-family: "SF Mono", Consolas, monospace; font-size: 14px;
+      color: #9aa3b2;
+    }
+    .fps b { color: #40c057; font-weight: 600; }
+    main {
+      flex: 1; overflow: auto; padding: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      align-content: start;
+    }
+    .panel {
+      background: #000; border-radius: 6px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5); position: relative;
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .panel .label {
+      position: absolute; top: 8px; left: 10px; z-index: 2;
+      background: rgba(0,0,0,0.6); color: #9fd3ff;
+      padding: 3px 10px; border-radius: 4px; font-size: 13px; font-weight: 600;
+    }
+    .panel img {
+      display: block; width: 100%; height: auto;
+      max-height: calc((100vh - 170px) / 2);
+      object-fit: contain; background: #000;
+    }
+    .panel .empty {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: center; color: #5c6570; font-size: 14px;
+    }
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #f03e3e; color: #fff; padding: 10px 18px; border-radius: 6px;
+      font-size: 14px; opacity: 0; transition: opacity 0.4s; pointer-events: none;
+      z-index: 10;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>视觉四画面实时监控</h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">连接中...</span></div>
+    <div class="spacer"></div>
+    <div class="fps">推流 <b id="fpsWeb">--</b> fps</div>
+  </header>
+  <main>
+    <!-- 第一行：RGB 原图 + Depth 深度（始终显示的相机原始画面） -->
+    <div class="panel">
+      <div class="label">RGB 原图</div>
+      <img id="imgRgb" alt="RGB">
+      <div class="empty">等待...</div>
+    </div>
+    <div class="panel">
+      <div class="label">Depth 深度</div>
+      <img id="imgDepth" alt="Depth">
+      <div class="empty">等待...</div>
+    </div>
+    <!-- 第二行：YOLO 检测 + OpenCV 白框（任务运行中才显示） -->
+    <div class="panel">
+      <div class="label">RGB + YOLO 检测</div>
+      <img id="imgYolo" alt="YOLO">
+      <div class="empty">等待...</div>
+    </div>
+    <div class="panel">
+      <div class="label">OpenCV 阈值掩码</div>
+      <img id="imgCube" alt="Cube">
+      <div class="empty">OpenCV 未检测到白框</div>
+    </div>
+  </main>
+  <div id="toast"></div>
+
+  <script src="libs/socket.io.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const socket = io();
+      const dot = document.getElementById('dot');
+      const statusText = document.getElementById('statusText');
+      const toast = document.getElementById('toast');
+      const fpsWeb = document.getElementById('fpsWeb');
+
+      const panels = {
+        yolo: document.getElementById('imgYolo'),
+        rgb: document.getElementById('imgRgb'),
+        depth: document.getElementById('imgDepth'),
+        cube: document.getElementById('imgCube')
+      };
+
+      const webTimestamps = [];
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2500);
+      }
+
+      socket.on('connect', () => {
+        dot.classList.add('connected');
+        statusText.textContent = '已连接';
+      });
+      socket.on('disconnect', () => {
+        dot.classList.remove('connected');
+        statusText.textContent = '已断开';
+        showToast('与服务器断开连接');
+      });
+      socket.on('frame', (msg) => {
+        const now = performance.now();
+        webTimestamps.push(now);
+        while (webTimestamps.length > 50) webTimestamps.shift();
+
+        if (msg.panels) {
+          Object.keys(panels).forEach(function (key) {
+            const img = panels[key];
+            if (img) {
+              const b64 = msg.panels[key];
+              if (b64) {
+                img.src = 'data:image/jpeg;base64,' + b64;
+                img.parentElement.querySelector('.empty').style.display = 'none';
+              } else {
+                img.removeAttribute('src');
+                img.parentElement.querySelector('.empty').style.display = 'flex';
+              }
+            }
+          });
+        }
+
+        fpsWeb.textContent = webFps().toFixed(1);
+      });
+
+      function webFps() {
+        if (webTimestamps.length < 2) return 0;
+        const span = (webTimestamps[webTimestamps.length - 1] - webTimestamps[0]) / 1000;
+        return span > 0 ? (webTimestamps.length - 1) / span : 0;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+[INFO] [1797073240.530176329] [tts_node]: TTS 引擎就绪（Matcha-TTS）: /home/iflytek/models/tts
+[ERROR] [1797073241.266886678] [tts_node]: 无法打开播放设备 plughw:0,0，播放禁用
+[INFO] [1797073241.270684548] [tts_node]: TTS node started. engine=sherpa voice=xiaoyan speed=1.0 gain=3.0 vol=100
+[INFO] [1797075416.269738868] [tts_node]: Speaking: "葡萄属于食品类"

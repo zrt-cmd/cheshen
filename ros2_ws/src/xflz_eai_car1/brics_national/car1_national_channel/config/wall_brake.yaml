@@ -1,0 +1,79 @@
+# 雷达墙距刹车测试参数（car1_national_channel/wall_brake_node.py）
+# 独立验证「靠墙刹车」：逼近 front/left/right 墙，在设定距离方正刹停。
+# launch 暴露 target_wall / approach_v / target_dist / dist_tol / angle_tol_deg，
+# 命令行可覆盖；其余从本文件读。
+/**:
+  ros__parameters:
+    # ---- 被测目标 ----
+    target_wall: front        # front | left | right
+    approach_v: 0.10          # 逼近速度上限 (m/s)
+    target_dist: 0.08         # 目标垂距：雷达到墙 (m)
+    dist_tol: 0.03            # 距离容差 (m)
+    angle_tol_deg: 5.0        # 方正角容差 (deg)：停车时车体与墙夹角
+
+    # ---- 速度通道与安全上限 ----
+    cmd_topic: /controller/cmd_vel   # 无 ±0.2 限幅；改 /cmd_vel 会被钳位
+    vx_max: 0.30              # 安全上限 (m/s)，approach_v 超此值会被收窄
+    vy_max: 0.30
+    wz_max: 0.8               # (rad/s)
+
+    # ---- 墙线闭环增益 ----
+    gain_yaw: 2.0             # 偏航 P（墙线角度→wz，消 ψ）
+    gain_lat: 1.5             # 横向 P（垂距→vy）
+
+    # ---- 航向噪声抑制（纯 P 跟着测量噪声来回蹭 → 抖动）----
+    yaw_lpf_alpha: 0.3        # 航向一阶低通系数（1=不滤波；越小越平滑、滞后越大）
+    yaw_deadband_deg: 0.5     # 航向死区(deg)：|tilt|<死区不修
+
+    # ---- 前墙直行时的横向防护 ----
+    front_lateral_mode: auto  # auto=自适应居中 | fixed=贴指定侧墙 | off=不横移
+    corridor_width_m: 0.45    # 通道标称宽(m，雷达口径)：居中目标=两侧各半宽
+    width_tol_m: 0.15         # 通道判据容差(m)：left+right ≤ width+tol 才算通道
+    side_filter_n: 3          # 侧墙距离中值滤波帧数（抗"短暂张开"误判）
+    mode_hysteresis_n: 3      # 切模式需连续一致帧数（迟滞，防抖）
+    # fixed 模式用：
+    front_ref_side: right     # 参照侧墙：left | right
+    side_follow_m: 0.20       # 参照侧墙目标距离(m，雷达口径)
+    # 共用：
+    gain_side: 0.5            # 横向 P
+    safety_v_cap: 0.15        # 逼近前墙时横向速度上限(m/s)
+
+    # ---- 到达前墙后：判开口 + EKF 闭环原地转 90° ----
+    turn_to_opening: true     # 到位后是否判开口并转向（false = 只测前墙，与原行为一致）
+    opening_m: 0.50           # 侧墙距 > 此值即判为开口(m)：两侧都>→到终点；都<→死胡同
+    turn_angle_deg: 90.0      # 转向角(deg)：左开 +90(逆时针)，右开 -90(顺时针)
+    turn_tol_deg: 3.0         # 转向到位容差(deg)
+    turn_gain: 1.5            # 转向 P（yaw 误差 → wz）
+    turn_wz_max: 0.6          # 转向角速度上限(rad/s)
+    sense_window_s: 1.0       # 判开口的测量窗口(s)
+    max_cycles: 20            # 循环上限（逼近→判开口→转90°），防无限绕
+
+    # ---- 到位后原地小幅修航向（只修小角度，绝不做大角度原地转）----
+    trim_heading: true        # 是否在停稳后小幅修航向
+    trim_max_deg: 8.0         # 允许修的最大初始倾角；超过则放弃
+    trim_tol_deg: 1.0         # 修到多少度以内即停
+    trim_gain: 1.2            # 修正 P
+    trim_wz_max: 0.25         # 修正角速度上限(rad/s)，压低=慢速微调
+    trim_max_time_s: 6.0      # 单次修正最长时间(s)
+    trim_net_max_deg: 10.0    # 安全门：EKF 净转超此值即判激光不可信→不合格（防大角度原地转）
+
+    # ---- 前墙软停 ----
+    brake_band_m: 0.20        # dist 从 target+band 到 target，vx 线性收窄
+    v_min: 0.03               # 最低前进速度（防 P 稳态误差卡半路）
+    decel_margin_m: 0.015     # 停判据减速余量(m)。实测 0.03→超冲2cm；0.015→停在 target 附近
+
+    # ---- 测量与安全 ----
+    settle_s: 1.5             # 停稳等待 (s)
+    measure_window_s: 0.5     # 测量取中位数窗口 (s)
+    scan_timeout_s: 0.3       # /scan 超时 → 停车 + FAIL
+    fit_fail_limit: 10        # 连续拟合失败次数 → FAIL
+    front_sector_deg: 35.0    # 前墙取点扇区 ±(deg)。近距(≤0.1m)窗口小，需要足够角度跨度才算得准倾角
+    front_core_deg: 5.0       # 正前方窄波束 ±(deg)，估前墙前向距离 D_core
+    front_x_band_m: 0.08      # 只留 x 在 D_core±band 的点（滤侧墙；前墙 x≈常数）
+    fit_range_pad: 3.0        # 拟合 range_max = target_dist + pad（需覆盖起步距离）
+    front_max_range_m: 10.0   # 前墙拟合量程上限(m)：超过视为"前方无墙"→继续直行找墙
+    stop_on_both_open: true   # 直行中两侧都开口 → 立即停止（＝到达目的地）
+
+    # ---- 其它 ----
+    retract_arm: false        # 需防撞时置 true（发布 ID0-5 收起姿态）
+    log_period_s: 0.5         # 摘要日志周期

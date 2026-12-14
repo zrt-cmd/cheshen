@@ -1,0 +1,48 @@
+# Build and Release Folders
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+
+# Other files and folders
+.settings/
+build/
+install/
+log/
+src/.trae/
+JetArm/
+landerpi/
+songjia_a1/
+xflz_robot_car1.zip
+
+# Claude Code - ignore runtime/local data, keep engineering config
+.claude/settings.local.json
+.claude/projects/
+.claude/session-backups/
+.claude/logs/
+.claude/cache/
+.claude/conversations/
+
+# Unused source directories
+src/lander_pi/
+
+# HP60C camera examples - only keep ascamera
+src/xflz_eai_car1/examples/camera/HP60C/src/*
+!src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/
+
+# Executables
+*.swf
+*.air
+*.ipa
+*.apk
+
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+xflz_eai_car1_base_controller_client/
+
+# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
+# should NOT be excluded as they contain compiler settings and other important
+# information for Eclipse / Flash Builder.

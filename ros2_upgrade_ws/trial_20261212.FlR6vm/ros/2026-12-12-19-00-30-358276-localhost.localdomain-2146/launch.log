@@ -1,0 +1,72 @@
+1797073230.3663738 [INFO] [launch]: All log files can be found below /home/iflytek/ros2_upgrade_ws/trial_20261212.FlR6vm/ros/2026-12-12-19-00-30-358276-localhost.localdomain-2146
+1797073230.3706260 [INFO] [launch]: Default logging verbosity is set to INFO
+1797073230.6941304 [INFO] [launch.user]: [chain] 前置完成 bt_navigator → 启动 arm/camera/speech
+1797073230.9922967 [INFO] [arm_controller-1]: process started with pid [2156]
+1797073230.9981942 [INFO] [ascamera_node-2]: process started with pid [2158]
+1797073231.0039854 [INFO] [wake_word_node-3]: process started with pid [2160]
+1797073231.0120697 [INFO] [tts_node-4]: process started with pid [2162]
+1797073231.0213661 [INFO] [launch.user]: [chain] 启动完成 arm_controller 进程已拉起
+1797073231.0294363 [INFO] [launch.user]: [chain] 启动完成 ascamera_node 进程已拉起
+1797073231.0361202 [INFO] [launch.user]: [chain] 前置完成 ascamera_node → 启动 OCR
+1797073231.0695472 [INFO] [launch.user]: [chain] 启动完成 wake_word_node 进程已拉起
+1797073231.0789943 [INFO] [ocr_node-5]: process started with pid [2165]
+1797073231.0892630 [INFO] [launch.user]: [chain] 启动完成 tts_node 进程已拉起
+1797073231.0991623 [INFO] [launch.user]: [chain] 启动完成 ocr_node 进程已拉起
+1797073231.1077371 [INFO] [launch.user]: [chain] 前置完成 ocr_node → 启动 CUBE（避 NPU 争抢）
+1797073231.1575432 [INFO] [cube_detector-6]: process started with pid [2167]
+1797073231.1700923 [INFO] [launch.user]: [chain] 启动完成 cube_detector 进程已拉起
+1797073231.1810741 [INFO] [launch.user]: [chain] 前置完成 cube_detector → 启动 mission_orchestrator
+1797073231.2015798 [INFO] [mission_orchestrator-7]: process started with pid [2173]
+1797073231.2120957 [INFO] [launch.user]: [chain] 启动完成 mission_orchestrator 进程已拉起
+1797073231.2787557 [ascamera_node-2] [INFO] [1797073231.277557980] [ascamera_hp60c.camera_publisher]: get depth_width 640
+1797073231.2858424 [ascamera_node-2] [INFO] [1797073231.278112282] [ascamera_hp60c.camera_publisher]: get depth_height 480
+1797073231.2905390 [ascamera_node-2] [INFO] [1797073231.278192498] [ascamera_hp60c.camera_publisher]: get rgb_width 640
+1797073231.2959261 [ascamera_node-2] [INFO] [1797073231.278225349] [ascamera_hp60c.camera_publisher]: get rgb_height 480
+1797073231.3002460 [ascamera_node-2] [INFO] [1797073231.278255255] [ascamera_hp60c.camera_publisher]: get set_fps 15
+1797073231.3048625 [ascamera_node-2] [INFO] [1797073231.278291490] [ascamera_hp60c.camera_publisher]: hello world angstrong camera ros2 node
+1797073231.3103678 [ascamera_node-2] [INFO] [1797073231.279477139] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:31[INFO] [CameraSrv.cpp] [35] [CameraSrv] Angstrong camera server
+1797073231.3147449 [ascamera_node-2] [INFO] [1797073231.279667601] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:31[INFO] [CameraSrv.cpp] [45] [CameraSrv] Angstrong camera sdk version:v1.2.28.20241021
+1797073232.2918386 [ascamera_node-2] [INFO] [1797073232.290781300] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:32[INFO] [CameraSrv.cpp] [112] [onAttached] attached
+1797073232.2997429 [ascamera_node-2] [INFO] [1797073232.291008652] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:32[INFO] [CameraSrv.cpp] [149] [onAttached] this is a new attach device, create and open it
+1797073233.0973976 [ascamera_node-2] [INFO] [1797073233.096550090] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraSrv.cpp] [158] [onAttached] get model type 9
+1797073233.1141620 [ascamera_node-2] [INFO] [1797073233.097397432] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraSrv.cpp] [352] [getConfigFile] get file: /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+1797073233.1254253 [ascamera_node-2] [INFO] [1797073233.097552987] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+1797073233.1301889 [ascamera_node-2] [INFO] [1797073233.097598067] [ascamera_hp60c.camera_publisher]: usb camera
+1797073233.1360106 [ascamera_node-2] [INFO] [1797073233.097629778] [ascamera_hp60c.camera_publisher]: bnum:1
+1797073233.1409214 [ascamera_node-2] [INFO] [1797073233.097659087] [ascamera_hp60c.camera_publisher]: dnum:6
+1797073233.1460187 [ascamera_node-2] [INFO] [1797073233.097701510] [ascamera_hp60c.camera_publisher]: port_numbers:1.1
+1797073233.1641808 [ascamera_node-2] [INFO] [1797073233.097772805] [ascamera_hp60c.camera_publisher]: create a new publisher info set
+1797073233.1790473 [ascamera_node-2] [INFO] [1797073233.127693120] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+1797073233.1998007 [ascamera_node-2] [INFO] [1797073233.127844840] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [TfTreeFrameIdInfo.cpp] [11] [TfTreeFrameIdInfo] Namespace /ascamera_hp60c
+1797073233.2212517 [ascamera_node-2] [INFO] [1797073233.209562453] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1830] [getConfigurationParameters] according to the configuration file.
+1797073233.2485912 [ascamera_node-2] [INFO] [1797073233.209676575] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1535] [parseConfigFileParameter] moduleName:AS_CAM_HP60C
+1797073233.2803049 [ascamera_node-2] [INFO] [1797073233.209831655] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1562] [parseConfigFileParameter] Parsing config file /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+1797073233.3056886 [ascamera_node-2] [INFO] [1797073233.214086571] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1627] [parseConfigFileParameter] configuration protocol Version: v2.x
+1797073233.3257174 [ascamera_node-2] [INFO] [1797073233.214200339] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1638] [parseConfigFileParameter] configuration Version: v2.0.0.20230704
+1797073233.3450038 [ascamera_node-2] [INFO] [1797073233.218710593] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1803] [setParamersAfterOpenCam] Camera confiParaEnable true, setting configuration parameter
+1797073234.7051678 [ascamera_node-2] [INFO] [1797073234.704124921] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[ERROR] [XuCmdCameraHp60c.cpp] [454] [getMjpegSize] get mjpeg from xu command failed
+1797073234.7177684 [ascamera_node-2] [INFO] [1797073234.704308422] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [XuCmdCameraHp60c.cpp] [458] [getMjpegSize] mjpeg size:640x480
+1797073234.7219491 [ascamera_node-2] [INFO] [1797073234.704356598] [ascamera_hp60c.camera_publisher]: camera opened
+1797073234.7267749 [ascamera_node-2] [INFO] [1797073234.715314242] [ascamera_hp60c.camera_publisher]: get config info, ret 0, is_Registration 1
+1797073234.7304962 [ascamera_node-2] [INFO] [1797073234.716987409] [ascamera_hp60c.camera_publisher]: #camera[0x558a268cb0] SN[ASC60CG19C00149]'s firmware version:DLS_VERc20865=:V01.09_2024110714:V01.19_2024110714:L01
+1797073234.7337215 [ascamera_node-2] [INFO] [1797073234.717698009] [ascamera_hp60c.camera_publisher]: set depth resolution: 640 x 480 @ 15fps
+1797073234.7370682 [ascamera_node-2] [INFO] [1797073234.718337425] [ascamera_hp60c.camera_publisher]: set rgb resolution: 640 x 480 @ 15fps
+1797073234.7402110 [ascamera_node-2] [INFO] [1797073234.721988754] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [CameraHp60c.cpp] [259] [startStreaming] start streaming
+1797073234.7434781 [ascamera_node-2] [INFO] [1797073234.722110144] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [CameraSrv.cpp] [206] [onAttached] attached end
+1797073236.2643678 [ascamera_node-2] [INFO] [1797073236.263131010] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:36[INFO] [CameraHp60c.cpp] [911] [setInternalParameter] mjpeg info: size(640x480)
+1797073236.7193992 [ascamera_node-2] [INFO] [1797073236.718312932] [ascamera_hp60c.camera_publisher]: SN [ ASC60CG19C00149 ]'s parameter:
+1797073236.7251551 [ascamera_node-2] [INFO] [1797073236.718736553] [ascamera_hp60c.camera_publisher]: irfx: 450.407
+1797073236.7305281 [ascamera_node-2] [INFO] [1797073236.718800104] [ascamera_hp60c.camera_publisher]: irfy: 450.76
+1797073236.7474263 [ascamera_node-2] [INFO] [1797073236.718834203] [ascamera_hp60c.camera_publisher]: ircx: 319.206
+1797073236.7743151 [ascamera_node-2] [INFO] [1797073236.718867356] [ascamera_hp60c.camera_publisher]: ircy: 240.215
+1797073236.7929049 [ascamera_node-2] [INFO] [1797073236.718899985] [ascamera_hp60c.camera_publisher]: rgbfx: 595.659
+1797073236.7979965 [ascamera_node-2] [INFO] [1797073236.718932723] [ascamera_hp60c.camera_publisher]: rgbfy: 596.597
+1797073236.8020635 [ascamera_node-2] [INFO] [1797073236.718964665] [ascamera_hp60c.camera_publisher]: rgbcx: 342.945
+1797073236.8070676 [ascamera_node-2] [INFO] [1797073236.718998739] [ascamera_hp60c.camera_publisher]: rgbcy: 239.532
+1797073236.8259780 [ascamera_node-2] 
+1797073236.8443460 [ascamera_node-2] [INFO] [1797073236.807713144] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:36[INFO] [CameraHp60c.cpp] [1148] [streamCallback] set gain ret 0, gain 1
+1797073236.8615174 [ascamera_node-2] [INFO] [1797073236.838680471] [ascamera_hp60c.camera_publisher]: publish depth info
+1797073236.8730805 [ascamera_node-2] [INFO] [1797073236.842272669] [ascamera_hp60c.camera_publisher]: publish pointcloud
+1797073236.8946538 [ascamera_node-2] [INFO] [1797073236.861321052] [ascamera_hp60c.camera_publisher]: publish color(rgb) info
+1797073245.0283771 [ERROR] [wake_word_node-3]: process has died [pid 2160, exit code 255, cmd '/home/iflytek/ros2_ws/install/car1_speech/lib/car1_speech/wake_word_node --ros-args -r __node:=wake_word_node --params-file /home/iflytek/ros2_ws/install/car1_speech/share/car1_speech/config/wake_word.yaml'].
+1797074379.9441016 [ERROR] [mission_orchestrator-7]: process has died [pid 2173, exit code 1, cmd '/home/iflytek/ros2_upgrade_ws/install/car1_brics_task_upgrade/lib/car1_brics_task_upgrade/mission_orchestrator --ros-args -r __node:=mission_orchestrator --params-file /home/iflytek/ros2_upgrade_ws/install/car1_brics_task_upgrade/share/car1_brics_task_upgrade/config/mission.yaml --params-file /tmp/launch_params_tw_qffdx'].

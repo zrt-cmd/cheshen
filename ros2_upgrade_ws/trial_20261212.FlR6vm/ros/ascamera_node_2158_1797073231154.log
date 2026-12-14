@@ -1,0 +1,50 @@
+[INFO] [1797073231.277557980] [ascamera_hp60c.camera_publisher]: get depth_width 640
+[INFO] [1797073231.278112282] [ascamera_hp60c.camera_publisher]: get depth_height 480
+[INFO] [1797073231.278192498] [ascamera_hp60c.camera_publisher]: get rgb_width 640
+[INFO] [1797073231.278225349] [ascamera_hp60c.camera_publisher]: get rgb_height 480
+[INFO] [1797073231.278255255] [ascamera_hp60c.camera_publisher]: get set_fps 15
+[INFO] [1797073231.278291490] [ascamera_hp60c.camera_publisher]: hello world angstrong camera ros2 node
+[INFO] [1797073231.279477139] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:31[INFO] [CameraSrv.cpp] [35] [CameraSrv] Angstrong camera server
+[INFO] [1797073231.279667601] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:31[INFO] [CameraSrv.cpp] [45] [CameraSrv] Angstrong camera sdk version:v1.2.28.20241021
+[INFO] [1797073232.290781300] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:32[INFO] [CameraSrv.cpp] [112] [onAttached] attached
+[INFO] [1797073232.291008652] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:32[INFO] [CameraSrv.cpp] [149] [onAttached] this is a new attach device, create and open it
+[INFO] [1797073233.096550090] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraSrv.cpp] [158] [onAttached] get model type 9
+[INFO] [1797073233.097397432] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraSrv.cpp] [352] [getConfigFile] get file: /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+[INFO] [1797073233.097552987] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+[INFO] [1797073233.097598067] [ascamera_hp60c.camera_publisher]: usb camera
+[INFO] [1797073233.097629778] [ascamera_hp60c.camera_publisher]: bnum:1
+[INFO] [1797073233.097659087] [ascamera_hp60c.camera_publisher]: dnum:6
+[INFO] [1797073233.097701510] [ascamera_hp60c.camera_publisher]: port_numbers:1.1
+[INFO] [1797073233.097772805] [ascamera_hp60c.camera_publisher]: create a new publisher info set
+[INFO] [1797073233.127693120] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+[INFO] [1797073233.127844840] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [TfTreeFrameIdInfo.cpp] [11] [TfTreeFrameIdInfo] Namespace /ascamera_hp60c
+[INFO] [1797073233.209562453] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1830] [getConfigurationParameters] according to the configuration file.
+[INFO] [1797073233.209676575] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1535] [parseConfigFileParameter] moduleName:AS_CAM_HP60C
+[INFO] [1797073233.209831655] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1562] [parseConfigFileParameter] Parsing config file /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+[INFO] [1797073233.214086571] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1627] [parseConfigFileParameter] configuration protocol Version: v2.x
+[INFO] [1797073233.214200339] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1638] [parseConfigFileParameter] configuration Version: v2.0.0.20230704
+[INFO] [1797073233.218710593] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1803] [setParamersAfterOpenCam] Camera confiParaEnable true, setting configuration parameter
+[INFO] [1797073234.704124921] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[ERROR] [XuCmdCameraHp60c.cpp] [454] [getMjpegSize] get mjpeg from xu command failed
+[INFO] [1797073234.704308422] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [XuCmdCameraHp60c.cpp] [458] [getMjpegSize] mjpeg size:640x480
+[INFO] [1797073234.704356598] [ascamera_hp60c.camera_publisher]: camera opened
+[INFO] [1797073234.715314242] [ascamera_hp60c.camera_publisher]: get config info, ret 0, is_Registration 1
+[INFO] [1797073234.716987409] [ascamera_hp60c.camera_publisher]: #camera[0x558a268cb0] SN[ASC60CG19C00149]'s firmware version:DLS_VERc20865=:V01.09_2024110714:V01.19_2024110714:L01
+[INFO] [1797073234.717698009] [ascamera_hp60c.camera_publisher]: set depth resolution: 640 x 480 @ 15fps
+[INFO] [1797073234.718337425] [ascamera_hp60c.camera_publisher]: set rgb resolution: 640 x 480 @ 15fps
+[INFO] [1797073234.721988754] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [CameraHp60c.cpp] [259] [startStreaming] start streaming
+[INFO] [1797073234.722110144] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [CameraSrv.cpp] [206] [onAttached] attached end
+[INFO] [1797073236.263131010] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:36[INFO] [CameraHp60c.cpp] [911] [setInternalParameter] mjpeg info: size(640x480)
+[INFO] [1797073236.718312932] [ascamera_hp60c.camera_publisher]: SN [ ASC60CG19C00149 ]'s parameter:
+[INFO] [1797073236.718736553] [ascamera_hp60c.camera_publisher]: irfx: 450.407
+[INFO] [1797073236.718800104] [ascamera_hp60c.camera_publisher]: irfy: 450.76
+[INFO] [1797073236.718834203] [ascamera_hp60c.camera_publisher]: ircx: 319.206
+[INFO] [1797073236.718867356] [ascamera_hp60c.camera_publisher]: ircy: 240.215
+[INFO] [1797073236.718899985] [ascamera_hp60c.camera_publisher]: rgbfx: 595.659
+[INFO] [1797073236.718932723] [ascamera_hp60c.camera_publisher]: rgbfy: 596.597
+[INFO] [1797073236.718964665] [ascamera_hp60c.camera_publisher]: rgbcx: 342.945
+[INFO] [1797073236.718998739] [ascamera_hp60c.camera_publisher]: rgbcy: 239.532
+
+[INFO] [1797073236.807713144] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:36[INFO] [CameraHp60c.cpp] [1148] [streamCallback] set gain ret 0, gain 1
+[INFO] [1797073236.838680471] [ascamera_hp60c.camera_publisher]: publish depth info
+[INFO] [1797073236.842272669] [ascamera_hp60c.camera_publisher]: publish pointcloud
+[INFO] [1797073236.861321052] [ascamera_hp60c.camera_publisher]: publish color(rgb) info

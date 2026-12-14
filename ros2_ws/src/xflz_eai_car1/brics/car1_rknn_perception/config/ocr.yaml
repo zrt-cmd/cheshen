@@ -1,0 +1,14 @@
+ocr_node:
+  ros__parameters:
+    # 相机 RGB 话题（HP60C 原生话题，禁止 remap）
+    rgb_topic: "/ascamera_hp60c/camera_publisher/rgb0/image"
+
+    # 模型路径（随包存放在本项目 models/ 目录内）
+    det_model: "/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_det_i8.rknn"
+    rec_model: "/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_rec_fp16.rknn"
+
+    # 周期发布 /brics/ocr_result 的间隔（秒），<=0 关闭周期话题
+    publish_period: 0.0
+
+    # 服务请求未指定 conf_threshold 时的默认文本置信度阈值
+    conf_threshold: 0.5

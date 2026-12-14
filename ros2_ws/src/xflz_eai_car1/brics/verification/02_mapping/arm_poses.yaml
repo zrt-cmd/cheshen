@@ -1,0 +1,58 @@
+# BRICS 任务机械臂姿态配置
+# 单位: PWM 脉冲值 (500-2500)
+# duration: 移动到目标姿态的时间（秒）
+
+# 导航初始姿态（已在 init_pose.yaml 里设置，这里记录备查）
+navigation:
+  duration: 1.5
+  positions:
+    arm_joint1: 1500   # id=0 底座
+    arm_joint2: 1300   # id=1 大臂
+    arm_joint3: 2200   # id=2 小臂
+    arm_joint4: 2100   # id=3 手腕俯仰
+    arm_joint5: 1500   # id=4 手腕旋转
+    r_joint: 1500      # id=5 夹爪
+
+# 抓取姿态（到达 pickup waypoint 后执行）
+pickup:
+  duration: 1.5
+  positions:
+    arm_joint1: 1500   # id=0
+    arm_joint2: 1200   # id=1 大臂稍微下压（比导航姿态低）
+    arm_joint3: 2200   # id=2
+    arm_joint4: 2100   # id=3
+    arm_joint5: 1500   # id=4
+    r_joint: 1500      # id=5 夹爪准备抓取
+
+# 放置姿态（到达 warehouse waypoint 后执行）
+drop:
+  duration: 1.5
+  positions:
+    arm_joint1: 1500   # id=0
+    arm_joint2: 1000   # id=1 大臂更低（末端伸入仓库线框）
+    arm_joint3: 2200   # id=2
+    arm_joint4: 2100   # id=3
+    arm_joint5: 1500   # id=4
+    r_joint: 1500      # id=5 夹爪准备松开
+
+# 观察姿态（识别仓库标识牌，到达 warehouse waypoint 后 OCR 用）
+observe:
+  duration: 1.5
+  positions:
+    arm_joint1: 1500   # id=0 底座
+    arm_joint2: 1000   # id=1 大臂
+    arm_joint3: 2200   # id=2 小臂
+    arm_joint4: 2050   # id=3 手腕俯仰（调整相机朝向识别标识牌）
+    arm_joint5: 1500   # id=4 手腕旋转
+    r_joint: 1500      # id=5 夹爪
+
+# 收起姿态（导航时避免碰撞，备用）
+retract:
+  duration: 2.0
+  positions:
+    arm_joint1: 1500   # id=0
+    arm_joint2: 2400   # id=1 大臂后仰
+    arm_joint3: 500    # id=2 小臂折叠
+    arm_joint4: 1500   # id=3
+    arm_joint5: 1500   # id=4
+    r_joint: 1000      # id=5 夹爪张开

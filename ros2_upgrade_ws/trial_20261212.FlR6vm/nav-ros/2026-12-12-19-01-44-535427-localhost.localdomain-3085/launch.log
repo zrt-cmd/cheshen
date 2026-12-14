@@ -1,0 +1,25 @@
+1797073304.5419211 [INFO] [launch]: All log files can be found below /home/iflytek/ros2_upgrade_ws/trial_20261212.FlR6vm/nav-ros/2026-12-12-19-01-44-535427-localhost.localdomain-3085
+1797073304.5450220 [INFO] [launch]: Default logging verbosity is set to INFO
+1797073305.2386746 [INFO] [base_driver-1]: process started with pid [3091]
+1797073305.2459042 [INFO] [robot_state_publisher-2]: process started with pid [3093]
+1797073305.2594182 [INFO] [robot_description_pub-3]: process started with pid [3095]
+1797073305.2678106 [INFO] [complementary_filter_node-4]: process started with pid [3097]
+1797073305.2772822 [INFO] [odom_publisher-5]: process started with pid [3099]
+1797073305.2815344 [INFO] [ekf_node-6]: process started with pid [3101]
+1797073305.2854743 [INFO] [servo_controller-7]: process started with pid [3103]
+1797073305.2891824 [INFO] [m1ct_d2-8]: process started with pid [3105]
+1797073305.2930675 [INFO] [bash-9]: process started with pid [3107]
+1797073305.2971108 [INFO] [bash-10]: process started with pid [3112]
+1797073310.5027306 [INFO] [bash-9]: process has finished cleanly [pid 3107]
+1797073310.5084345 [INFO] [launch.user]: [nav_chain] base_driver 就绪（/odom_raw 有数据）→ 启动 localization
+1797073311.3594854 [INFO] [map_server-11]: process started with pid [3232]
+1797073311.3655627 [INFO] [amcl-12]: process started with pid [3234]
+1797073311.3728487 [INFO] [lifecycle_manager-13]: process started with pid [3236]
+1797073315.5086401 [INFO] [bash-10]: process has finished cleanly [pid 3112]
+1797073315.5137446 [INFO] [launch.user]: [nav_chain] map_server 就绪（/map 有数据）→ 启动 navigation
+1797073316.9972830 [INFO] [controller_server-14]: process started with pid [3288]
+1797073317.0040772 [INFO] [planner_server-15]: process started with pid [3290]
+1797073317.0155330 [INFO] [behavior_server-16]: process started with pid [3292]
+1797073317.0250354 [INFO] [bt_navigator-17]: process started with pid [3294]
+1797073317.0344164 [INFO] [velocity_smoother-18]: process started with pid [3296]
+1797073317.0471601 [INFO] [lifecycle_manager-19]: process started with pid [3298]

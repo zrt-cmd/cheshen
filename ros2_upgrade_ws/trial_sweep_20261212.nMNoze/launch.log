@@ -1,0 +1,820 @@
+[INFO] [launch]: All log files can be found below /home/iflytek/.ros/log/2026-12-12-21-05-38-053583-localhost.localdomain-10940
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [base_driver-1]: process started with pid [10946]
+[INFO] [robot_state_publisher-2]: process started with pid [10948]
+[INFO] [robot_description_pub-3]: process started with pid [10950]
+[INFO] [complementary_filter_node-4]: process started with pid [10952]
+[INFO] [odom_publisher-5]: process started with pid [10954]
+[INFO] [ekf_node-6]: process started with pid [10956]
+[INFO] [servo_controller-7]: process started with pid [10958]
+[INFO] [m1ct_d2-8]: process started with pid [10960]
+[INFO] [bash-9]: process started with pid [10962]
+[INFO] [bash-10]: process started with pid [10967]
+[bash-9] [nav_chain] 等待: base_driver 就绪（/odom_raw 有数据）→ 启动 localization
+[bash-10] [nav_chain] 等待: map_server 就绪（/map 有数据）→ 启动 navigation
+[complementary_filter_node-4] [INFO] [1797080739.140585694] [imu_filter]: Starting ComplementaryFilterROS
+[m1ct_d2-8] version M1CT_D2
+[m1ct_d2-8] ***/dev/car1_lidar
+[m1ct_d2-8] [WARN] [1797080739.309931159] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[robot_state_publisher-2] [INFO] [1797080739.424336633] [robot_state_publisher]: got segment arm_base_link
+[robot_state_publisher-2] [INFO] [1797080739.425189522] [robot_state_publisher]: got segment arm_link1
+[robot_state_publisher-2] [INFO] [1797080739.425321317] [robot_state_publisher]: got segment arm_link2
+[robot_state_publisher-2] [INFO] [1797080739.425361546] [robot_state_publisher]: got segment arm_link3
+[robot_state_publisher-2] [INFO] [1797080739.425389899] [robot_state_publisher]: got segment arm_link4
+[robot_state_publisher-2] [INFO] [1797080739.425415777] [robot_state_publisher]: got segment arm_link5
+[robot_state_publisher-2] [INFO] [1797080739.425441578] [robot_state_publisher]: got segment arm_link6
+[robot_state_publisher-2] [INFO] [1797080739.425466111] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1797080739.425491696] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1797080739.425516961] [robot_state_publisher]: got segment camera_depth_link
+[robot_state_publisher-2] [INFO] [1797080739.425542217] [robot_state_publisher]: got segment camera_depth_optical_frame
+[robot_state_publisher-2] [INFO] [1797080739.425567236] [robot_state_publisher]: got segment camera_mount_link
+[robot_state_publisher-2] [INFO] [1797080739.425592238] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1797080739.425617036] [robot_state_publisher]: got segment l_in_link
+[robot_state_publisher-2] [INFO] [1797080739.425641619] [robot_state_publisher]: got segment l_link
+[robot_state_publisher-2] [INFO] [1797080739.425666366] [robot_state_publisher]: got segment l_out_link
+[robot_state_publisher-2] [INFO] [1797080739.425691055] [robot_state_publisher]: got segment laser_link
+[robot_state_publisher-2] [INFO] [1797080739.425716147] [robot_state_publisher]: got segment r_in_link
+[robot_state_publisher-2] [INFO] [1797080739.425740453] [robot_state_publisher]: got segment r_link
+[robot_state_publisher-2] [INFO] [1797080739.425764672] [robot_state_publisher]: got segment r_out_link
+[robot_state_publisher-2] [INFO] [1797080739.425789588] [robot_state_publisher]: got segment tcp_link
+[robot_state_publisher-2] [INFO] [1797080739.425814161] [robot_state_publisher]: got segment wheel_lb_link
+[robot_state_publisher-2] [INFO] [1797080739.425839336] [robot_state_publisher]: got segment wheel_lf_link
+[robot_state_publisher-2] [INFO] [1797080739.425863925] [robot_state_publisher]: got segment wheel_rb_link
+[robot_state_publisher-2] [INFO] [1797080739.425888515] [robot_state_publisher]: got segment wheel_rf_link
+[robot_description_pub-3] [INFO] [1797080740.778994264] [robot_description_pub]: robot_description_pub 就绪（30319 bytes），持续发布 /robot_description
+[odom_publisher-5] [INFO] [1797080741.510818378] [odom_publisher]: [1;32modom_publisher started[0m
+[servo_controller-7] [INFO] [1797080741.524328055] [servo_controller]: Loading joint arm_joint1: id=0, orientation=1
+[servo_controller-7] [INFO] [1797080741.526119037] [servo_controller]: Loading joint arm_joint2: id=1, orientation=1
+[servo_controller-7] [INFO] [1797080741.527761493] [servo_controller]: Loading joint arm_joint3: id=2, orientation=1
+[servo_controller-7] [INFO] [1797080741.529370127] [servo_controller]: Loading joint arm_joint4: id=3, orientation=1
+[servo_controller-7] [INFO] [1797080741.531238987] [servo_controller]: Loading joint arm_joint5: id=4, orientation=1
+[servo_controller-7] [INFO] [1797080741.532966691] [servo_controller]: Loading joint r_joint: id=5, orientation=-1
+[base_driver-1] [INFO] [1797080741.866075760] [car1_base_driver]: Board connected: /dev/car1_stm32 @ 1000000
+[servo_controller-7] [INFO] [1797080741.976643439] [servo_controller]: Trajectory action server started: arm_controller/follow_joint_trajectory
+[servo_controller-7] [INFO] [1797080742.002062522] [servo_controller]: Trajectory action server started: gripper_controller/follow_joint_trajectory
+[servo_controller-7] [INFO] [1797080742.037524564] [servo_controller]: Waiting for car1_base_driver/init_finish...
+[base_driver-1] [INFO] [1797080742.104914203] [car1_base_driver]: Loaded servo offsets: {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+[base_driver-1] [INFO] [1797080742.107467249] [car1_base_driver]: car1_base_driver node started
+[servo_controller-7] [INFO] [1797080742.289937529] [servo_controller]: car1_base_driver ready.
+[servo_controller-7] [INFO] [1797080742.295587299] [servo_controller]: Waiting for car1_base_driver/bus_servo/get_state...
+[servo_controller-7] [INFO] [1797080742.297651710] [servo_controller]: get_state service ready.
+[servo_controller-7] [INFO] [1797080742.311543570] [servo_controller]: [1;32mservo_controller started (on-demand readback)[0m
+[INFO] [bash-9]: process has finished cleanly [pid 10962]
+[INFO] [launch.user]: [nav_chain] base_driver 就绪（/odom_raw 有数据）→ 启动 localization
+[INFO] [map_server-11]: process started with pid [11079]
+[INFO] [amcl-12]: process started with pid [11081]
+[INFO] [lifecycle_manager-13]: process started with pid [11083]
+[m1ct_d2-8] 状态切换
+[m1ct_d2-8] D2版本启动雷达
+[lifecycle_manager-13] [INFO] [1797080744.209832130] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-13] [INFO] [1797080744.266931850] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-12] [INFO] [1797080744.372260591] [amcl]: 
+[amcl-12] 	amcl lifecycle node launched. 
+[amcl-12] 	Waiting on external lifecycle transitions to activate
+[amcl-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1797080744.385860165] [amcl]: Creating
+[map_server-11] [INFO] [1797080744.405501263] [map_server]: 
+[map_server-11] 	map_server lifecycle node launched. 
+[map_server-11] 	Waiting on external lifecycle transitions to activate
+[map_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-11] [INFO] [1797080744.406839782] [map_server]: Creating
+[lifecycle_manager-13] [INFO] [1797080745.168968352] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1797080745.169122274] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-11] [INFO] [1797080745.171338999] [map_server]: Configuring
+[map_server-11] [INFO] [1797080745.171558816] [map_io]: Loading yaml file: /home/iflytek/ros2_ws/src/xflz_eai_car1/brics/maps/brics_prelim_field_nav.yaml
+[map_server-11] [INFO] [1797080745.173223689] [map_io]: resolution: 0.02
+[map_server-11] [INFO] [1797080745.173306910] [map_io]: origin[0]: -0.277
+[map_server-11] [INFO] [1797080745.173330920] [map_io]: origin[1]: -1.63
+[map_server-11] [INFO] [1797080745.173350881] [map_io]: origin[2]: 0
+[map_server-11] [INFO] [1797080745.173371345] [map_io]: free_thresh: 0.25
+[map_server-11] [INFO] [1797080745.173391375] [map_io]: occupied_thresh: 0.65
+[map_server-11] [INFO] [1797080745.173419278] [map_io]: mode: trinary
+[map_server-11] [INFO] [1797080745.173442648] [map_io]: negate: 0
+[map_server-11] [INFO] [1797080745.186145851] [map_io]: Loading image_file: /home/iflytek/ros2_ws/src/xflz_eai_car1/brics/maps/brics_prelim_field_nav.pgm
+[map_server-11] [INFO] [1797080745.208798313] [map_io]: Read map /home/iflytek/ros2_ws/src/xflz_eai_car1/brics/maps/brics_prelim_field_nav.pgm: 190 X 100 map @ 0.02 m/cell
+[lifecycle_manager-13] [INFO] [1797080745.251285148] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-12] [INFO] [1797080745.252144277] [amcl]: Configuring
+[amcl-12] [INFO] [1797080745.252436697] [amcl]: initTransforms
+[amcl-12] [INFO] [1797080745.304768103] [amcl]: initPubSub
+[amcl-12] [INFO] [1797080745.346627398] [amcl]: Subscribed to map topic.
+[lifecycle_manager-13] [INFO] [1797080745.375814581] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-11] [INFO] [1797080745.376922936] [map_server]: Activating
+[map_server-11] [INFO] [1797080745.377708722] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-12] [INFO] [1797080745.378121832] [amcl]: Received a 190 X 100 map @ 0.020 m/pix
+[lifecycle_manager-13] [INFO] [1797080745.491575902] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797080745.491710916] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-12] [INFO] [1797080745.492375373] [amcl]: Activating
+[amcl-12] [INFO] [1797080745.492499933] [amcl]: initialPoseReceived
+[amcl-12] [INFO] [1797080745.492739329] [amcl]: Setting pose (1797080745.492737): 0.013 -0.050 0.000
+[amcl-12] [INFO] [1797080745.493867510] [amcl]: Creating bond (amcl) to lifecycle manager.
+[amcl-12] [INFO] [1797080745.586585055] [amcl]: createLaserObject
+[lifecycle_manager-13] [INFO] [1797080745.616069316] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-13] [INFO] [1797080745.616178232] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-13] [INFO] [1797080745.616221338] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-12] [INFO] [1797080745.888245768] [amcl]: Message Filter dropping message: frame 'laser_link' at time 1797080745.288 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [bash-10]: process has finished cleanly [pid 10967]
+[INFO] [launch.user]: [nav_chain] map_server 就绪（/map 有数据）→ 启动 navigation
+[INFO] [controller_server-14]: process started with pid [11254]
+[INFO] [planner_server-15]: process started with pid [11256]
+[INFO] [behavior_server-16]: process started with pid [11258]
+[INFO] [bt_navigator-17]: process started with pid [11260]
+[INFO] [velocity_smoother-18]: process started with pid [11262]
+[INFO] [lifecycle_manager-19]: process started with pid [11264]
+[INFO] [launch.user]: [chain] 启动完成 bt_navigator 进程已拉起
+[INFO] [launch.user]: [chain] 前置完成 bt_navigator → 启动 arm/camera/speech
+[INFO] [arm_controller-20]: process started with pid [11323]
+[INFO] [ascamera_node-21]: process started with pid [11325]
+[INFO] [wake_word_node-22]: process started with pid [11328]
+[INFO] [tts_node-23]: process started with pid [11330]
+[lifecycle_manager-19] [INFO] [1797080750.022782341] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-19] [INFO] [1797080750.080043346] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-14] [INFO] [1797080750.024191117] [controller_server]: 
+[controller_server-14] 	controller_server lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-16] [INFO] [1797080750.221182778] [behavior_server]: 
+[behavior_server-16] 	behavior_server lifecycle node launched. 
+[behavior_server-16] 	Waiting on external lifecycle transitions to activate
+[behavior_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch.user]: [chain] 启动完成 arm_controller 进程已拉起
+[INFO] [launch.user]: [chain] 启动完成 ascamera_node 进程已拉起
+[INFO] [launch.user]: [chain] 前置完成 ascamera_node → 启动 OCR
+[INFO] [launch.user]: [chain] 启动完成 wake_word_node 进程已拉起
+[INFO] [ocr_node-24]: process started with pid [11336]
+[INFO] [launch.user]: [chain] 启动完成 tts_node 进程已拉起
+[controller_server-14] [INFO] [1797080750.252955418] [controller_server]: Creating controller server
+[velocity_smoother-18] [INFO] [1797080750.591682897] [velocity_smoother]: 
+[velocity_smoother-18] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-18] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch.user]: [chain] 启动完成 ocr_node 进程已拉起
+[INFO] [launch.user]: [chain] 前置完成 ocr_node → 启动 CUBE（避 NPU 争抢）
+[controller_server-14] [INFO] [1797080750.814400993] [local_costmap.local_costmap]: 
+[controller_server-14] 	local_costmap lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1797080750.841609154] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [cube_detector-25]: process started with pid [11344]
+[planner_server-15] [INFO] [1797080750.869393837] [planner_server]: 
+[planner_server-15] 	planner_server lifecycle node launched. 
+[planner_server-15] 	Waiting on external lifecycle transitions to activate
+[planner_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-15] [INFO] [1797080750.928356934] [planner_server]: Creating
+[bt_navigator-17] [INFO] [1797080751.013309100] [bt_navigator]: 
+[bt_navigator-17] 	bt_navigator lifecycle node launched. 
+[bt_navigator-17] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-17] [INFO] [1797080751.013682718] [bt_navigator]: Creating
+[INFO] [launch.user]: [chain] 启动完成 cube_detector 进程已拉起
+[INFO] [launch.user]: [chain] 前置完成 cube_detector → 启动 mission_orchestrator
+[INFO] [mission_orchestrator-26]: process started with pid [11350]
+[INFO] [launch.user]: [chain] 启动完成 mission_orchestrator 进程已拉起
+[planner_server-15] [INFO] [1797080751.530733884] [global_costmap.global_costmap]: 
+[planner_server-15] 	global_costmap lifecycle node launched. 
+[planner_server-15] 	Waiting on external lifecycle transitions to activate
+[planner_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-15] [INFO] [1797080751.533059283] [global_costmap.global_costmap]: Creating Costmap
+[ascamera_node-21] [INFO] [1797080751.604536133] [ascamera_hp60c.camera_publisher]: get depth_width 640
+[ascamera_node-21] [INFO] [1797080751.712769063] [ascamera_hp60c.camera_publisher]: get depth_height 480
+[ascamera_node-21] [INFO] [1797080751.714024440] [ascamera_hp60c.camera_publisher]: get rgb_width 640
+[ascamera_node-21] [INFO] [1797080751.714093382] [ascamera_hp60c.camera_publisher]: get rgb_height 480
+[ascamera_node-21] [INFO] [1797080751.714141431] [ascamera_hp60c.camera_publisher]: get set_fps 15
+[ascamera_node-21] [INFO] [1797080751.714175304] [ascamera_hp60c.camera_publisher]: hello world angstrong camera ros2 node
+[ascamera_node-21] [INFO] [1797080751.714575215] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:51[INFO] [CameraSrv.cpp] [35] [CameraSrv] Angstrong camera server
+[ascamera_node-21] [INFO] [1797080751.714702925] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:51[INFO] [CameraSrv.cpp] [45] [CameraSrv] Angstrong camera sdk version:v1.2.28.20241021
+[lifecycle_manager-19] [INFO] [1797080752.681942576] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-19] [INFO] [1797080752.682242076] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-14] [INFO] [1797080752.685195340] [controller_server]: Configuring controller interface
+[controller_server-14] [INFO] [1797080752.685854336] [controller_server]: getting goal checker plugins..
+[controller_server-14] [INFO] [1797080752.685974600] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-14] [INFO] [1797080752.686074226] [local_costmap.local_costmap]: Configuring
+[ascamera_node-21] [INFO] [1797080752.825110593] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:52[INFO] [CameraSrv.cpp] [112] [onAttached] attached
+[ascamera_node-21] [INFO] [1797080752.825260465] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:52[INFO] [CameraSrv.cpp] [149] [onAttached] this is a new attach device, create and open it
+[controller_server-14] [INFO] [1797080752.883329763] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-14] [INFO] [1797080752.972791385] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[ocr_node-24] [0m[INFO] [1797080753.454268966] [ocr_node]: OCR models loaded in 185 ms (det=/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_det_i8.rknn, rec=/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_rec_fp16.rknn)[0m
+[ocr_node-24] [0m[INFO] [1797080753.513201059] [ocr_node]: OCR node ready. rgb_topic=/ascamera_hp60c/camera_publisher/rgb0/image   service=/ocr_node/ocr   pub=/brics/ocr_result[0m
+[ascamera_node-21] [INFO] [1797080753.616781553] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraSrv.cpp] [158] [onAttached] get model type 9
+[ascamera_node-21] [INFO] [1797080753.617207926] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraSrv.cpp] [352] [getConfigFile] get file: /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+[ascamera_node-21] [INFO] [1797080753.617396491] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+[ascamera_node-21] [INFO] [1797080753.617464043] [ascamera_hp60c.camera_publisher]: usb camera
+[ascamera_node-21] [INFO] [1797080753.617501854] [ascamera_hp60c.camera_publisher]: bnum:1
+[ascamera_node-21] [INFO] [1797080753.617532705] [ascamera_hp60c.camera_publisher]: dnum:6
+[ascamera_node-21] [INFO] [1797080753.617564985] [ascamera_hp60c.camera_publisher]: port_numbers:1.1
+[ascamera_node-21] [INFO] [1797080753.617596765] [ascamera_hp60c.camera_publisher]: create a new publisher info set
+[controller_server-14] [INFO] [1797080753.780016194] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-14] [INFO] [1797080753.780135041] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-14] [INFO] [1797080753.782097263] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[ascamera_node-21] [INFO] [1797080753.847210932] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+[ascamera_node-21] [INFO] [1797080753.851985604] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [TfTreeFrameIdInfo.cpp] [11] [TfTreeFrameIdInfo] Namespace /ascamera_hp60c
+[ascamera_node-21] [INFO] [1797080753.958187293] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraHp60c.cpp] [1830] [getConfigurationParameters] according to the configuration file.
+[ascamera_node-21] [INFO] [1797080753.958417776] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraHp60c.cpp] [1535] [parseConfigFileParameter] moduleName:AS_CAM_HP60C
+[ascamera_node-21] [INFO] [1797080753.958742429] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraHp60c.cpp] [1562] [parseConfigFileParameter] Parsing config file /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+[ascamera_node-21] [INFO] [1797080753.959379688] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraHp60c.cpp] [1627] [parseConfigFileParameter] configuration protocol Version: v2.x
+[ascamera_node-21] [INFO] [1797080753.959587003] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraHp60c.cpp] [1638] [parseConfigFileParameter] configuration Version: v2.0.0.20230704
+[ascamera_node-21] [INFO] [1797080753.963976824] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:53[INFO] [CameraHp60c.cpp] [1803] [setParamersAfterOpenCam] Camera confiParaEnable true, setting configuration parameter
+[controller_server-14] [INFO] [1797080754.140044304] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-14] [INFO] [1797080754.192541825] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1797080754.234566912] [controller_server]: Created goal checker : parking_goal_checker of type nav2_controller::PositionGoalChecker
+[controller_server-14] [INFO] [1797080754.253201956] [controller_server]: Created goal checker : pickup_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1797080754.260217759] [controller_server]: Created goal checker : warehouse_scan_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1797080754.264833686] [controller_server]: Created goal checker : warehouse_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1797080754.268827486] [controller_server]: Controller Server has general_goal_checker parking_goal_checker pickup_goal_checker warehouse_scan_goal_checker warehouse_goal_checker  goal checkers available.
+[controller_server-14] [INFO] [1797080754.327163153] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-14] [INFO] [1797080754.369102317] [controller_server]: Setting transform_tolerance to 0.200000
+[ascamera_node-21] [INFO] [1797080755.450438688] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:55[ERROR] [XuCmdCameraHp60c.cpp] [454] [getMjpegSize] get mjpeg from xu command failed
+[ascamera_node-21] [INFO] [1797080755.450670024] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:55[INFO] [XuCmdCameraHp60c.cpp] [458] [getMjpegSize] mjpeg size:640x480
+[ascamera_node-21] [INFO] [1797080755.450771246] [ascamera_hp60c.camera_publisher]: camera opened
+[ascamera_node-21] [INFO] [1797080755.457907238] [ascamera_hp60c.camera_publisher]: get config info, ret 0, is_Registration 1
+[ascamera_node-21] [INFO] [1797080755.459499606] [ascamera_hp60c.camera_publisher]: #camera[0x55b4a2dab0] SN[ASC60CG19C00149]'s firmware version:DLS_VERc20865=:V01.09_2024110714:V01.19_2024110714:L01
+[ascamera_node-21] [INFO] [1797080755.460451861] [ascamera_hp60c.camera_publisher]: set depth resolution: 640 x 480 @ 15fps
+[ascamera_node-21] [INFO] [1797080755.461137603] [ascamera_hp60c.camera_publisher]: set rgb resolution: 640 x 480 @ 15fps
+[ascamera_node-21] [INFO] [1797080755.471859891] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:55[INFO] [CameraHp60c.cpp] [259] [startStreaming] start streaming
+[ascamera_node-21] [INFO] [1797080755.472181347] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:55[INFO] [CameraSrv.cpp] [206] [onAttached] attached end
+[controller_server-14] [INFO] [1797080755.572343310] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-14] [INFO] [1797080755.600635251] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080755.602493268] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-14] [INFO] [1797080755.609406457] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080755.611143757] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-14] [INFO] [1797080755.648921208] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080755.656240442] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-14] [INFO] [1797080755.664543420] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080755.676895357] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-14] [INFO] [1797080755.679151326] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080755.680026155] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-14] [INFO] [1797080755.681688920] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080755.682547823] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-14] [INFO] [1797080755.704287106] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080755.746982354] [controller_server]: Created controller : PreciseFollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-14] [INFO] [1797080755.867773029] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-14] [INFO] [1797080756.236236201] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-14] [INFO] [1797080756.246946527] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080756.252987224] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-14] [INFO] [1797080756.274699344] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080756.276673046] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-14] [INFO] [1797080756.280617409] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080756.298826035] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-14] [INFO] [1797080756.308051525] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080756.308721973] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-14] [INFO] [1797080756.310300464] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080756.310932089] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-14] [INFO] [1797080756.350453653] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080756.387273423] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-14] [INFO] [1797080756.419617174] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1797080756.419831992] [controller_server]: Controller Server has FollowPath PreciseFollowPath  controllers available.
+[ascamera_node-21] [INFO] [1797080756.748660733] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:56[WARN] [CameraHp60c.cpp] [784] [processRawData] wrong size, read :32719,but framesize:386733854
+[ascamera_node-21] [INFO] [1797080756.750937487] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:56[WARN] [CameraHp60c.cpp] [784] [processRawData] wrong size, read :16363,but framesize:2383648275
+[ascamera_node-21] [INFO] [1797080756.751959747] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:56[WARN] [CameraHp60c.cpp] [784] [processRawData] wrong size, read :32728,but framesize:313856695
+[ascamera_node-21] [INFO] [1797080756.801442329] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:56[WARN] [CameraHp60c.cpp] [784] [processRawData] wrong size, read :65517,but framesize:2885681152
+[ascamera_node-21] [INFO] [1797080756.822428338] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:56[INFO] [CameraHp60c.cpp] [911] [setInternalParameter] mjpeg info: size(640x480)
+[ascamera_node-21] [INFO] [1797080757.475028069] [ascamera_hp60c.camera_publisher]: SN [ ASC60CG19C00149 ]'s parameter:
+[ascamera_node-21] [INFO] [1797080757.475307949] [ascamera_hp60c.camera_publisher]: irfx: 450.407
+[ascamera_node-21] [INFO] [1797080757.475404694] [ascamera_hp60c.camera_publisher]: irfy: 450.76
+[ascamera_node-21] [INFO] [1797080757.475502498] [ascamera_hp60c.camera_publisher]: ircx: 319.206
+[ascamera_node-21] [INFO] [1797080757.475542381] [ascamera_hp60c.camera_publisher]: ircy: 240.215
+[ascamera_node-21] [INFO] [1797080757.475575980] [ascamera_hp60c.camera_publisher]: rgbfx: 595.659
+[ascamera_node-21] [INFO] [1797080757.475608731] [ascamera_hp60c.camera_publisher]: rgbfy: 596.597
+[ascamera_node-21] [INFO] [1797080757.475719523] [ascamera_hp60c.camera_publisher]: rgbcx: 342.945
+[ascamera_node-21] [INFO] [1797080757.475764795] [ascamera_hp60c.camera_publisher]: rgbcy: 239.532
+[ascamera_node-21] 
+[lifecycle_manager-19] [INFO] [1797080757.526348639] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-15] [INFO] [1797080757.528071347] [planner_server]: Configuring
+[planner_server-15] [INFO] [1797080757.528275401] [global_costmap.global_costmap]: Configuring
+[ascamera_node-21] [INFO] [1797080757.646072621] [ascamera_hp60c.camera_publisher]: publish depth info
+[ascamera_node-21] [INFO] [1797080757.663076540] [ascamera_hp60c.camera_publisher]: publish pointcloud
+[ascamera_node-21] [INFO] [1797080757.788160215] [ascamera_hp60c.camera_publisher]: publish color(rgb) info
+[planner_server-15] [INFO] [1797080757.914331363] [global_costmap.global_costmap]: Using plugin "static_layer"
+[ascamera_node-21] [INFO] [1797080758.014112528] [ascamera_hp60c.camera_publisher]: 2026-12-12 21:05:58[INFO] [CameraHp60c.cpp] [1148] [streamCallback] set gain ret 0, gain 1
+[planner_server-15] [INFO] [1797080758.096608685] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-15] [INFO] [1797080758.207919320] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-15] [INFO] [1797080758.210040347] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-15] [INFO] [1797080758.293622922] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-15] [INFO] [1797080758.814035281] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-15] [INFO] [1797080758.814174026] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-15] [INFO] [1797080758.816355942] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-15] [INFO] [1797080760.218001123] [planner_server]: Created global planner plugin GridBased of type nav2_theta_star_planner/ThetaStarPlanner
+[planner_server-15] [INFO] [1797080760.225679626] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 190 X 100 at 0.020000 m/pix
+[planner_server-15] [INFO] [1797080760.238892965] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-19] [INFO] [1797080761.206404609] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-16] [INFO] [1797080761.210119651] [behavior_server]: Configuring
+[cube_detector-25] /home/iflytek/ros2_venv/lib/python3.10/site-packages/rknnlite/api/rknn_lite.py:41: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[cube_detector-25]   import pkg_resources
+[behavior_server-16] [INFO] [1797080761.727046265] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-16] [INFO] [1797080761.759385284] [behavior_server]: Configuring spin
+[behavior_server-16] [INFO] [1797080762.106059838] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-16] [INFO] [1797080762.123771781] [behavior_server]: Configuring backup
+[behavior_server-16] [INFO] [1797080762.465805684] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-16] [INFO] [1797080762.484437810] [behavior_server]: Configuring drive_on_heading
+[behavior_server-16] [INFO] [1797080762.646547661] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-16] [INFO] [1797080762.695999266] [behavior_server]: Configuring assisted_teleop
+[behavior_server-16] [INFO] [1797080762.913135589] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-16] [INFO] [1797080762.926518469] [behavior_server]: Configuring wait
+[arm_controller-20] [INFO] [1797080762.953652888] [arm_controller]: arm_controller started (Level 3: step-wise IK)
+[lifecycle_manager-19] [INFO] [1797080763.039022027] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-17] [INFO] [1797080763.040407657] [bt_navigator]: Configuring
+[mission_orchestrator-26] [0m[INFO] [1797080763.420035356] [mission_orchestrator]: STATE: IDLE[0m
+[cube_detector-25] W rknn-toolkit-lite2 version: 2.3.2
+[mission_orchestrator-26] [0m[INFO] [1797080763.902862098] [mission_orchestrator]: mission_orchestrator 就绪。dry_run=False auto_start=False loops=3。启动: /mission_orchestrator/start (service)[0m
+[cube_detector-25] I RKNN: [21:06:04.171] RKNN Runtime Information, librknnrt version: 2.3.2 (429f97ae6b@2025-04-09T09:09:27)
+[cube_detector-25] I RKNN: [21:06:04.171] RKNN Driver Information, version: 0.9.8
+[cube_detector-25] I RKNN: [21:06:04.172] RKNN Model Information, version: 6, toolkit version: 2.3.0(compiler version: 2.3.0 (c949ad889d@2024-11-07T11:39:30)), target: RKNPU f2, target platform: rk3576, framework name: ONNX, framework layout: NCHW, model inference type: static_shape
+[cube_detector-25] W RKNN: [21:06:04.221] query RKNN_QUERY_INPUT_DYNAMIC_RANGE error, rknn model is static shape type, please export rknn with dynamic_shapes
+[cube_detector-25] W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+[lifecycle_manager-19] [INFO] [1797080764.344159238] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-18] [INFO] [1797080764.347177363] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-19] [INFO] [1797080764.429768425] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-14] [INFO] [1797080764.432218298] [controller_server]: Activating
+[controller_server-14] [INFO] [1797080764.432338829] [local_costmap.local_costmap]: Activating
+[controller_server-14] [INFO] [1797080764.432405229] [local_costmap.local_costmap]: Checking transform
+[controller_server-14] [INFO] [1797080764.432663644] [local_costmap.local_costmap]: start
+[controller_server-14] [INFO] [1797080764.486770650] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[cube_detector-25] [0m[INFO] [1797080764.497012617] [cube_detector]: cube_detector ready, model=/home/iflytek/ros2_ws/install/car1_yolo_perception/share/car1_yolo_perception/models/item_detect.rknn, labels=18[0m
+[lifecycle_manager-19] [INFO] [1797080764.660594338] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-19] [INFO] [1797080764.660841681] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-15] [INFO] [1797080764.662861246] [planner_server]: Activating
+[planner_server-15] [INFO] [1797080764.663008966] [global_costmap.global_costmap]: Activating
+[planner_server-15] [INFO] [1797080764.663060573] [global_costmap.global_costmap]: Checking transform
+[planner_server-15] [INFO] [1797080764.663294162] [global_costmap.global_costmap]: start
+[planner_server-15] [INFO] [1797080764.717229663] [planner_server]: Activating plugin GridBased of type nav2_theta_star_planner
+[planner_server-15] [INFO] [1797080764.736708063] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-19] [INFO] [1797080764.879908121] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-19] [INFO] [1797080764.880201627] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-16] [INFO] [1797080764.881848495] [behavior_server]: Activating
+[behavior_server-16] [INFO] [1797080764.881987280] [behavior_server]: Activating spin
+[behavior_server-16] [INFO] [1797080764.882041633] [behavior_server]: Activating backup
+[behavior_server-16] [INFO] [1797080764.882077954] [behavior_server]: Activating drive_on_heading
+[behavior_server-16] [INFO] [1797080764.882111554] [behavior_server]: Activating assisted_teleop
+[behavior_server-16] [INFO] [1797080764.882145414] [behavior_server]: Activating wait
+[behavior_server-16] [INFO] [1797080764.882196907] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-19] [INFO] [1797080765.023109435] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-19] [INFO] [1797080765.023375894] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-17] [INFO] [1797080765.026396899] [bt_navigator]: Activating
+[bt_navigator-17] [INFO] [1797080765.699609825] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-19] [INFO] [1797080765.849087995] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-19] [INFO] [1797080765.849238053] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-18] [INFO] [1797080765.850821814] [velocity_smoother]: Activating
+[velocity_smoother-18] [INFO] [1797080765.851065297] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-19] [INFO] [1797080766.020612983] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-19] [INFO] [1797080766.020735071] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-19] [INFO] [1797080766.020771015] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[wake_word_node-22] 2026-12-12 21:06:07,683 KWS: KWS 引擎就绪
+[mission_orchestrator-26] [0m[INFO] [1797080768.353848262] [mission_orchestrator]: ========== [STARTUP] 模块就绪自检 ==========[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.356138952] [mission_orchestrator]:   [STARTUP] NAV    ✔  就绪[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.410432204] [mission_orchestrator]:   [STARTUP] ARM    ✔  就绪[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.414614611] [mission_orchestrator]:   [STARTUP] CAMERA ✔  就绪[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.420024462] [mission_orchestrator]:   [STARTUP] OCR    ✔  就绪[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.426346367] [mission_orchestrator]:   [STARTUP] CUBE   ✔  就绪[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.480111997] [mission_orchestrator]:   [STARTUP] KWS    ✔  就绪[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.482395417] [mission_orchestrator]:   [STARTUP] ASR    ✔  就绪[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.510810123] [mission_orchestrator]:   [STARTUP] TTS    ✔  就绪[0m
+[mission_orchestrator-26] [33m[WARN] [1797080768.520040130] [mission_orchestrator]:   [STARTUP] LLM    ✘  (软依赖)未就绪，不阻塞任务. 排查建议: 语音意图分类 LLM（wake_word_node 内嵌 Qwen 0.8B）；检查 8080 端口服务、Qwen rkllm 模型路径[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.558799326] [mission_orchestrator]: ========== [STARTUP] 自检结束 ==========[0m
+[mission_orchestrator-26] [33m[WARN] [1797080768.563044140] [mission_orchestrator]: [STARTUP] 核心模块全部就绪，软依赖未就绪（不阻塞）: LLM[0m
+[mission_orchestrator-26] [0m[INFO] [1797080768.567294460] [mission_orchestrator]: [STARTUP] ✔✔ 核心模块就绪，可正常执行任务[0m
+[wake_word_node-22] 2026-12-12 21:06:10,138 ASR: ASR 引擎就绪（modified_beam_search，已加载热词）
+[wake_word_node-22] [INFO] [1797080770.263877612] [wake_word_node]: 启动 LLM 服务（端口 8080）
+[tts_node-23] [INFO] [1797080772.016320099] [tts_node]: TTS 引擎就绪（Matcha-TTS）: /home/iflytek/models/tts
+[tts_node-23] [INFO] [1797080772.127931340] [tts_node]: TTS node started. engine=sherpa voice=xiaoyan speed=1.0 gain=3.0 vol=100
+[wake_word_node-22] [INFO] [1797080777.800048072] [wake_word_node]: LLM 服务就绪
+[wake_word_node-22] [INFO] [1797080777.810016018] [wake_word_node]: 录音线程: plughw:0,0
+[wake_word_node-22] [INFO] [1797080777.818386820] [wake_word_node]: wake_word_node 就绪。唤醒="小飞小飞" 设备=plughw:0,0 LLM=http://127.0.0.1:8080 触发 service=/mission_orchestrator/start
+[wake_word_node-22] Current sample rate: 16000
+[wake_word_node-22] Recording started!
+[wake_word_node-22] [INFO] [1797080777.839084964] [wake_word_node]: 采样率: expected=16000 actual=16000 effective=16000
+[mission_orchestrator-26] [0m[INFO] [1797080795.913850420] [mission_orchestrator]: STATE: INIT[0m
+[mission_orchestrator-26] [0m[INFO] [1797080796.485732725] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080796.487709232] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080798.593222031] [mission_orchestrator]: [arm] navigation 到位（最大偏差 5 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080798.594686846] [mission_orchestrator]: STATE: LEAVE_PARKING  (succeeded)[0m
+[wake_word_node-22] [INFO] [1797080798.600267849] [wake_word_node]: 任务运行中，暂停唤醒（防止误触发）
+[mission_orchestrator-26] [0m[INFO] [1797080798.703459765] [mission_orchestrator]: [nav] -> pickup_1[0m
+[bt_navigator-17] [INFO] [1797080799.392599112] [bt_navigator]: Begin navigating from current location (0.01, -0.05) to (0.22, -0.51)
+[controller_server-14] [INFO] [1797080799.675268886] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080800.775918834] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080801.775908492] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080802.775904052] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080803.875956925] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080804.875936112] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080805.875915284] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080806.875899997] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080807.975908276] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080808.975918301] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080809.975904662] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080811.075958444] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080812.075954386] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080812.476262771] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080812.479402938] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797080812.494234307] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1797080812.502331773] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1797080812.673569267] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-14] [INFO] [1797080813.103200642] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080814.102965648] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080815.102922646] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080816.203056320] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080817.202933234] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080817.703066392] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080817.705807634] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-16] [INFO] [1797080817.724921663] [behavior_server]: Running backup
+[behavior_server-16] [INFO] [1797080817.726086619] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-16] [INFO] [1797080820.925862600] [behavior_server]: backup completed successfully
+[controller_server-14] [INFO] [1797080820.966806532] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080822.067535956] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080823.067554601] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080824.067525534] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080825.167531935] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080826.167535743] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080827.167539155] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080827.967857362] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080827.970775242] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797080827.983961121] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1797080827.986328363] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080828.186769219] [controller_server]: Passing new path to controller.
+[mission_orchestrator-26] [0m[INFO] [1797080828.603768978] [mission_orchestrator]: LEAVE_PARKING: timeout (30.0s)[0m
+[mission_orchestrator-26] [33m[WARN] [1797080828.609435857] [mission_orchestrator]: [RETRY] LEAVE_PARKING：LEAVE_PARKING: timeout (30.0s)，继续 LEAVE_PARKING[0m
+[mission_orchestrator-26] [0m[INFO] [1797080828.617080067] [mission_orchestrator]: STATE: RETRY_STEP  (aborted)[0m
+[bt_navigator-17] [ERROR] [1797080828.635673678] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-17] [INFO] [1797080828.638019129] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-17] [INFO] [1797080828.639252561] [bt_navigator]: Goal canceled
+[controller_server-14] [INFO] [1797080828.686790797] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1797080828.687072836] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[mission_orchestrator-26] [0m[INFO] [1797080829.709475249] [mission_orchestrator]: STATE: LEAVE_PARKING  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080829.904713250] [mission_orchestrator]: [nav] -> pickup_1[0m
+[bt_navigator-17] [INFO] [1797080829.906386003] [bt_navigator]: Begin navigating from current location (0.22, -0.54) to (0.22, -0.51)
+[controller_server-14] [INFO] [1797080830.168233752] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080831.269284393] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080832.269288451] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080833.269296506] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080834.269296973] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080835.269721936] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080835.273484392] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797080835.278644681] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080836.379521243] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080836.879812557] [controller_server]: Reached the goal!
+[bt_navigator-17] [INFO] [1797080836.907038981] [bt_navigator]: Goal succeeded
+[mission_orchestrator-26] [0m[INFO] [1797080836.913616194] [mission_orchestrator]: [nav] pickup_1 到达（偏差 3cm < 10cm）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080836.915031959] [mission_orchestrator]: STATE: GOTO_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080837.516142257] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080837.518696806] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080839.629800817] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080839.631768516] [mission_orchestrator]: STATE: LOCATE_CUBE  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080843.812883768] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080844.515695296] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080844.517842760] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080846.638368663] [mission_orchestrator]: [arm] located_item 到位（最大偏差 14 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080847.926653469] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360[0m
+[mission_orchestrator-26] [0m[INFO] [1797080848.568749771] [mission_orchestrator]: [arm] set_pose pickup_search_check (dur=1.6s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080848.601554207] [mission_orchestrator]: [arm] 等待 pickup_search_check 运动完成 (1.6s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080851.253280950] [mission_orchestrator]: [arm] pickup_search_check 到位（最大偏差 16 ticks ≤ 30）[0m
+[mission_orchestrator-26] [33m[WARN] [1797080851.269551836] [mission_orchestrator]: [RETRY] SEARCH_PICKUP：SEARCH_PICKUP: 搜索时等待车身航向，继续 SEARCH_PICKUP[0m
+[mission_orchestrator-26] [0m[INFO] [1797080851.272850762] [mission_orchestrator]: STATE: RETRY_STEP  (aborted)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080852.312142789] [mission_orchestrator]: STATE: SEARCH_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [33m[WARN] [1797080852.526379926] [mission_orchestrator]: [RETRY] SEARCH_PICKUP：SEARCH_PICKUP: 搜索时等待车身航向，继续 DEFER_PICKUP[0m
+[mission_orchestrator-26] [0m[INFO] [1797080852.536795884] [mission_orchestrator]: STATE: RETRY_STEP  (aborted)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080853.605413988] [mission_orchestrator]: STATE: DEFER_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080854.217226870] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080854.219403873] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080856.328673865] [mission_orchestrator]: [arm] navigation 到位（最大偏差 9 ticks ≤ 30）[0m
+[mission_orchestrator-26] [33m[WARN] [1797080856.332065423] [mission_orchestrator]: [RETRY_PICKUP] 第 1 块稍后重试：SEARCH_PICKUP: 搜索时等待车身航向[0m
+[mission_orchestrator-26] [0m[INFO] [1797080856.333802972] [mission_orchestrator]: --- 取物点 2/3 ---[0m
+[mission_orchestrator-26] [0m[INFO] [1797080856.335688011] [mission_orchestrator]: STATE: GOTO_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080856.402114889] [mission_orchestrator]: [nav] -> pickup_2[0m
+[bt_navigator-17] [INFO] [1797080856.404055511] [bt_navigator]: Begin navigating from current location (0.18, -0.51) to (1.43, -0.89)
+[controller_server-14] [INFO] [1797080856.685649512] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080857.786433395] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080858.786823474] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080859.786407425] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080860.886418927] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080861.886440919] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080862.886439348] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080863.986415967] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080864.986408054] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080865.986448613] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080866.886503719] [controller_server]: Reached the goal!
+[bt_navigator-17] [INFO] [1797080866.914692947] [bt_navigator]: Goal succeeded
+[mission_orchestrator-26] [0m[INFO] [1797080867.006743093] [mission_orchestrator]: [nav] pickup_2 到达（偏差 4cm < 10cm）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080867.529808615] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080867.533413899] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080869.640166092] [mission_orchestrator]: [arm] located_item 到位（最大偏差 14 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080869.641939952] [mission_orchestrator]: STATE: LOCATE_CUBE  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080873.707907278] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080874.425857456] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080874.427601057] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080876.536271237] [mission_orchestrator]: [arm] located_item 到位（最大偏差 14 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080877.224441001] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360[0m
+[mission_orchestrator-26] [0m[INFO] [1797080877.817011915] [mission_orchestrator]: [arm] set_pose pickup_search_check (dur=1.6s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080877.819965735] [mission_orchestrator]: [arm] 等待 pickup_search_check 运动完成 (1.6s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080880.030559911] [mission_orchestrator]: [arm] pickup_search_check 到位（最大偏差 14 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080881.841558372] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +90.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080881.902697379] [mission_orchestrator]: [nav] -> ('spin', 1.5707963267948966)[0m
+[behavior_server-16] [INFO] [1797080881.904761440] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080881.905161969] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-16] [INFO] [1797080883.206899180] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080883.416810831] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +19.1°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080883.520498164] [mission_orchestrator]: [nav] -> ('spin', 0.3334522611112689)[0m
+[behavior_server-16] [INFO] [1797080883.523213399] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080883.523511065] [behavior_server]: Turning 0.33 for spin behavior.
+[behavior_server-16] [INFO] [1797080884.024115852] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080884.116581667] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -57.9°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080884.211571260] [mission_orchestrator]: [nav] -> ('spin', -1.0105442198867198)[0m
+[behavior_server-16] [INFO] [1797080884.213796467] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080884.213938923] [behavior_server]: Turning -1.01 for spin behavior.
+[behavior_server-16] [INFO] [1797080885.314570389] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080885.417481636] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -16.4°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080885.514064570] [mission_orchestrator]: [nav] -> ('spin', -0.2859451745982433)[0m
+[behavior_server-16] [INFO] [1797080885.515892230] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080885.516333655] [behavior_server]: Turning -0.29 for spin behavior.
+[behavior_server-16] [INFO] [1797080885.816887998] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080886.004284723] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +28.3°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080886.111314468] [mission_orchestrator]: [nav] -> ('spin', 0.49319128706976834)[0m
+[behavior_server-16] [INFO] [1797080886.112841429] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080886.113020041] [behavior_server]: Turning 0.49 for spin behavior.
+[behavior_server-16] [INFO] [1797080887.013762917] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080887.316875787] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +22.2°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080887.403228871] [mission_orchestrator]: [nav] -> ('spin', 0.3875923522216089)[0m
+[behavior_server-16] [INFO] [1797080887.405108398] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080887.405429377] [behavior_server]: Turning 0.39 for spin behavior.
+[behavior_server-16] [INFO] [1797080888.105946828] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080888.202148525] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -34.1°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080888.304933383] [mission_orchestrator]: [nav] -> ('spin', -0.5944722318646578)[0m
+[behavior_server-16] [INFO] [1797080888.306286012] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080888.306498826] [behavior_server]: Turning -0.59 for spin behavior.
+[behavior_server-16] [INFO] [1797080889.307333047] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080889.516319391] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -4.4°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080889.601457151] [mission_orchestrator]: [nav] -> ('spin', -0.07638967073025071)[0m
+[behavior_server-16] [INFO] [1797080889.602830873] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080889.602982413] [behavior_server]: Turning -0.08 for spin behavior.
+[behavior_server-16] [INFO] [1797080889.703733900] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080890.028229965] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +14.5°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080890.121322675] [mission_orchestrator]: [nav] -> ('spin', 0.25228882581295586)[0m
+[behavior_server-16] [INFO] [1797080890.125085031] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080890.125419171] [behavior_server]: Turning 0.25 for spin behavior.
+[behavior_server-16] [INFO] [1797080890.726442371] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080890.931101994] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +14.7°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080891.008949758] [mission_orchestrator]: [nav] -> ('spin', 0.2564155821595602)[0m
+[behavior_server-16] [INFO] [1797080891.015703202] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080891.015908042] [behavior_server]: Turning 0.26 for spin behavior.
+[behavior_server-16] [INFO] [1797080891.516730000] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080891.908459692] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -27.2°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080892.015610665] [mission_orchestrator]: [nav] -> ('spin', -0.4751904921576813)[0m
+[behavior_server-16] [INFO] [1797080892.016919611] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080892.017184423] [behavior_server]: Turning -0.48 for spin behavior.
+[behavior_server-16] [INFO] [1797080892.819049684] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080893.237773914] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -6.3°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080893.306720108] [mission_orchestrator]: [nav] -> ('spin', -0.10909017878562821)[0m
+[behavior_server-16] [INFO] [1797080893.310779380] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080893.311078199] [behavior_server]: Turning -0.11 for spin behavior.
+[behavior_server-16] [INFO] [1797080893.811599530] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080894.005575879] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +11.9°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080894.134553471] [mission_orchestrator]: [nav] -> ('spin', 0.2082435938294882)[0m
+[behavior_server-16] [INFO] [1797080894.153155926] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080894.153413201] [behavior_server]: Turning 0.21 for spin behavior.
+[behavior_server-16] [INFO] [1797080895.159334962] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [33m[WARN] [1797080895.469632515] [mission_orchestrator]: [RETRY] SEARCH_PICKUP：SEARCH_PICKUP: 搜索时等待车身航向，继续 SEARCH_PICKUP[0m
+[mission_orchestrator-26] [0m[INFO] [1797080895.486395704] [mission_orchestrator]: STATE: RETRY_STEP  (aborted)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080896.806161547] [mission_orchestrator]: STATE: SEARCH_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [33m[WARN] [1797080897.066127662] [mission_orchestrator]: [RETRY] SEARCH_PICKUP：SEARCH_PICKUP: 搜索时等待车身航向，继续 SEARCH_PICKUP[0m
+[mission_orchestrator-26] [0m[INFO] [1797080897.072422588] [mission_orchestrator]: STATE: RETRY_STEP  (aborted)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080898.115250586] [mission_orchestrator]: STATE: SEARCH_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [33m[WARN] [1797080898.311832877] [mission_orchestrator]: [RETRY] SEARCH_PICKUP：SEARCH_PICKUP: 搜索时等待车身航向，继续 DEFER_PICKUP[0m
+[mission_orchestrator-26] [0m[INFO] [1797080898.314252008] [mission_orchestrator]: STATE: RETRY_STEP  (aborted)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080899.401186512] [mission_orchestrator]: STATE: DEFER_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080900.021350692] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080900.022992231] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080902.128906116] [mission_orchestrator]: [arm] navigation 到位（最大偏差 5 ticks ≤ 30）[0m
+[mission_orchestrator-26] [33m[WARN] [1797080902.132693016] [mission_orchestrator]: [RETRY_PICKUP] 第 2 块稍后重试：SEARCH_PICKUP: 搜索时等待车身航向[0m
+[mission_orchestrator-26] [0m[INFO] [1797080902.134821071] [mission_orchestrator]: --- 取物点 3/3 ---[0m
+[mission_orchestrator-26] [0m[INFO] [1797080902.138294451] [mission_orchestrator]: STATE: GOTO_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080902.210879014] [mission_orchestrator]: [nav] -> pickup_3[0m
+[bt_navigator-17] [INFO] [1797080902.213253572] [bt_navigator]: Begin navigating from current location (1.39, -0.90) to (1.59, -1.30)
+[controller_server-14] [INFO] [1797080902.486378138] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-17] [WARN] [1797080903.524067441] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-14] [INFO] [1797080903.588327211] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080904.586931715] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080905.586921254] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080906.686939522] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080907.686928705] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080908.686922121] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080909.686922855] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080909.687602123] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080909.689521490] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797080909.714267159] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1797080909.716121345] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1797080909.895629587] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-14] [WARN] [1797080909.926457477] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-14] [INFO] [1797080910.719235265] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080911.816493345] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080912.816515858] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080913.816430900] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080914.816432890] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080914.916651079] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080914.921146782] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797080914.933987349] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-15] [INFO] [1797080914.935120629] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-15] [WARN] [1797080915.687007276] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 1.3328 Hz
+[controller_server-14] [INFO] [1797080915.706247429] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080916.806917353] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080917.806926241] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080918.810196092] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080919.906909363] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080920.707224601] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080920.710008946] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1797080920.724083282] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1797080920.725527592] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080920.860396621] [controller_server]: Passing new path to controller.
+[controller_server-14] [WARN] [1797080920.904906098] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-14] [WARN] [1797080920.927501508] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-14] [INFO] [1797080921.925982701] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080922.925969114] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080924.025974151] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080925.025972995] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1797080925.926355874] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1797080925.929418818] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-16] [INFO] [1797080925.944812828] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080925.944975368] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-16] [INFO] [1797080927.145479868] [behavior_server]: spin completed successfully
+[controller_server-14] [INFO] [1797080927.200448798] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1797080928.302554972] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080929.302556890] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080930.302577258] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080931.402553152] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1797080931.602657098] [controller_server]: Reached the goal!
+[bt_navigator-17] [INFO] [1797080931.613820511] [bt_navigator]: Goal succeeded
+[mission_orchestrator-26] [0m[INFO] [1797080931.709564437] [mission_orchestrator]: [nav] pickup_3 到达（偏差 4cm < 10cm）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080932.227997237] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080932.229818435] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080934.339250226] [mission_orchestrator]: [arm] located_item 到位（最大偏差 14 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080934.341133549] [mission_orchestrator]: STATE: LOCATE_CUBE  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080938.407216410] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080939.115525000] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080939.117156017] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080941.225871965] [mission_orchestrator]: [arm] located_item 到位（最大偏差 14 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080942.132248355] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360[0m
+[mission_orchestrator-26] [0m[INFO] [1797080942.716511089] [mission_orchestrator]: [arm] set_pose pickup_search_check (dur=1.6s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080942.719042312] [mission_orchestrator]: [arm] 等待 pickup_search_check 运动完成 (1.6s)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080944.927663271] [mission_orchestrator]: [arm] pickup_search_check 到位（最大偏差 17 ticks ≤ 30）[0m
+[mission_orchestrator-26] [0m[INFO] [1797080946.514138602] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +90.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080946.601453088] [mission_orchestrator]: [nav] -> ('spin', 1.5707963267948966)[0m
+[behavior_server-16] [INFO] [1797080946.603481090] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080946.603674118] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-16] [INFO] [1797080947.904383069] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080948.009388914] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +5.4°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080948.104546367] [mission_orchestrator]: [nav] -> ('spin', 0.09402862765039632)[0m
+[behavior_server-16] [INFO] [1797080948.106604727] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080948.106889268] [behavior_server]: Turning 0.09 for spin behavior.
+[behavior_server-16] [INFO] [1797080948.207609046] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080948.560992358] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -48.6°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080948.607677909] [mission_orchestrator]: [nav] -> ('spin', -0.8475885940501238)[0m
+[behavior_server-16] [INFO] [1797080948.612043764] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080948.612329695] [behavior_server]: Turning -0.85 for spin behavior.
+[behavior_server-16] [INFO] [1797080949.613052282] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080949.802077809] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -17.5°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080949.913434774] [mission_orchestrator]: [nav] -> ('spin', -0.30609937050163083)[0m
+[behavior_server-16] [INFO] [1797080949.917632224] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080949.917807492] [behavior_server]: Turning -0.31 for spin behavior.
+[behavior_server-16] [INFO] [1797080950.418547607] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080950.602562889] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +47.1°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080950.703762284] [mission_orchestrator]: [nav] -> ('spin', 0.8226672089541385)[0m
+[behavior_server-16] [INFO] [1797080950.706818846] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080950.707048840] [behavior_server]: Turning 0.82 for spin behavior.
+[behavior_server-16] [INFO] [1797080951.707923271] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080951.902404130] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +20.4°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080952.003119656] [mission_orchestrator]: [nav] -> ('spin', 0.35596559631635305)[0m
+[behavior_server-16] [INFO] [1797080952.004877308] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080952.005062987] [behavior_server]: Turning 0.36 for spin behavior.
+[behavior_server-16] [INFO] [1797080952.605638815] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080952.701289043] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -57.1°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080952.807982985] [mission_orchestrator]: [nav] -> ('spin', -0.9970293812316573)[0m
+[behavior_server-16] [INFO] [1797080952.811397804] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080952.811835136] [behavior_server]: Turning -1.00 for spin behavior.
+[behavior_server-16] [INFO] [1797080953.912456614] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080954.212194552] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +11.2°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080954.315713685] [mission_orchestrator]: [nav] -> ('spin', 0.19516730651968484)[0m
+[behavior_server-16] [INFO] [1797080954.317491710] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080954.317729971] [behavior_server]: Turning 0.20 for spin behavior.
+[behavior_server-16] [INFO] [1797080955.018438527] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080955.334647947] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +14.5°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080955.407373600] [mission_orchestrator]: [nav] -> ('spin', 0.2527100005543357)[0m
+[behavior_server-16] [INFO] [1797080955.414238168] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080955.414601221] [behavior_server]: Turning 0.25 for spin behavior.
+[behavior_server-16] [INFO] [1797080956.015260153] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080956.388302803] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -12.9°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080956.407822471] [mission_orchestrator]: [nav] -> ('spin', -0.22440459202758145)[0m
+[behavior_server-16] [INFO] [1797080956.410027915] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080956.410275209] [behavior_server]: Turning -0.22 for spin behavior.
+[behavior_server-16] [INFO] [1797080957.110796441] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [33m[WARN] [1797080957.630015801] [mission_orchestrator]: [RETRY] SEARCH_PICKUP：SEARCH_PICKUP: 搜索时等待车身航向，继续 SEARCH_PICKUP[0m
+[mission_orchestrator-26] [0m[INFO] [1797080957.635323722] [mission_orchestrator]: STATE: RETRY_STEP  (aborted)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080958.702167501] [mission_orchestrator]: STATE: SEARCH_PICKUP  (succeeded)[0m
+[mission_orchestrator-26] [0m[INFO] [1797080958.902417326] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +6.2°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080959.001525867] [mission_orchestrator]: [nav] -> ('spin', 0.10898531261922173)[0m
+[behavior_server-16] [INFO] [1797080959.002612723] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080959.003003201] [behavior_server]: Turning 0.11 for spin behavior.
+[behavior_server-16] [INFO] [1797080959.503613065] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080959.910716691] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -6.9°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080960.017252356] [mission_orchestrator]: [nav] -> ('spin', -0.11962572115653902)[0m
+[behavior_server-16] [INFO] [1797080960.020762573] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080960.021038873] [behavior_server]: Turning -0.12 for spin behavior.
+[behavior_server-16] [INFO] [1797080960.521544506] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080960.822364610] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -15.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080960.906977500] [mission_orchestrator]: [nav] -> ('spin', -0.26183836178519293)[0m
+[behavior_server-16] [INFO] [1797080960.908894922] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080960.909207549] [behavior_server]: Turning -0.26 for spin behavior.
+[behavior_server-16] [INFO] [1797080961.509897185] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080961.628715449] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +20.9°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080961.703309328] [mission_orchestrator]: [nav] -> ('spin', 0.3643791800737972)[0m
+[behavior_server-16] [INFO] [1797080961.705063606] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080961.705213567] [behavior_server]: Turning 0.36 for spin behavior.
+[behavior_server-16] [INFO] [1797080962.605784090] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080963.006079653] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +3.5°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080963.113108142] [mission_orchestrator]: [nav] -> ('spin', 0.061271520238340926)[0m
+[behavior_server-16] [INFO] [1797080963.114219245] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080963.114475405] [behavior_server]: Turning 0.06 for spin behavior.
+[behavior_server-16] [INFO] [1797080963.515178243] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080963.721804053] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -21.1°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080963.811884885] [mission_orchestrator]: [nav] -> ('spin', -0.3677595733399519)[0m
+[behavior_server-16] [INFO] [1797080963.815094747] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080963.815335122] [behavior_server]: Turning -0.37 for spin behavior.
+[behavior_server-16] [INFO] [1797080964.615980408] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080965.011301921] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +7.8°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080965.119519569] [mission_orchestrator]: [nav] -> ('spin', 0.13669063302183115)[0m
+[behavior_server-16] [INFO] [1797080965.121210534] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080965.121432766] [behavior_server]: Turning 0.14 for spin behavior.
+[behavior_server-16] [INFO] [1797080965.622360827] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080965.807321967] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +15.2°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080965.911699890] [mission_orchestrator]: [nav] -> ('spin', 0.26616260937436564)[0m
+[behavior_server-16] [INFO] [1797080965.913597343] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080965.913841045] [behavior_server]: Turning 0.27 for spin behavior.
+[behavior_server-16] [INFO] [1797080966.514479675] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080966.911822512] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -28.5°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080967.014670188] [mission_orchestrator]: [nav] -> ('spin', -0.4979378738470297)[0m
+[behavior_server-16] [INFO] [1797080967.015845164] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080967.016095330] [behavior_server]: Turning -0.50 for spin behavior.
+[behavior_server-16] [INFO] [1797080967.817034685] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080968.016210176] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -12.3°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080968.102683466] [mission_orchestrator]: [nav] -> ('spin', -0.21403008536615076)[0m
+[behavior_server-16] [INFO] [1797080968.104269975] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080968.104450781] [behavior_server]: Turning -0.21 for spin behavior.
+[behavior_server-16] [INFO] [1797080968.604934507] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080968.719297787] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +23.3°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080968.801920172] [mission_orchestrator]: [nav] -> ('spin', 0.4062080626302258)[0m
+[behavior_server-16] [INFO] [1797080968.803473646] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080968.803719327] [behavior_server]: Turning 0.41 for spin behavior.
+[behavior_server-16] [INFO] [1797080969.704446718] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080970.016072191] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -7.6°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080970.105649660] [mission_orchestrator]: [nav] -> ('spin', -0.1323892721933717)[0m
+[behavior_server-16] [INFO] [1797080970.107347029] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080970.107542096] [behavior_server]: Turning -0.13 for spin behavior.
+[behavior_server-16] [INFO] [1797080970.607918391] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080970.708932458] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -19.2°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080970.808175043] [mission_orchestrator]: [nav] -> ('spin', -0.33474998579232373)[0m
+[behavior_server-16] [INFO] [1797080970.817727386] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080970.818794995] [behavior_server]: Turning -0.33 for spin behavior.
+[behavior_server-16] [INFO] [1797080971.419758078] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080971.608428818] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +14.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080971.703067181] [mission_orchestrator]: [nav] -> ('spin', 0.24490170280384405)[0m
+[behavior_server-16] [INFO] [1797080971.704750030] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080971.704903183] [behavior_server]: Turning 0.24 for spin behavior.
+[behavior_server-16] [INFO] [1797080972.105757891] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080972.401810836] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +47.6°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080972.518108416] [mission_orchestrator]: [nav] -> ('spin', 0.8311168940309326)[0m
+[behavior_server-16] [INFO] [1797080972.519928981] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080972.520166996] [behavior_server]: Turning 0.83 for spin behavior.
+[behavior_server-16] [INFO] [1797080973.820715032] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080973.927313250] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +90.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080974.001022733] [mission_orchestrator]: [nav] -> ('spin', 1.5707963267948966)[0m
+[behavior_server-16] [INFO] [1797080974.002358502] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080974.002576002] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-16] [INFO] [1797080976.503133348] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080976.701879733] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -90.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080976.805198666] [mission_orchestrator]: [nav] -> ('spin', -1.5707963267948966)[0m
+[behavior_server-16] [INFO] [1797080976.807043237] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080976.807229517] [behavior_server]: Turning -1.57 for spin behavior.
+[behavior_server-16] [INFO] [1797080979.307739091] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080979.426738983] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -61.9°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080979.515125640] [mission_orchestrator]: [nav] -> ('spin', -1.0808786008935973)[0m
+[behavior_server-16] [INFO] [1797080979.516551602] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080979.516942258] [behavior_server]: Turning -1.08 for spin behavior.
+[behavior_server-16] [INFO] [1797080981.217462748] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080981.402386816] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +16.2°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080981.511026770] [mission_orchestrator]: [nav] -> ('spin', 0.2834497038781958)[0m
+[behavior_server-16] [INFO] [1797080981.517333110] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080981.517564828] [behavior_server]: Turning 0.28 for spin behavior.
+[behavior_server-16] [INFO] [1797080982.018231702] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080982.326208381] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +49.4°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080982.403920060] [mission_orchestrator]: [nav] -> ('spin', 0.8622093595375873)[0m
+[behavior_server-16] [INFO] [1797080982.406393333] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080982.406574293] [behavior_server]: Turning 0.86 for spin behavior.
+[behavior_server-16] [INFO] [1797080983.907129209] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080984.240081096] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 +90.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080984.310647709] [mission_orchestrator]: [nav] -> ('spin', 1.5707963267948966)[0m
+[behavior_server-16] [INFO] [1797080984.317175136] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080984.317364086] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-16] [INFO] [1797080986.818076787] [behavior_server]: spin completed successfully
+[mission_orchestrator-26] [0m[INFO] [1797080986.915418123] [mission_orchestrator]: [SEARCH_PICKUP] CHECK_360：转 -90.0°，目标相对方向 +90°[0m
+[mission_orchestrator-26] [0m[INFO] [1797080987.018159802] [mission_orchestrator]: [nav] -> ('spin', -1.5707963267948966)[0m
+[behavior_server-16] [INFO] [1797080987.026683186] [behavior_server]: Running spin
+[behavior_server-16] [INFO] [1797080987.027018125] [behavior_server]: Turning -1.57 for spin behavior.
+[mission_orchestrator-26] [0m[INFO] [1797080989.503423626] [mission_orchestrator]: STATE: IDLE[0m
+[behavior_server-16] [INFO] [1797080989.527241593] [behavior_server]: Canceling spin
+[behavior_server-16] [INFO] [1797080989.527629256] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[wake_word_node-22] [INFO] [1797080989.613254086] [wake_word_node]: 任务结束，恢复唤醒

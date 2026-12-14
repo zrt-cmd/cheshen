@@ -1,0 +1,152 @@
+[INFO] [1797073233.620502432] [mission_orchestrator]: STATE: IDLE
+[INFO] [1797073233.689347048] [mission_orchestrator]: mission_orchestrator 就绪。dry_run=False auto_start=False loops=3。启动: /mission_orchestrator/start (service)
+[INFO] [1797073236.045437847] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073237.052262784] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073238.060833591] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073239.067254136] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073240.077947472] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073241.083841050] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073242.094647574] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073243.101683136] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073244.107565018] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM']
+[INFO] [1797073245.142604677] [mission_orchestrator]: ========== [STARTUP] 模块就绪自检 ==========
+[INFO] [1797073245.144174029] [mission_orchestrator]:   [STARTUP] NAV    ✔  就绪
+[INFO] [1797073245.145412029] [mission_orchestrator]:   [STARTUP] ARM    ✔  就绪
+[INFO] [1797073245.146743682] [mission_orchestrator]:   [STARTUP] CAMERA ✔  就绪
+[INFO] [1797073245.148507590] [mission_orchestrator]:   [STARTUP] OCR    ✔  就绪
+[INFO] [1797073245.150552913] [mission_orchestrator]:   [STARTUP] CUBE   ✔  就绪
+[INFO] [1797073245.153234336] [mission_orchestrator]:   [STARTUP] KWS    ✔  就绪
+[INFO] [1797073245.165549046] [mission_orchestrator]:   [STARTUP] ASR    ✔  就绪
+[INFO] [1797073245.166886251] [mission_orchestrator]:   [STARTUP] TTS    ✔  就绪
+[INFO] [1797073245.168099635] [mission_orchestrator]:   [STARTUP] LLM    ✔  就绪
+[INFO] [1797073245.169401440] [mission_orchestrator]: ========== [STARTUP] 自检结束 ==========
+[INFO] [1797073245.170545119] [mission_orchestrator]: [STARTUP] ✔✔ 核心模块就绪，可正常执行任务
+[INFO] [1797073353.287420664] [mission_orchestrator]: STATE: INIT
+[INFO] [1797073353.818302559] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073353.820496194] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073356.528784229] [mission_orchestrator]: [arm] navigation 到位（最大偏差 12 ticks ≤ 30）
+[INFO] [1797073356.530174176] [mission_orchestrator]: STATE: LEAVE_PARKING  (succeeded)
+[INFO] [1797073356.541038908] [mission_orchestrator]: [nav] -> pickup_1
+[INFO] [1797073370.288305094] [mission_orchestrator]: [nav] pickup_1 到达（偏差 4cm < 10cm）
+[INFO] [1797073370.290536484] [mission_orchestrator]: STATE: GOTO_PICKUP  (succeeded)
+[INFO] [1797073370.904708073] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073370.906526044] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073373.617845747] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073373.619745875] [mission_orchestrator]: STATE: LOCATE_CUBE  (succeeded)
+[INFO] [1797073373.680887973] [mission_orchestrator]: [LOCATE_CUBE] 机械臂搜索档位 []
+[WARN] [1797073377.787634813] [mission_orchestrator]: [LOCATE_CUBE] 看不到目标，机械臂补扫 0 个视角
+[INFO] [1797073378.301187994] [mission_orchestrator]: [arm] set_pose located_cube (dur=1.5s)
+[INFO] [1797073378.302873163] [mission_orchestrator]: [arm] 等待 located_cube 运动完成 (1.5s)
+[INFO] [1797073380.708390395] [mission_orchestrator]: [arm] located_cube 到位（最大偏差 6 ticks ≤ 30）
+[INFO] [1797073380.709937751] [mission_orchestrator]: [LOCATE_CUBE] 切换斜视位重新采样
+[INFO] [1797073384.785907346] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073385.397021846] [mission_orchestrator]: [arm] set_pose pickup_far (dur=1.4s)
+[INFO] [1797073385.398417342] [mission_orchestrator]: [arm] 等待 pickup_far 运动完成 (1.4s)
+[INFO] [1797073387.706226486] [mission_orchestrator]: [arm] pickup_far 到位（最大偏差 8 ticks ≤ 30）
+[INFO] [1797073390.726673222] [mission_orchestrator]: [SEARCH_PICKUP] 远景找到 2 个方块
+[INFO] [1797073391.245896299] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073391.247508527] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073393.657005120] [mission_orchestrator]: [arm] navigation 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073393.704315797] [mission_orchestrator]: [nav] -> (0.618724219531943, -0.48400383246485473, -0.04449152383105492)
+[INFO] [1797073397.888215911] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073398.499254017] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073398.501049808] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073401.212760779] [mission_orchestrator]: [arm] located_item 到位（最大偏差 12 ticks ≤ 30）
+[INFO] [1797073405.800282690] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073405.802765858] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073408.211320774] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）
+[INFO] [1797073408.213802066] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073408.263488229] [mission_orchestrator]: [nav] -> (0.6037390633007986, -0.4833366797625474, -0.04449152383105492)
+[INFO] [1797073408.586495138] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073409.196932817] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073409.198384626] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073411.611888546] [mission_orchestrator]: [arm] located_item 到位（最大偏差 11 ticks ≤ 30）
+[INFO] [1797073416.196036134] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073416.197998042] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073418.606480158] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）
+[INFO] [1797073418.607826994] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073418.636131283] [mission_orchestrator]: [nav] -> (0.6337093757630873, -0.484670985167162, -0.04449152383105492)
+[INFO] [1797073419.686769854] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073420.297608502] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073420.299130693] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073422.710036213] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073427.294126931] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073427.296473158] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073430.007056443] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）
+[INFO] [1797073430.008928752] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073430.035112019] [mission_orchestrator]: [nav] -> (0.6364442151421293, -0.7569281182895119, -0.5871514568398065)
+[INFO] [1797073438.886757423] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073439.503948372] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073439.505381512] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073441.916200829] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073446.506295365] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073446.508420493] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073448.917107380] [mission_orchestrator]: [arm] navigation 到位（最大偏差 8 ticks ≤ 30）
+[INFO] [1797073448.918825239] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073448.963081073] [mission_orchestrator]: [nav] -> (0.6239563832800751, -0.7486182413117786, -0.5871514568398065)
+[INFO] [1797073449.287434591] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073449.896983245] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073449.898397505] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073452.308400486] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073456.897493278] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073456.899055543] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073459.607172599] [mission_orchestrator]: [arm] navigation 到位（最大偏差 8 ticks ≤ 30）
+[INFO] [1797073459.609188309] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073459.665099366] [mission_orchestrator]: [nav] -> (0.6489320470041835, -0.7652379952672452, -0.5871514568398065)
+[INFO] [1797073459.987180371] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073460.594403849] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073460.595706542] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073463.305069685] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073467.386827494] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073467.489400112] [mission_orchestrator]: STATE: SKIP_PICKUP  (redo)
+[INFO] [1797073468.095389962] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073468.098257601] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073470.507159124] [mission_orchestrator]: [arm] navigation 到位（最大偏差 11 ticks ≤ 30）
+[WARN] [1797073470.510240261] [mission_orchestrator]: [SKIP_PICKUP] 第 1 块: SEARCH_PICKUP: no reachable verified station
+[INFO] [1797073470.512921588] [mission_orchestrator]: --- 下一块 2/3 ---
+[INFO] [1797073470.516055171] [mission_orchestrator]: STATE: GOTO_PICKUP  (succeeded)
+[INFO] [1797073470.522323492] [mission_orchestrator]: [nav] -> pickup_2
+[INFO] [1797073481.987884569] [mission_orchestrator]: [nav] pickup_2 到达（偏差 5cm < 10cm）
+[INFO] [1797073482.499344737] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073482.501052188] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073485.213429702] [mission_orchestrator]: [arm] located_item 到位（最大偏差 12 ticks ≤ 30）
+[INFO] [1797073485.215014842] [mission_orchestrator]: STATE: LOCATE_CUBE  (succeeded)
+[INFO] [1797073485.270924367] [mission_orchestrator]: [LOCATE_CUBE] 机械臂搜索档位 []
+[WARN] [1797073489.286768323] [mission_orchestrator]: [LOCATE_CUBE] 看不到目标，机械臂补扫 0 个视角
+[INFO] [1797073489.801465192] [mission_orchestrator]: [arm] set_pose located_cube (dur=1.5s)
+[INFO] [1797073489.802885506] [mission_orchestrator]: [arm] 等待 located_cube 运动完成 (1.5s)
+[INFO] [1797073492.510110830] [mission_orchestrator]: [arm] located_cube 到位（最大偏差 6 ticks ≤ 30）
+[INFO] [1797073492.511618689] [mission_orchestrator]: [LOCATE_CUBE] 切换斜视位重新采样
+[INFO] [1797073496.588875458] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073497.201723816] [mission_orchestrator]: [arm] set_pose pickup_far (dur=1.4s)
+[INFO] [1797073497.203479549] [mission_orchestrator]: [arm] 等待 pickup_far 运动完成 (1.4s)
+[INFO] [1797073499.513098125] [mission_orchestrator]: [arm] pickup_far 到位（最大偏差 6 ticks ≤ 30）
+[INFO] [1797073502.927310382] [mission_orchestrator]: [SEARCH_PICKUP] 远景找到 1 个方块
+[INFO] [1797073503.445263649] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073503.447941217] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073506.158373778] [mission_orchestrator]: [arm] navigation 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073506.204342789] [mission_orchestrator]: [nav] -> (1.1463274149801577, -0.6321788281110277, 2.480392947163799)
+[INFO] [1797073513.287210331] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073513.905426262] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073513.907401710] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073516.314234047] [mission_orchestrator]: [arm] located_item 到位（最大偏差 11 ticks ≤ 30）
+[INFO] [1797073520.899042610] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073520.901382709] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073523.613915786] [mission_orchestrator]: [arm] navigation 到位（最大偏差 8 ticks ≤ 30）
+[INFO] [1797073523.615078730] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073523.653409163] [mission_orchestrator]: [nav] -> (1.1581662565241158, -0.6413897906501465, 2.480392947163799)
+[INFO] [1797073523.992117268] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073524.602258878] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073524.604856587] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073527.311818218] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073531.900872272] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)
+[INFO] [1797073531.902369504] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)
+[INFO] [1797073534.612974578] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）
+[INFO] [1797073534.615566903] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)
+[INFO] [1797073534.666992185] [mission_orchestrator]: [nav] -> (1.1344885734361996, -0.622967865571909, 2.480392947163799)
+[INFO] [1797073536.490082485] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)
+[INFO] [1797073537.094488211] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)
+[INFO] [1797073537.095859838] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)
+[INFO] [1797073539.509339462] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）
+[INFO] [1797073541.950075062] [mission_orchestrator]: STATE: FAILED  (aborted)
+[INFO] [1797073542.411737744] [mission_orchestrator]: STATE: IDLE

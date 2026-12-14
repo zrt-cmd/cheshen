@@ -1,0 +1,54 @@
+[INFO] [1797073317.511662643] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797073317.521076508] [bt_navigator]: Creating
+[INFO] [1797073321.359804674] [bt_navigator]: Configuring
+[INFO] [1797073323.439441604] [bt_navigator]: Activating
+[INFO] [1797073323.842104313] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1797073357.004731479] [bt_navigator]: Begin navigating from current location (0.01, -0.05) to (0.22, -0.51)
+[INFO] [1797073370.215628289] [bt_navigator]: Goal succeeded
+[INFO] [1797073394.176868234] [bt_navigator]: Begin navigating from current location (0.20, -0.47) to (0.62, -0.48)
+[INFO] [1797073397.877528176] [bt_navigator]: Goal succeeded
+[INFO] [1797073408.265444803] [bt_navigator]: Begin navigating from current location (0.56, -0.49) to (0.60, -0.48)
+[INFO] [1797073408.566026964] [bt_navigator]: Goal succeeded
+[INFO] [1797073418.641721494] [bt_navigator]: Begin navigating from current location (0.56, -0.49) to (0.63, -0.48)
+[INFO] [1797073419.642483859] [bt_navigator]: Goal succeeded
+[INFO] [1797073430.036844632] [bt_navigator]: Begin navigating from current location (0.58, -0.49) to (0.64, -0.76)
+[INFO] [1797073438.837521043] [bt_navigator]: Goal succeeded
+[INFO] [1797073448.964517536] [bt_navigator]: Begin navigating from current location (0.66, -0.75) to (0.62, -0.75)
+[INFO] [1797073449.275703385] [bt_navigator]: Goal succeeded
+[INFO] [1797073459.666743051] [bt_navigator]: Begin navigating from current location (0.66, -0.75) to (0.65, -0.77)
+[INFO] [1797073459.967252159] [bt_navigator]: Goal succeeded
+[INFO] [1797073470.970894727] [bt_navigator]: Begin navigating from current location (0.66, -0.75) to (1.43, -0.89)
+[INFO] [1797073481.891900139] [bt_navigator]: Goal succeeded
+[INFO] [1797073506.684466913] [bt_navigator]: Begin navigating from current location (1.47, -0.88) to (1.15, -0.63)
+[INFO] [1797073513.195155566] [bt_navigator]: Goal succeeded
+[INFO] [1797073523.656604027] [bt_navigator]: Begin navigating from current location (1.18, -0.68) to (1.16, -0.64)
+[INFO] [1797073523.947418650] [bt_navigator]: Goal succeeded
+[INFO] [1797073534.668961042] [bt_navigator]: Begin navigating from current location (1.18, -0.68) to (1.13, -0.62)
+[INFO] [1797073536.479701993] [bt_navigator]: Goal succeeded
+[INFO] [1797075374.005285555] [bt_navigator]: Begin navigating from current location (1.10, -0.27) to (0.22, -0.51)
+[WARN] [1797075376.900157427] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1797075379.197872009] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1797075379.253437369] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1797075379.256195838] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1797075379.266291016] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1797075379.336126016] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1797075379.581809095] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1797075379.774055309] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[INFO] [1797075385.944509519] [bt_navigator]: Goal succeeded
+[INFO] [1797075407.104010505] [bt_navigator]: Begin navigating from current location (0.18, -0.52) to (0.59, -0.79)
+[INFO] [1797075412.904695221] [bt_navigator]: Goal succeeded
+[INFO] [1797075435.812887702] [bt_navigator]: Begin navigating from current location (0.57, -0.73) to (1.72, -0.81)
+[INFO] [1797075440.423593327] [bt_navigator]: Goal succeeded
+[INFO] [1797075441.792354142] [bt_navigator]: Begin navigating from current location (1.66, -0.82) to (2.34, -1.23)
+[INFO] [1797075450.003310260] [bt_navigator]: Goal succeeded
+[INFO] [1797075451.058555945] [bt_navigator]: Begin navigating from current location (2.32, -1.21) to (2.61, -1.23)
+[INFO] [1797075454.479569209] [bt_navigator]: Goal succeeded
+[INFO] [1797075468.661334084] [bt_navigator]: Begin navigating from current location (2.77, -1.24) to (1.43, -0.89)
+[INFO] [1797075478.672186989] [bt_navigator]: Goal succeeded
+[INFO] [1797075599.514785949] [bt_navigator]: Begin navigating from current location (1.28, -0.94) to (1.59, -1.30)
+[ERROR] [1797075624.236311773] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[WARN] [1797075624.242384879] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[INFO] [1797075632.342750864] [bt_navigator]: Goal succeeded

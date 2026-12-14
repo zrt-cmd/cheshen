@@ -1,0 +1,46 @@
+waypoints:
+  parking:
+    x: 0.232
+    y: -0.066
+    yaw: 3.14
+    description: 停车区中心（返航目标）
+  warehouse_scan:
+    x: 1.715
+    y: -0.812
+    yaw: -0.002
+    description: 现场近距离仓库标牌观察点
+  warehouse_A:
+    x: 2.167
+    y: -0.41
+    yaw: 0.049
+    description: A仓直行接近起点（现场待复核）
+  warehouse_B:
+    x: 2.325
+    y: -0.822
+    yaw: 0.012
+    description: B仓直行接近起点（现场待复核）
+  warehouse_B_observe:
+    x: 2.3
+    y: -0.87
+    yaw: -0.02
+    description: B仓2号框观察位，保留低速视觉接近空间
+  warehouse_C:
+    x: 2.338
+    y: -1.233
+    yaw: 0.004
+    description: C仓直行接近起点（现场待复核）
+  pickup_1:
+    x: 0.219
+    y: -0.508
+    yaw: -0.018
+    description: 领取线框1
+  pickup_2:
+    x: 1.431
+    y: -0.892
+    yaw: -3.09
+    description: 领取线框2
+  pickup_3:
+    x: 1.587
+    y: -1.298
+    yaw: -3.035
+    description: 领取线框3

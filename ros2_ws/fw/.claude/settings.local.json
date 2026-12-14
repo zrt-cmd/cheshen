@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(timeout 6 python3 -c ' *)",
+      "Bash(timeout 20 python3 -c ' *)",
+      "Bash(python3 *)",
+      "Bash(pkill -f \"log_server.py\")",
+      "Bash(pkill -f log_server.py)",
+      "Bash(pkill -f wsclient)",
+      "Bash(pkill -f wsraw)",
+      "Bash(sudo -n fuser -v /dev/ttyACM0)",
+      "Bash(fuser -v /dev/ttyACM0)",
+      "Bash(ps -eo pid,ppid,cmd)",
+      "Bash(ps -eo pid,cmd)",
+      "Bash(curl -s --max-time 3 http://127.0.0.1:8092/api/status)",
+      "Bash(awk '{print $1}')",
+      "Bash(xargs -r kill)",
+      "Bash(sudo -n dmesg)",
+      "Bash(dmesg)",
+      "Bash(xargs -r kill -9)",
+      "Bash(echo \"server pid $!\")",
+      "Bash(curl -s --max-time 3 http://127.0.0.1:8094/api/status)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(node /tmp/test_app.js)",
+      "Bash(timeout 60 chromium --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=4000 --dump-dom file://__TRACKED_VAR__/_verify.html)",
+      "Bash(timeout 40 chromium --headless=old --no-sandbox --disable-gpu --dump-dom file://__TRACKED_VAR__/_verify.html)",
+      "Bash(chromium --version)",
+      "Bash(node /tmp/test_dom.js)",
+      "Bash(timeout 130 cat /dev/ttyACM0)",
+      "Bash(find / -name \"app.js\" -path \"*log_server*\")",
+      "Bash(find / -name \"app.js\")",
+      "Bash(curl -s http://127.0.0.1:8097/static/app.js)",
+      "Bash(curl -s -D - -o /dev/null http://127.0.0.1:8097/static/app.js)",
+      "Bash(curl -s http://127.0.0.1:8097/)",
+      "Bash(curl -s -D - -o /dev/null http://127.0.0.1:8098/static/app.js)",
+      "Bash(curl -s -D - -o /dev/null http://127.0.0.1:8098/)"
+    ]
+  }
+}

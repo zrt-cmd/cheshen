@@ -1,0 +1,48 @@
+# BRICS-FS-57 比赛关键位姿（map 坐标系，x/y 米，yaw 弧度）
+# 注意：以下坐标为占位值，需现场标定后替换（参照 verification/02_mapping/waypoints.yaml 采集）
+waypoints:
+  parking:
+    x: 0.07
+    y: -0.04
+    yaw: -3.114
+    description: 停车区中心（返航目标）
+  warehouse_scan:
+    x: 1.905
+    y: -0.756
+    yaw: 0.0
+    description: 现场近距离仓库标牌观察点
+  warehouse_A:
+    x: 2.621341
+    y: -0.469149
+    yaw: 0.006678
+    description: A仓直行接近起点（现场待复核）
+  warehouse_B:
+    x: 2.48
+    y: -0.850
+    yaw: 0.0
+    description: B仓直行接近起点（现场待复核）
+  warehouse_B_observe:
+    x: 2.30
+    y: -0.87
+    yaw: -0.020
+    description: B仓2号框观察位，保留低速视觉接近空间
+  warehouse_C:
+    x: 2.38
+    y: -1.29
+    yaw: 0.0
+    description: C仓直行接近起点（现场待复核）
+  pickup_1:
+    x: 0.295116
+    y: -0.522610
+    yaw: 0.098495
+    description: 领取线框1
+  pickup_2:
+    x: 1.326043
+    y: -0.845642
+    yaw: -2.995162
+    description: 领取线框2
+  pickup_3:
+    x: 1.233724
+    y: -1.279677
+    yaw: -3.107132
+    description: 领取线框3

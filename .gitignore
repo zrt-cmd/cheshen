@@ -1,0 +1,22 @@
+# Build & cache
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+cache/
+
+# Heavy binary assets (models, meshes, compiled libs)
+*.rknn
+*.rkllm
+*.STL
+*.stl
+*.SLDPRT
+*.so
+*.o
+*.a
+*.pack
+*.bag
+*.db3

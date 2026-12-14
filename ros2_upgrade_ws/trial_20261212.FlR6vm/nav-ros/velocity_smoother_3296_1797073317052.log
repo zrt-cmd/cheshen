@@ -1,0 +1,7 @@
+[INFO] [1797073318.023964407] [velocity_smoother]: 
+	velocity_smoother lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797073321.829244634] [velocity_smoother]: Configuring velocity smoother
+[INFO] [1797073323.960949720] [velocity_smoother]: Activating
+[INFO] [1797073323.961074687] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.

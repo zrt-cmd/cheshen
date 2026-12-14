@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(amixer -c 0 scontents)",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

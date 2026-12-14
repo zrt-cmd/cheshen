@@ -1,0 +1,9 @@
+[INFO] [1797073232.052099098] [ocr_node]: OCR models loaded in 171 ms (det=/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_det_i8.rknn, rec=/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_rec_fp16.rknn)
+[INFO] [1797073232.104160809] [ocr_node]: OCR node ready. rgb_topic=/ascamera_hp60c/camera_publisher/rgb0/image   service=/ocr_node/ocr   pub=/brics/ocr_result
+[INFO] [1797075441.320326493] [ocr_node]: OCR done: 3 lines, 144.8 ms
+[INFO] [1797075441.320577996] [ocr_node]:   [0.71] 日用品仓库
+[INFO] [1797075441.320629852] [ocr_node]:   [0.71] 电子品仓库
+[INFO] [1797075441.320666120] [ocr_node]:   [0.70] 食品仓库
+[INFO] [1797075450.559528214] [ocr_node]: OCR done: 2 lines, 93.1 ms
+[INFO] [1797075450.559690559] [ocr_node]:   [0.71] 电子品仓库
+[INFO] [1797075450.559758042] [ocr_node]:   [0.71] 食品仓库

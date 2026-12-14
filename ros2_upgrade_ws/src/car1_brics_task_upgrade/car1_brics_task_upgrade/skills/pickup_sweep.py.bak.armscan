@@ -1,0 +1,434 @@
+"""Normal-height clearance observation followed by the two pickup sweeps."""
+
+from collections import deque
+from enum import Enum, auto
+import math
+import time
+
+import numpy as np
+
+from .base_skill import SkillResult
+from .cube_skill import CubeTopSampler
+from ..utils.geo_utils import wrap_pi
+from ..utils.pickup_geometry import depth_observation, stable_cubes
+
+
+class Phase(Enum):
+    NORMAL_VIEW = auto()
+    CHECK_360 = auto()
+    CLEARANCE = auto()
+    FINAL_SWEEP = auto()
+
+
+class ExtensionClearance:
+    """Accumulate low obstacle and visible floor evidence around the arm's reach.
+
+    Coordinates are relative to the base at the start of the sweep. The tested
+    corridor covers the recorded extended wrist/front fingers outside the chassis.
+    """
+
+    FLOOR_Z_M = -.029
+    _X_CELLS = (.23, .27, .31, .35, .39)
+    _Y_CELLS = (-.045, 0., .045)
+
+    # 净空判据：单帧不再直接判死，连续帧确认，并按几何来源分类，避免把
+    # 目标方块、地面标定偏差或机械臂自身判成障碍。
+    _ABOVE_MIN_POINTS = 4
+    _CONFIRM_FRAMES = 2
+    _MIN_CAM_DIST_M = .18        # 距相机更近的点视为自车/机械臂
+    _TARGET_FRONT = (.22, .38)   # 取物框内的目标方块
+    _TARGET_SIDE_M = .09
+    _TARGET_Z = (.005, .07)
+    _TARGET_SPAN_FRONT_M = .12
+    _TARGET_SPAN_SIDE_M = .10
+    _FLOOR_SPAN_FRONT_M = .06    # 横跨一段走廊、z 随 front 线性变化 → 地面/标定偏差
+    _FLOOR_FIT_RESID_M = .006
+    _FLOOR_MAX_SLOPE = .30
+
+    def __init__(self, origin):
+        self.origin = origin
+        self.floor = set()
+        self.blocked = False
+        self.target_present = False
+        self.floor_like = False
+        self.near_arm_last = 0
+        self.near_arm_total = 0
+        self.last_report = 'no depth evidence yet'
+        self._blocked_frames = 0
+        self._target_frames = 0
+        self._floor_frames = 0
+
+    def observe(self, points, odom_pose, camera_origin=None):
+        if len(points) == 0:
+            return
+        ox, oy, yaw = self.origin
+        cx, cy, cyaw = odom_pose
+        h = cyaw - yaw
+        c, s = math.cos(h), math.sin(h)
+        u, v = math.cos(yaw), math.sin(yaw)
+        x, y, z = points.T
+        front = x * c - y * s + (cx - ox) * u + (cy - oy) * v
+        side = x * s + y * c - (cx - ox) * v + (cy - oy) * u
+        corridor = (front >= .205) & (front <= .425) & (np.abs(side) <= .08)
+
+        near_arm = np.zeros(len(points), dtype=bool)
+        if camera_origin is not None:
+            cam = np.asarray(camera_origin, dtype=float)
+            near_arm = np.linalg.norm(points - cam, axis=1) < self._MIN_CAM_DIST_M
+            self.near_arm_last = int(np.count_nonzero(near_arm & corridor))
+            self.near_arm_total += self.near_arm_last
+        else:
+            self.near_arm_last = 0
+
+        usable = corridor & ~near_arm
+        above = usable & (z >= self.FLOOR_Z_M + .018) & (z <= .19)
+        ground = usable & (np.abs(z - self.FLOOR_Z_M) <= .013)
+        for xi in self._X_CELLS:
+            for yi in self._Y_CELLS:
+                if np.count_nonzero(ground & (np.abs(front - xi) <= .024)
+                                    & (np.abs(side - yi) <= .026)) >= 2:
+                    self.floor.add((xi, yi))
+
+        n_above = int(np.count_nonzero(above))
+        if n_above < self._ABOVE_MIN_POINTS:
+            self._blocked_frames = self._target_frames = self._floor_frames = 0
+            self.last_report = (
+                f'above={n_above} near_arm={self.near_arm_last}/{self.near_arm_total} '
+                f'floor_cells={len(self.floor)}/{len(self._X_CELLS) * len(self._Y_CELLS)}')
+            return
+
+        fp, sp, zp = front[above], side[above], z[above]
+        front_span = float(np.percentile(fp, 95) - np.percentile(fp, 5))
+        side_span = float(np.percentile(sp, 95) - np.percentile(sp, 5))
+        target = ((fp >= self._TARGET_FRONT[0]) & (fp <= self._TARGET_FRONT[1])
+                  & (np.abs(sp) <= self._TARGET_SIDE_M)
+                  & (zp >= self._TARGET_Z[0]) & (zp <= self._TARGET_Z[1]))
+        n_target = int(np.count_nonzero(target))
+        target_like = (n_target >= self._ABOVE_MIN_POINTS
+                       and n_target >= .6 * n_above
+                       and front_span <= self._TARGET_SPAN_FRONT_M
+                       and side_span <= self._TARGET_SPAN_SIDE_M)
+
+        floor_like_frame = False
+        if not target_like and n_above >= 8 and front_span >= self._FLOOR_SPAN_FRONT_M:
+            try:
+                slope, offset = np.polyfit(fp, zp, 1)
+                residual = np.abs(zp - (slope * fp + offset))
+                floor_like_frame = (abs(float(slope)) <= self._FLOOR_MAX_SLOPE
+                                    and float(np.median(residual)) <= self._FLOOR_FIT_RESID_M
+                                    and float(zp.max() - zp.min()) <= .04)
+            except Exception:
+                floor_like_frame = False
+
+        # 连续帧确认；最后一类确认结果为准（机器人静止，分类应稳定）。
+        if target_like:
+            self._target_frames += 1
+            self._blocked_frames = 0
+            self._floor_frames = 0
+            if self._target_frames >= self._CONFIRM_FRAMES:
+                self.target_present = True
+                self.blocked = False
+                self.floor_like = False
+        elif floor_like_frame:
+            self._floor_frames += 1
+            self._blocked_frames = 0
+            self._target_frames = 0
+            if self._floor_frames >= self._CONFIRM_FRAMES:
+                self.floor_like = True
+                self.blocked = False
+                self.target_present = False
+        else:
+            self._blocked_frames += 1
+            self._target_frames = 0
+            self._floor_frames = 0
+            if self._blocked_frames >= self._CONFIRM_FRAMES:
+                self.blocked = True
+                self.target_present = False
+                self.floor_like = False
+
+        self.last_report = (
+            f'above={n_above} target={n_target}/{n_above} '
+            f'front=[{float(fp.min()):.3f},{float(np.median(fp)):.3f},{float(fp.max()):.3f}] '
+            f'side=[{float(sp.min()):+.3f},{float(sp.max()):+.3f}] '
+            f'z=[{float(zp.min()):+.3f},{float(np.median(zp)):+.3f},{float(zp.max()):+.3f}] '
+            f'span=({front_span:.3f},{side_span:.3f}) '
+            f'floor_cells={len(self.floor)}/{len(self._X_CELLS) * len(self._Y_CELLS)} '
+            f'near_arm={self.near_arm_last}/{self.near_arm_total} '
+            f'class={"target" if target_like else ("floor" if floor_like_frame else "obstacle")}')
+
+    def report(self):
+        return self.last_report
+
+    @property
+    def clear(self):
+        return not self.blocked and len(self.floor) == len(self._X_CELLS) * len(self._Y_CELLS)
+
+
+class PickupSweep:
+    """Hold the arm fixed for each sweep and advance only after valid observations."""
+
+    CHECK_TURN_RAD = math.tau
+    CHECK_TIMEOUT_S = 25.
+    CHECK_SETTLE_S = .6
+    FINAL_HEADINGS = (0, 30, 60, 90, 60, 30, 0, -30, -60, -90)
+    HEADING_TOL_RAD = math.radians(2.5)
+    FINAL_DWELL_S = 1.5
+    VIEW_RETRY_S = 5.0
+
+    def __init__(self, node, origin):
+        self.node = node
+        self.origin = origin
+        self.clearance = ExtensionClearance(origin)
+        self.phase = Phase.NORMAL_VIEW
+        self.headings = deque()
+        self.arm_ready = False
+        self.check_turn_done = False
+        self.spin_angle = None
+        self.pending_cubes = None
+        self.view_started = False
+        self.settling_turn = False
+        self.frames = deque(maxlen=6)
+        self.frames_seen = 0
+        self._clearance_log_at = 0.0
+
+    def after_cancel(self):
+        self.spin_angle = None
+        self.view_started = False
+        self._clearance_log_at = 0.0
+
+    def _begin_view(self, dwell=0.):
+        now = time.monotonic()
+        self.not_before = now + dwell
+        self.wait_until = now + self.VIEW_RETRY_S
+        self.last_stamp = self.node.get_clock().now().nanoseconds
+        self.frames.clear()
+        self.frames_seen = 0
+        self.view_started = True
+
+    def _observe(self, ctx, *, find_cubes, check_clearance):
+        camera = ctx.cube_locate.camera
+        view = camera.fresh_view(self.last_stamp + 85_000_000)
+        if view is None or camera.intrinsics is None:
+            return
+        rgb, depth_msg, transform = view
+        stamp = CubeTopSampler._stamp(rgb)
+        nav_frame = 'map' if find_cubes else 'odom'
+        pose = ctx.nav.read_pose(nav_frame, stamp_ns=stamp)
+        odom = ctx.nav.read_pose('odom', stamp_ns=stamp) if check_clearance else None
+        if pose is None or (check_clearance and odom is None):
+            return
+        self.last_stamp = stamp
+        if depth_msg.encoding not in ('16UC1', 'mono16'):
+            return
+        _, depth = camera._frames(rgb, depth_msg)
+        if depth is None or depth.ndim != 2:
+            return
+        if check_clearance:
+            points = camera.points_in_base(depth, transform, stride=4)
+            t = transform.translation
+            self.clearance.observe(points, odom,
+                                   camera_origin=(t.x, t.y, t.z))
+            if not find_cubes and len(points):
+                self.frames_seen += 1
+        if not find_cubes:
+            return
+        candidates = depth_observation(depth, camera.intrinsics, transform)
+        if candidates is None:
+            return
+        c, s = math.cos(pose[2]), math.sin(pose[2])
+        self.frames.append([
+            (float(pose[0] + x*c - y*s), float(pose[1] + x*s + y*c), float(z))
+            for x, y, z in candidates
+        ])
+        self.frames_seen += 1
+
+    def _candidates(self, excluded):
+        return [tuple(point) for point in stable_cubes(self.frames)
+                if all(math.dist(point[:2], old[:2]) >= .08 for old in excluded)]
+
+    def _start_phase(self, phase, headings=()):
+        self.phase = phase
+        self.headings = deque(headings)
+        self.arm_ready = False
+        self.spin_angle = None
+        self.view_started = False
+        self.settling_turn = False
+        self._clearance_log_at = 0.0
+        self.node.get_logger().info(f'[SEARCH_PICKUP] {phase.name}')
+        return SkillResult.running()
+
+    def _log_clearance(self):
+        """Throttled diagnostic so a failed clearance is explainable after the run."""
+        now = time.monotonic()
+        if now - self._clearance_log_at < 1.0:
+            return
+        self._clearance_log_at = now
+        self.node.get_logger().info(
+            f'[SEARCH_PICKUP] CLEARANCE {self.clearance.report()}')
+
+    def _retry_view(self):
+        self.wait_until = time.monotonic() + self.VIEW_RETRY_S
+        return SkillResult.fail('等待当前角度的新 RGB-D 和对应 TF，重试同一角度')
+
+    def _check_circle(self, ctx, excluded):
+        self._observe(ctx, find_cubes=True, check_clearance=True)
+        if self.check_turn_done and time.monotonic() < self.not_before:
+            return SkillResult.running()
+        candidates = self._candidates(excluded)
+        if candidates:
+            if not ctx.nav.is_active():
+                return SkillResult.ok(candidates)
+            self.pending_cubes = candidates
+            ctx.nav.cancel_async()
+            return SkillResult.running()
+
+        if not self.check_turn_done:
+            result = ctx.nav.spin(self.CHECK_TURN_RAD, timeout=self.CHECK_TIMEOUT_S)
+            if result.message == 'running':
+                return result
+            if not result.success:
+                return result
+            self.check_turn_done = True
+            self._begin_view(self.CHECK_SETTLE_S)
+            self.node.get_logger().info('[SEARCH_PICKUP] 360° 已扫完，等待车身停稳')
+            return SkillResult.running()
+
+        center = ctx.nav.read_pose('odom')
+        if center is None or self.frames_seen < 3:
+            if time.monotonic() >= self.wait_until:
+                return self._retry_view()
+            return SkillResult.running()
+        # Clearance evidence applies to the footprint where it was collected.
+        if (math.dist(center[:2], self.origin[:2]) > .015
+                or abs(wrap_pi(center[2] - self.origin[2])) > self.HEADING_TOL_RAD):
+            self.clearance = ExtensionClearance(center)
+        self.origin = center
+        return self._start_phase(Phase.CLEARANCE)
+
+    def tick(self, ctx, move_arm, excluded):
+        if self.pending_cubes is not None:
+            if ctx.nav.is_active():
+                ctx.nav.cancel_async()
+                return SkillResult.running()
+            return SkillResult.ok(self.pending_cubes)
+
+        if self.phase is Phase.NORMAL_VIEW:
+            if not self.view_started:
+                self._begin_view()
+            self._observe(ctx, find_cubes=False, check_clearance=True)
+            if self.frames_seen >= 2:
+                return self._start_phase(Phase.CHECK_360)
+            if time.monotonic() >= self.wait_until:
+                return self._retry_view()
+            return SkillResult.running()
+
+        if self.phase is Phase.CLEARANCE:
+            if not self.arm_ready:
+                if not move_arm('located_item'):
+                    return SkillResult.fail('净空观察姿态未到位，重试摆臂')
+                self.arm_ready = True
+            if not self.view_started:
+                self._begin_view()
+            self._observe(ctx, find_cubes=True, check_clearance=True)
+            self._log_clearance()
+            candidates = self._candidates(excluded)
+            if candidates:
+                self.node.get_logger().info('[SEARCH_PICKUP] 净空观察发现方块，进入抓取复核')
+                return SkillResult.ok(candidates)
+            if self.clearance.target_present:
+                self.node.get_logger().info(
+                    '[SEARCH_PICKUP] 净空观测：疑似目标方块，继续最终扫描 '
+                    + self.clearance.report())
+                return self._start_phase(Phase.FINAL_SWEEP, self.FINAL_HEADINGS)
+            if self.clearance.floor_like:
+                self.node.get_logger().info(
+                    '[SEARCH_PICKUP] 净空观测：疑似地面/标定偏差，忽略遮挡，继续最终扫描 '
+                    + self.clearance.report())
+                return self._start_phase(Phase.FINAL_SWEEP, self.FINAL_HEADINGS)
+            if self.clearance.clear:
+                return self._start_phase(Phase.FINAL_SWEEP, self.FINAL_HEADINGS)
+            if time.monotonic() >= self.wait_until:
+                report = self.clearance.report()
+                if self.clearance.blocked:
+                    self.clearance = ExtensionClearance(self.origin)
+                    return SkillResult.fail(
+                        f'机械臂前伸区域有物体，稍后重新确认净空（{report}）')
+                return SkillResult.fail(
+                    f'无法确认伸臂路径净空，重新采集观察数据（{report}）')
+            return SkillResult.running()
+
+        is_check = self.phase is Phase.CHECK_360
+        dwell = self.CHECK_SETTLE_S if is_check and self.check_turn_done else 0.
+        if not is_check:
+            dwell = self.FINAL_DWELL_S
+        if not self.arm_ready:
+            if not move_arm('pickup_search_check' if is_check else 'pickup_search_final'):
+                return SkillResult.fail('搜索姿态未到位，重试摆臂')
+            self.arm_ready = True
+
+        if not self.view_started:
+            self._begin_view(dwell)
+
+        if is_check:
+            return self._check_circle(ctx, excluded)
+
+        if not self.headings:
+            return SkillResult.fail('搜索角度已扫完，本轮无方块')
+
+        if self.spin_angle is not None:
+            result = ctx.nav.spin(self.spin_angle, timeout=9.)
+            if result.message == 'running':
+                return SkillResult.running()
+            self.spin_angle = None
+            self.settling_turn = True
+            self._begin_view(self.FINAL_DWELL_S)
+            if not result.success:
+                self.settling_turn = False
+                return SkillResult.fail(result.message)
+            return SkillResult.running()
+
+        if self.settling_turn:
+            self._observe(ctx, find_cubes=True, check_clearance=False)
+            if time.monotonic() < self.not_before:
+                return SkillResult.running()
+            if self.frames_seen < 3:
+                if time.monotonic() >= self.wait_until:
+                    return self._retry_view()
+                return SkillResult.running()
+            candidates = self._candidates(excluded)
+            if candidates:
+                return SkillResult.ok(candidates)
+            # Each planned heading gets one commanded move and one observation.
+            # Use the measured heading to calculate the next increment after settling.
+            self.headings.popleft()
+            self.settling_turn = False
+            self._begin_view(self.FINAL_DWELL_S)
+            return SkillResult.running()
+
+        pose = ctx.nav.read_pose('odom')
+        if pose is None:
+            if time.monotonic() >= self.wait_until:
+                return self._retry_view()
+            return SkillResult.running()
+        target_yaw = self.origin[2] + math.radians(self.headings[0])
+        error = wrap_pi(target_yaw - pose[2])
+        if abs(error) > self.HEADING_TOL_RAD:
+            limit = math.pi / 6
+            self.spin_angle = max(-limit, min(limit, error))
+            self.node.get_logger().info(
+                f'[SEARCH_PICKUP] {self.phase.name}：转 {math.degrees(self.spin_angle):+.1f}°，'
+                f'目标相对方向 {self.headings[0]:+d}°')
+            return SkillResult.running()
+
+        self._observe(ctx, find_cubes=True, check_clearance=False)
+        if time.monotonic() < self.not_before:
+            return SkillResult.running()
+        candidates = self._candidates(excluded)
+        if candidates:
+            return SkillResult.ok(candidates)
+        if self.frames_seen >= 3:
+            self.headings.popleft()
+            self._begin_view(self.FINAL_DWELL_S)
+        elif time.monotonic() >= self.wait_until:
+            return self._retry_view()
+        return SkillResult.running()

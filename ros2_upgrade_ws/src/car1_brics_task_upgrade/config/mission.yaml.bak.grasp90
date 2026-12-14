@@ -1,0 +1,120 @@
+mission_orchestrator:
+  ros__parameters:
+    auto_start: false
+    dry_run: false
+    loops: 3
+    initial_pose:
+    - 0.07
+    - -0.04
+    - -3.114
+    tts_topic: /interaction/tts/speak
+    ocr_service: /ocr_node/ocr
+    cube_locate_service: /cube_detector/detect
+    cube_classify_service: /cube_detector/detect
+    status_topic: /car1_brics_task/status
+    warehouse_map_topic: /brics/warehouse_map
+    warehouse_scan_order:
+    - warehouse_A
+    - warehouse_B
+    - warehouse_C
+    waypoints_file: waypoints.yaml
+    labels_file: warehouse_labels.yaml
+    cube_labels_file: cube_labels.yaml
+    nav_timeout: 90.0
+    warehouse_wall_distance: 0.545
+    grasp_offset:
+    - 0.25
+    - 0.0
+    - 0.02
+    - 3.14159
+    grasp_y_offset_m: 0.002
+    grasp_left_y_offset_m: 0.006
+    grasp_right_y_offset_m: -0.005
+    place_offset:
+    - 0.26
+    - 0.0
+    - 0.08
+    - 3.14159
+    cube_locate_opencv:
+      target_dist: 0.285
+      wh_lo: 170
+      wh_hi: 255
+      min_area: 200
+      f_px: 594.5
+      base_x_cam: 0.0
+      base_z_cam: 0.16
+      angular_speed: 0.8
+      rot_skip_px: 100.0
+      linear_speed: 0.1
+    states:
+      INIT:
+        timeout: 60.0
+        max_retries: 0
+        on_timeout: abort
+      SCAN_WAREHOUSES:
+        timeout: 35.0
+        max_retries: 0
+        on_timeout: abort
+      LEAVE_PARKING:
+        timeout: 30.0
+        max_retries: 0
+        on_timeout: abort
+      GOTO_PICKUP:
+        timeout: 35.0
+        max_retries: 0
+        on_timeout: abort
+      LOCATE_CUBE:
+        timeout: 65.0
+        max_retries: 0
+        on_timeout: abort
+      SEARCH_PICKUP:
+        max_retries: 0
+      VERIFY_PICKUP:
+        timeout: 15.0
+        max_retries: 0
+        on_timeout: abort
+      DEFER_PICKUP:
+        timeout: 12.0
+        max_retries: 0
+        on_timeout: abort
+      CLASSIFY_CUBE:
+        timeout: 10.0
+        max_retries: 0
+        on_timeout: abort
+      TTS_CUBE:
+        timeout: 5.0
+        max_retries: 0
+        on_timeout: ignore
+      GRASP_CUBE:
+        timeout: 40.0
+        max_retries: 0
+        on_timeout: abort
+      LIFT_CUBE:
+        timeout: 34.0
+        max_retries: 0
+        on_timeout: abort
+      GOTO_WAREHOUSE:
+        timeout: 95.0
+        max_retries: 3
+        on_timeout: abort
+      APPROACH_WAREHOUSE_SIGN:
+        timeout: 45.0
+        max_retries: 1
+        on_timeout: abort
+      ALIGN_WAREHOUSE:
+        timeout: 16.0
+        max_retries: 4
+        on_timeout: abort
+      PLACE_CUBE:
+        timeout: 30.0
+        max_retries: 4
+        on_timeout: abort
+      RETURN_PARKING:
+        timeout: 35.0
+        max_retries: 0
+        on_timeout: abort
+      PARKED:
+        timeout: 3.0
+        max_retries: 0
+        on_timeout: ignore
+    pickup_search_timeout: 240.0

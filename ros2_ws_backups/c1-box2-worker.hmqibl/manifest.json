@@ -1,0 +1,12 @@
+{
+  "car1_brics_task/skills/box_two_placement.py": {
+    "before": "fdb228bbc045350007f6f433c13819d1f17d7dfa775c7364d940a004f5981207",
+    "after": "75369de6651e6dbe2ad74634b64ed315e437dad21db6debb383ff8c5ad8bfec7",
+    "stage": "0.stage"
+  },
+  "car1_brics_task/mission_orchestrator.py": {
+    "before": "e29f444651d5df2453ff807d16c5f3bfe3ccaf433f4f7568a6e36e27163eedc4",
+    "after": "6411994374082f560ca5c065f1e587137f8201d9fecdd655fa7efe130cd8f627",
+    "stage": "1.stage"
+  }
+}

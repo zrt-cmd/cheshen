@@ -1,0 +1,7 @@
+{
+  "car1_brics_task/states/mission_states.py": {
+    "before": "853e38a46e73589345a7ed7cac64d6aa406c6e78f2c4baf14fb6753b12f2b155",
+    "after": "73e4749f3adf11d07170efca9a53fb0c267f0b1e83caaf1ee5d8fe7107494fb9",
+    "stage": "0.stage"
+  }
+}

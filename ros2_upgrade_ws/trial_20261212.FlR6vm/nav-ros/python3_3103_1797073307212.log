@@ -1,0 +1,13 @@
+[INFO] [1797073307.582108085] [servo_controller]: Loading joint arm_joint1: id=0, orientation=1
+[INFO] [1797073307.584133350] [servo_controller]: Loading joint arm_joint2: id=1, orientation=1
+[INFO] [1797073307.585993171] [servo_controller]: Loading joint arm_joint3: id=2, orientation=1
+[INFO] [1797073307.587709827] [servo_controller]: Loading joint arm_joint4: id=3, orientation=1
+[INFO] [1797073307.589604108] [servo_controller]: Loading joint arm_joint5: id=4, orientation=1
+[INFO] [1797073307.591302586] [servo_controller]: Loading joint r_joint: id=5, orientation=-1
+[INFO] [1797073308.642652228] [servo_controller]: Trajectory action server started: arm_controller/follow_joint_trajectory
+[INFO] [1797073308.671076698] [servo_controller]: Trajectory action server started: gripper_controller/follow_joint_trajectory
+[INFO] [1797073308.714188293] [servo_controller]: Waiting for car1_base_driver/init_finish...
+[INFO] [1797073309.717507765] [servo_controller]: car1_base_driver ready.
+[INFO] [1797073309.723478014] [servo_controller]: Waiting for car1_base_driver/bus_servo/get_state...
+[INFO] [1797073309.725263568] [servo_controller]: get_state service ready.
+[INFO] [1797073309.739263025] [servo_controller]: [1;32mservo_controller started (on-demand readback)[0m

@@ -1,0 +1,57 @@
+{
+  "backup": "/home/iflytek/ros2_ws_backups/mission_fix_20261206_2954960c",
+  "changes": [
+    {
+      "path": "car1_brics_task/mission_context.py",
+      "before_sha256": "cabb41a31539a3cf8592fa1734aa29042326a1b4e36a02b8843c11a080830072",
+      "after_sha256": "0b721c32476be5007c61a3e2b1995d4a8cca3b5179d898ab4c0223d341841af5"
+    },
+    {
+      "path": "car1_brics_task/mission_orchestrator.py",
+      "before_sha256": "83cf4dae2b0a2166e61b3af6b1876b07e8cbf453055082ea0922e39795f2404e",
+      "after_sha256": "0906b421c2c82050cfdb689835c0e535e83f38ff10e92abb4a381e23e4580b2e"
+    },
+    {
+      "path": "car1_brics_task/skills/arm_skill.py",
+      "before_sha256": "d3499620901087647c588cc8660e176aef45eb8acfee5175e9fc73399ea24f14",
+      "after_sha256": "e893fbc169901e4cdac8dff17ea704b03d6bb1452c6eaaec108f9c7e488cdbc5"
+    },
+    {
+      "path": "car1_brics_task/skills/cube_skill.py",
+      "before_sha256": "e004275d00f7c00b6cd4e25e1e767be99cf4788122feb0fb5be62f54ec2f0f1d",
+      "after_sha256": "0be5ce46172e0a69c4c02fb49520452bcdc6b521d6303fbcb1779cc5fd403183"
+    },
+    {
+      "path": "car1_brics_task/skills/frame_align_skill.py",
+      "before_sha256": "7383f2a888dd7d47cf209fb260879492ab8f942896a7fab9dcb6bdea10423c63",
+      "after_sha256": "aec2fa943f67a47e3946d2018630db8dd7b561134ee9a7ea81882e8dd69aa487"
+    },
+    {
+      "path": "car1_brics_task/skills/nav_skill.py",
+      "before_sha256": "742eae36be8b05ccaeccc6d669e489fdf12a0f65b8c84b78cbbd6b7671a96bc6",
+      "after_sha256": "7db415b92e087833dfbc51680d2a25aa9e5581546fdacbc15bd04d103d87cc26"
+    },
+    {
+      "path": "car1_brics_task/state_machine.py",
+      "before_sha256": "b867a601d094c6feecd0a6379b1e72eeaeb46a9dfdbd1d03616b74e403cdc421",
+      "after_sha256": "715e6f272619a570282db09283fa6c149e8a6f6d1eb8620ce1b217f7dea69ff4"
+    },
+    {
+      "path": "car1_brics_task/states/mission_states.py",
+      "before_sha256": "1a7726f28bfb75f8cd5fa24362be6d704dc3eb24ab2fa69ac31fdb839aef8816",
+      "after_sha256": "3e8b374a13d695658b7400aaf425f90d6be0b94534a2c20db97ccd7f808c055d"
+    },
+    {
+      "path": "config/mission.yaml",
+      "before_sha256": "056d68ac5b63cf3c0b722d4c1445eef6b0aca0a7c90c75eb0b27c35fa2e3daaa",
+      "after_sha256": "746d05dbb6fc28dc9f0d39cef1b239c3f4931b53beb3f208ae7d40ee33d36535"
+    },
+    {
+      "path": "package.xml",
+      "before_sha256": "690d10731f4f049549f0dd39db4a0b4ea0518e56e7e14cbd4d601630fbed358e",
+      "after_sha256": "731e27222d16010eb62ade5f29fffdeca16e569c55aad786456b57b0759daf27"
+    }
+  ],
+  "source_updated": false,
+  "rolled_back": false
+}

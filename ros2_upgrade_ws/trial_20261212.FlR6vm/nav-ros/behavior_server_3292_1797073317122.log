@@ -1,0 +1,61 @@
+[INFO] [1797073318.274672411] [behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797073321.035861136] [behavior_server]: Configuring
+[INFO] [1797073321.097633502] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[INFO] [1797073321.102663558] [behavior_server]: Configuring spin
+[INFO] [1797073321.154269466] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[INFO] [1797073321.160921399] [behavior_server]: Configuring backup
+[INFO] [1797073321.211605105] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[INFO] [1797073321.217719619] [behavior_server]: Configuring drive_on_heading
+[INFO] [1797073321.259968287] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[INFO] [1797073321.275123166] [behavior_server]: Configuring assisted_teleop
+[INFO] [1797073321.313745023] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[INFO] [1797073321.318676327] [behavior_server]: Configuring wait
+[INFO] [1797073323.323352790] [behavior_server]: Activating
+[INFO] [1797073323.323420576] [behavior_server]: Activating spin
+[INFO] [1797073323.323450995] [behavior_server]: Activating backup
+[INFO] [1797073323.323476282] [behavior_server]: Activating drive_on_heading
+[INFO] [1797073323.323501112] [behavior_server]: Activating assisted_teleop
+[INFO] [1797073323.323524128] [behavior_server]: Activating wait
+[INFO] [1797073323.323556128] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[INFO] [1797075500.443551298] [behavior_server]: Running spin
+[INFO] [1797075500.444021591] [behavior_server]: Turning 1.57 for spin behavior.
+[INFO] [1797075502.144502294] [behavior_server]: spin completed successfully
+[INFO] [1797075509.727116139] [behavior_server]: Running spin
+[INFO] [1797075509.727394730] [behavior_server]: Turning 1.31 for spin behavior.
+[INFO] [1797075511.228112447] [behavior_server]: spin completed successfully
+[INFO] [1797075519.371641630] [behavior_server]: Running spin
+[INFO] [1797075519.385470754] [behavior_server]: Turning 1.31 for spin behavior.
+[INFO] [1797075520.886113559] [behavior_server]: spin completed successfully
+[INFO] [1797075528.047044027] [behavior_server]: Running spin
+[INFO] [1797075528.047943559] [behavior_server]: Turning 1.34 for spin behavior.
+[INFO] [1797075529.548473870] [behavior_server]: spin completed successfully
+[INFO] [1797075536.635582409] [behavior_server]: Running spin
+[INFO] [1797075536.635753804] [behavior_server]: Turning 1.30 for spin behavior.
+[INFO] [1797075538.136253726] [behavior_server]: spin completed successfully
+[INFO] [1797075545.733647561] [behavior_server]: Running spin
+[INFO] [1797075545.734398417] [behavior_server]: Turning 1.31 for spin behavior.
+[INFO] [1797075547.234853741] [behavior_server]: spin completed successfully
+[INFO] [1797075554.640655842] [behavior_server]: Running spin
+[INFO] [1797075554.641120128] [behavior_server]: Turning 1.29 for spin behavior.
+[INFO] [1797075556.141611234] [behavior_server]: spin completed successfully
+[INFO] [1797075563.433316639] [behavior_server]: Running spin
+[INFO] [1797075563.433586155] [behavior_server]: Turning 1.32 for spin behavior.
+[INFO] [1797075564.934379490] [behavior_server]: spin completed successfully
+[INFO] [1797075572.961525578] [behavior_server]: Running spin
+[INFO] [1797075572.961772220] [behavior_server]: Turning 1.32 for spin behavior.
+[INFO] [1797075574.462418973] [behavior_server]: spin completed successfully
+[INFO] [1797075581.836756563] [behavior_server]: Running spin
+[INFO] [1797075581.836941540] [behavior_server]: Turning 1.34 for spin behavior.
+[INFO] [1797075583.338892355] [behavior_server]: spin completed successfully
+[INFO] [1797075590.356741929] [behavior_server]: Running spin
+[INFO] [1797075590.356982094] [behavior_server]: Turning 1.28 for spin behavior.
+[INFO] [1797075591.757424142] [behavior_server]: spin completed successfully
+[INFO] [1797075616.346185729] [behavior_server]: Running backup
+[INFO] [1797075616.346814656] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[INFO] [1797075619.846798486] [behavior_server]: backup completed successfully
+[INFO] [1797075626.215267585] [behavior_server]: Running spin
+[INFO] [1797075626.215505086] [behavior_server]: Turning 1.57 for spin behavior.
+[INFO] [1797075627.915989345] [behavior_server]: spin completed successfully

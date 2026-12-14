@@ -1,0 +1,98 @@
+# BRICS 比赛机械臂姿态配置（关节 PWM，单位：脉冲 500~2500）
+# 来源：现场逐姿调试（set_arm_pose / read_arm_pose 实测/换算）
+# 角度→PWM：1500 为中心 0rad，±1000ticks=±2.356rad（270°舵机）
+#   pwm = 1500 + rad/0.002356
+# 夹爪独立控制（set_gripper 服务），此处仅记录各姿态下夹爪目标（供参考）。
+
+navigation:
+  duration: 1.5
+  description: "导航行驶姿态（收起，避免碰撞）"
+  positions:
+    arm_joint1: 1500   # id=0 J1
+    arm_joint2: 1000   # id=1 J2
+    arm_joint3: 2200   # id=2 J3
+    arm_joint4: 2050   # id=3 J4
+    arm_joint5: 1500   # id=4 J5
+    r_joint: 1500      # id=5 夹爪闭合（独立控制，记录用）
+
+located_cube:
+  # 到 pickup 区，斜视找方块（粗定位，对应 state LOCATE_CUBE 前）
+  duration: 1.5
+  description: "located_cube 斜视找方块"
+  positions:
+    arm_joint1: 1500
+    arm_joint2: 1300
+    arm_joint3: 2200
+    arm_joint4: 2100
+    arm_joint5: 1500
+    r_joint: 1500      # 夹爪闭合
+
+located_item:
+  # 看方块顶面，精识别类别+角度（对应 state LOCATE/CLASSIFY）
+  # ★取代原 pickup：抓取前就在此姿态，IK 解算抓取位姿后直接抓取（GRASP_CUBE）
+  # ★相机朝向为偏斜向下（非严格垂直）
+  duration: 1.5
+  description: "located_item 看方块顶面精识别 + 抓取前姿态（取代原 pickup）"
+  positions:
+    arm_joint1: 1500
+    arm_joint2: 1350
+    arm_joint3: 2100
+    arm_joint4: 2200
+    arm_joint5: 1500
+    r_joint: 1500      # 夹爪闭合
+
+# （原 pickup 姿态已移除，抓取由 located_item 姿态下 IK 解算完成）
+
+located_white_box:
+  # 到仓库后，看白色投放线框位置（对应投放前 frame_align 相关定位）
+  # 夹爪不设置（保持当前，投放前由夹爪独立控制决定）
+  duration: 1.5
+  description: "located_white_box 看仓库白线框"
+  positions:
+    arm_joint1: 1500
+    arm_joint2: 1270
+    arm_joint3: 2250
+    arm_joint4: 2100
+    arm_joint5: 1500
+
+box_2_observe:
+  duration: 1.7
+  description: "B 仓远处看到 2 号框四边"
+  positions:
+    arm_joint1: 1500
+    arm_joint2: 1270
+    arm_joint3: 2250
+    arm_joint4: 1825
+    arm_joint5: 1500
+
+box_2_middle:
+  duration: 1.4
+  description: "B 仓第一段靠近后复测边线"
+  positions:
+    arm_joint1: 1500
+    arm_joint2: 1270
+    arm_joint3: 2250
+    arm_joint4: 1950
+    arm_joint5: 1500
+
+box_2_raise:
+  duration: 2.2
+  description: "松爪后先抬离方块"
+  positions:
+    arm_joint1: 1500
+    arm_joint2: 1270
+    arm_joint3: 1885
+    arm_joint4: 2100
+    arm_joint5: 1500
+
+drop:
+  # 车在距墙 0.52 m 处停稳，前伸姿态由车臂的 FK/IK 模型校核。
+  # 名义 TCP (base_footprint): x=0.332 m, z=0.074 m。
+  duration: 1.8
+  description: "向前伸臂投放进仓"
+  positions:
+    arm_joint1: 1500
+    arm_joint2: 2075
+    arm_joint3: 1578
+    arm_joint4: 2106
+    arm_joint5: 1500

@@ -1,0 +1,62 @@
+mission_orchestrator:
+  ros__parameters:
+    # ---- 任务 ----
+    auto_start: false                  # true = 节点启动即开始任务；false = 等触发
+    dry_run: false                     # true = 跳过 arm 实际动作（验证流程用）
+    loops: 3                           # 抓放循环次数
+    initial_pose: [0.07, -0.04, -3.114]  # [x, y, yaw] 二次定位用
+
+    # ---- 话题 / 服务 ----
+    # 启动方式：语音节点经 LLM 意图分类命中后，调用 /mission_orchestrator/start service 启动
+    tts_topic: "/interaction/tts/speak"
+    ocr_service: "/ocr_node/ocr"
+    cube_locate_service: "/cube_detector/detect"
+    cube_classify_service: "/cube_detector/detect"
+    status_topic: "/car1_brics_task/status"
+    warehouse_map_topic: "/brics/warehouse_map"
+    warehouse_scan_order: ["warehouse_A", "warehouse_B", "warehouse_C"]
+
+    # ---- 配置文件 ----
+    waypoints_file: "waypoints.yaml"
+    labels_file: "warehouse_labels.yaml"
+    cube_labels_file: "cube_labels.yaml"
+
+    # ---- 导航 ----
+    nav_timeout: 90.0
+
+    # ---- 抓取/投放 preset（vision 未实现时的 base_link 目标回退）----
+    grasp_offset: [0.25, 0.0, 0.02, 3.14159]   # [x, y, z, pitch]
+    place_offset: [0.26, 0.0, 0.08, 3.14159]
+
+    # cube_locate 的 opencv 后端参数（白块 = 画面中 LAB-L 最亮的方形连通区）
+    # f_px 为 HP60C 实测 594.5。注：CPU 效率高（单帧 <5ms，仅 LAB 转+阈值+最大轮廓）。
+    cube_locate_opencv:
+      target_dist: 0.285  # 视觉挪车目标距离（base_link 前方）
+      wh_lo: 170          # 白块亮度下限（LAB-L，0-255）；现场按光线微调
+      wh_hi: 255
+      min_area: 200       # 最小白块面积(px)
+      f_px: 594.5         # 焦距(像素) -- 实测 camera_info
+      base_x_cam: 0.0     # 相机相对 base_link 高度(m)，正为上
+      base_z_cam: 0.16    # 相机相对 base_link 前向偏移(m)
+      angular_speed: 0.8  # 视觉居中原地旋转角速度(rad/s)：需到轮子可靠转动区间(轮≥0.16m/s)；不出画面靠单步转角上限
+      rot_skip_px: 100.0  # 横向像素偏差 ≤ 此值跳过原地旋转，直接送前后（横向交 CLASSIFY 反投影+IK 兜底）
+      linear_speed: 0.1   # 前后推进线速度(m/s)，慢速防碰撞/帧糊
+
+    # ---- 状态超时/重试（键名 = State.name）----
+    # 语义：普通业务失败一律重试（max_retries 设大 = 死磕，人工 stop/reset 兜底重进）；
+    #       仅 INIT 网络/硬件不可用才 abort（FAILED）。
+    #       键省略 = 用 state_machine 默认（timeout=None, max_retries=0, on_timeout=retry）。
+    states:
+      INIT:             {timeout: 60.0, max_retries: 0, on_timeout: abort}
+      LEAVE_PARKING:    {timeout: 10.0, max_retries: 100, on_timeout: retry}
+      SCAN_WAREHOUSES:  {timeout: 30.0, max_retries: 100, on_timeout: retry}
+      GOTO_PICKUP:      {timeout: 30.0, max_retries: 100, on_timeout: retry}
+      LOCATE_CUBE:      {timeout: 30.0, max_retries: 100, on_timeout: retry}   # 找方块+挪车
+      CLASSIFY_CUBE:    {timeout: 60.0, max_retries: 100, on_timeout: retry}   # YOLO COCO 重试到底
+      TTS_CUBE:         {timeout:  5.0, max_retries: 0, on_timeout: ignore}
+      GRASP_CUBE:       {timeout: 15.0, max_retries: 100, on_timeout: retry}
+      GOTO_WAREHOUSE:   {timeout: 30.0, max_retries: 100, on_timeout: retry}
+      ALIGN_WAREHOUSE:  {timeout: 10.0, max_retries: 100, on_timeout: retry}
+      PLACE_CUBE:       {timeout: 15.0, max_retries: 100, on_timeout: retry}
+      RETURN_PARKING:   {timeout: 30.0, max_retries: 0, on_timeout: ignore}
+      PARKED:           {timeout:  3.0, max_retries: 0, on_timeout: ignore}

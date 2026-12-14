@@ -1,0 +1,12 @@
+# 找方块检测服务请求
+# 图像来源三选一，优先级 image_path > image > use_latest_camera_frame
+string image_path              # 优先级1：磁盘图片绝对路径
+sensor_msgs/Image image        # 优先级2：inline 图像（空则忽略）
+bool use_latest_camera_frame   # 优先级3：用节点缓存的最新 RGB 帧
+float32 conf_threshold         # 检测置信度阈值，默认 0.5（<=0 用默认值）
+---
+# 响应
+bool success                   # 推理是否成功
+CubeDetection[] detections     # 检测到的方块（通常 1 个，取置信度最高）
+float32 infer_ms               # 单帧推理耗时（毫秒）
+string error                   # 失败原因，成功时为空

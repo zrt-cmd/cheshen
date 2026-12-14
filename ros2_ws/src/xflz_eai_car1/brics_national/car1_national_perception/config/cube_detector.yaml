@@ -1,0 +1,13 @@
+# YOLOv8 检测节点（物品检测）——item_detect.rknn（自训 18 类，classic-yolo）
+# model_path 由 launch 文件用 get_package_share_directory 定位包内 models/ 覆盖
+# labels 顺序与 item_detect.yaml 的 names 一致，须与 cube_labels.yaml 的 class_id 对齐
+cube_detector:
+  ros__parameters:
+    rgb_topic: "/ascamera_hp60c/camera_publisher/rgb0/image"
+    model_path: ""
+    labels: ["apple", "banana", "pork", "hamburger", "grape", "watermelon",
+             "toothbrush", "cup", "shampoo", "hand_soap", "tape_measure", "backpack",
+             "mouse", "earphone", "usb_flash_drive", "cellphone", "monitor", "drone"]
+    obj_thresh: 0.5
+    nms_thresh: 0.45
+    img_size: [640, 640]

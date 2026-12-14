@@ -1,0 +1,20 @@
+# 3 类仓库标识牌标准标签 + 同义词 + VLM index 映射
+labels:
+  - canonical: "食品仓库"
+    aliases: ["食品仓库", "食品"]
+    vlm_index: 2
+  - canonical: "日用品仓库"
+    aliases: ["日用品仓库", "日用品"]
+    vlm_index: 1
+  - canonical: "电子产品仓库"
+    aliases: ["电子产品仓库", "电子产品"]
+    vlm_index: 3
+
+# 方块识别改用 OCR + 关键字匹配，18 类物品->大类映射见 cube_labels.yaml（不再用 VLM）。
+# 大类 index 语义：日用品=1 食品=2 电子=3。
+
+# 物品大类 -> 目标仓库标签（投放前查表用）
+category_to_warehouse:
+  "日用品类": "日用品仓库"
+  "食品类": "食品仓库"
+  "电子产品类": "电子产品仓库"

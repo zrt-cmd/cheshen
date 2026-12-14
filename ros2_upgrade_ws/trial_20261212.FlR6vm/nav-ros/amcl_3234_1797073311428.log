@@ -1,0 +1,16 @@
+[INFO] [1797073311.807589751] [amcl]: 
+	amcl lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797073311.846744579] [amcl]: Creating
+[INFO] [1797073312.941122813] [amcl]: Configuring
+[INFO] [1797073312.941612495] [amcl]: initTransforms
+[INFO] [1797073313.016937606] [amcl]: initPubSub
+[INFO] [1797073313.054370780] [amcl]: Subscribed to map topic.
+[INFO] [1797073313.085553350] [amcl]: Received a 190 X 100 map @ 0.020 m/pix
+[INFO] [1797073313.209020061] [amcl]: Activating
+[INFO] [1797073313.209130275] [amcl]: initialPoseReceived
+[INFO] [1797073313.209420277] [amcl]: Setting pose (1797073313.209415): 0.013 -0.050 0.000
+[INFO] [1797073313.210608964] [amcl]: Creating bond (amcl) to lifecycle manager.
+[INFO] [1797073313.266925298] [amcl]: createLaserObject
+[INFO] [1797073313.583187442] [amcl]: Message Filter dropping message: frame 'laser_link' at time 1797073312.968 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

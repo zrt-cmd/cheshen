@@ -1,0 +1,19 @@
+[INFO] [1797073311.902076853] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797073311.905961427] [map_server]: Creating
+[INFO] [1797073312.602528827] [map_server]: Configuring
+[INFO] [1797073312.602735592] [map_io]: Loading yaml file: /home/iflytek/ros2_ws/src/xflz_eai_car1/brics/maps/brics_prelim_field_nav.yaml
+[INFO] [1797073312.604019041] [map_io]: resolution: 0.02
+[INFO] [1797073312.604077139] [map_io]: origin[0]: -0.277
+[INFO] [1797073312.604096058] [map_io]: origin[1]: -1.63
+[INFO] [1797073312.604110690] [map_io]: origin[2]: 0
+[INFO] [1797073312.604125563] [map_io]: free_thresh: 0.25
+[INFO] [1797073312.604140716] [map_io]: occupied_thresh: 0.65
+[INFO] [1797073312.604161743] [map_io]: mode: trinary
+[INFO] [1797073312.604178733] [map_io]: negate: 0
+[INFO] [1797073312.616672460] [map_io]: Loading image_file: /home/iflytek/ros2_ws/src/xflz_eai_car1/brics/maps/brics_prelim_field_nav.pgm
+[INFO] [1797073312.634961016] [map_io]: Read map /home/iflytek/ros2_ws/src/xflz_eai_car1/brics/maps/brics_prelim_field_nav.pgm: 190 X 100 map @ 0.02 m/cell
+[INFO] [1797073313.084264915] [map_server]: Activating
+[INFO] [1797073313.084743758] [map_server]: Creating bond (map_server) to lifecycle manager.

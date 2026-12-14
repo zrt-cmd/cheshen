@@ -1,0 +1,7 @@
+<root main_tree_to_execute="NavigateToWaypoint">
+  <include ros_pkg="car1_navigation" path="config/behavior_trees/brics_waypoint_replanning.xml"/>
+  <BehaviorTree ID="NavigateToWaypoint">
+    <SubTreePlus ID="BricsWaypointReplanning" __autoremap="true"
+      controller_id="PreciseFollowPath" goal_checker_id="warehouse_goal_checker"/>
+  </BehaviorTree>
+</root>

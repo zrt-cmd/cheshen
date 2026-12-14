@@ -1,0 +1,11 @@
+# 国赛 投放参数
+/**:
+  ros__parameters:
+    # 触发 / 服务
+    grasp_result_topic: /grasp/result
+    ocr_service: /ocr_node/ocr
+    tts_topic: /interaction/tts/speak
+
+    # 配置文件（yaml_loader 按包内 config/ 查找）
+    warehouse_labels: warehouse_labels.yaml
+    waypoints_file: waypoints.yaml

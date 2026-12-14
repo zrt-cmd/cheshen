@@ -1,0 +1,26 @@
+# 常规检测数据集配置（YOLO 格式；<path>/images/{train,val} + labels/ 同名 .txt）
+# 每行：class_id cx cy w h（归一化 [0,1]）
+path: E:\AIoT\AIoT_B2\yolov8_training\dataset\foods18                 # 相对 yolov8_training/ 或绝对路径
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: apple
+  1: banana
+  2: pork
+  3: hamburger
+  4: grape
+  5: watermelon
+  6: toothbrush
+  7: cup
+  8: shampoo
+  9: hand_soap
+  10: tape_measure
+  11: backpack
+  12: mouse
+  13: earphone
+  14: usb_flash_drive
+  15: cellphone
+  16: monitor
+  17: drone

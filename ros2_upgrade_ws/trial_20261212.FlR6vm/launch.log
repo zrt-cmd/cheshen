@@ -1,0 +1,430 @@
+[INFO] [launch]: All log files can be found below /home/iflytek/ros2_upgrade_ws/trial_20261212.FlR6vm/ros/2026-12-12-19-00-30-358276-localhost.localdomain-2146
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [chain] 前置完成 bt_navigator → 启动 arm/camera/speech
+[INFO] [arm_controller-1]: process started with pid [2156]
+[INFO] [ascamera_node-2]: process started with pid [2158]
+[INFO] [wake_word_node-3]: process started with pid [2160]
+[INFO] [tts_node-4]: process started with pid [2162]
+[INFO] [launch.user]: [chain] 启动完成 arm_controller 进程已拉起
+[INFO] [launch.user]: [chain] 启动完成 ascamera_node 进程已拉起
+[INFO] [launch.user]: [chain] 前置完成 ascamera_node → 启动 OCR
+[INFO] [launch.user]: [chain] 启动完成 wake_word_node 进程已拉起
+[INFO] [ocr_node-5]: process started with pid [2165]
+[INFO] [launch.user]: [chain] 启动完成 tts_node 进程已拉起
+[INFO] [launch.user]: [chain] 启动完成 ocr_node 进程已拉起
+[INFO] [launch.user]: [chain] 前置完成 ocr_node → 启动 CUBE（避 NPU 争抢）
+[INFO] [cube_detector-6]: process started with pid [2167]
+[INFO] [launch.user]: [chain] 启动完成 cube_detector 进程已拉起
+[INFO] [launch.user]: [chain] 前置完成 cube_detector → 启动 mission_orchestrator
+[INFO] [mission_orchestrator-7]: process started with pid [2173]
+[INFO] [launch.user]: [chain] 启动完成 mission_orchestrator 进程已拉起
+[ascamera_node-2] [INFO] [1797073231.277557980] [ascamera_hp60c.camera_publisher]: get depth_width 640
+[ascamera_node-2] [INFO] [1797073231.278112282] [ascamera_hp60c.camera_publisher]: get depth_height 480
+[ascamera_node-2] [INFO] [1797073231.278192498] [ascamera_hp60c.camera_publisher]: get rgb_width 640
+[ascamera_node-2] [INFO] [1797073231.278225349] [ascamera_hp60c.camera_publisher]: get rgb_height 480
+[ascamera_node-2] [INFO] [1797073231.278255255] [ascamera_hp60c.camera_publisher]: get set_fps 15
+[ascamera_node-2] [INFO] [1797073231.278291490] [ascamera_hp60c.camera_publisher]: hello world angstrong camera ros2 node
+[ascamera_node-2] [INFO] [1797073231.279477139] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:31[INFO] [CameraSrv.cpp] [35] [CameraSrv] Angstrong camera server
+[ascamera_node-2] [INFO] [1797073231.279667601] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:31[INFO] [CameraSrv.cpp] [45] [CameraSrv] Angstrong camera sdk version:v1.2.28.20241021
+[ocr_node-5] [0m[INFO] [1797073232.052099098] [ocr_node]: OCR models loaded in 171 ms (det=/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_det_i8.rknn, rec=/home/iflytek/ros2_ws/src/xflz_eai_car1/brics/car1_rknn_perception/models/ppocrv4_rec_fp16.rknn)[0m
+[ocr_node-5] [0m[INFO] [1797073232.104160809] [ocr_node]: OCR node ready. rgb_topic=/ascamera_hp60c/camera_publisher/rgb0/image   service=/ocr_node/ocr   pub=/brics/ocr_result[0m
+[ascamera_node-2] [INFO] [1797073232.290781300] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:32[INFO] [CameraSrv.cpp] [112] [onAttached] attached
+[ascamera_node-2] [INFO] [1797073232.291008652] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:32[INFO] [CameraSrv.cpp] [149] [onAttached] this is a new attach device, create and open it
+[arm_controller-1] [INFO] [1797073232.843914824] [arm_controller]: arm_controller started (Level 3: step-wise IK)
+[ascamera_node-2] [INFO] [1797073233.096550090] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraSrv.cpp] [158] [onAttached] get model type 9
+[ascamera_node-2] [INFO] [1797073233.097397432] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraSrv.cpp] [352] [getConfigFile] get file: /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+[ascamera_node-2] [INFO] [1797073233.097552987] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+[ascamera_node-2] [INFO] [1797073233.097598067] [ascamera_hp60c.camera_publisher]: usb camera
+[ascamera_node-2] [INFO] [1797073233.097629778] [ascamera_hp60c.camera_publisher]: bnum:1
+[ascamera_node-2] [INFO] [1797073233.097659087] [ascamera_hp60c.camera_publisher]: dnum:6
+[ascamera_node-2] [INFO] [1797073233.097701510] [ascamera_hp60c.camera_publisher]: port_numbers:1.1
+[ascamera_node-2] [INFO] [1797073233.097772805] [ascamera_hp60c.camera_publisher]: create a new publisher info set
+[ascamera_node-2] [INFO] [1797073233.127693120] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [as_camera_sdk_api.cpp] [276] [AS_SDK_GetCameraAttrs] pid:26403  vid13442 busnum: 1  dev:6  port:1  ports:1.1
+[ascamera_node-2] [INFO] [1797073233.127844840] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [TfTreeFrameIdInfo.cpp] [11] [TfTreeFrameIdInfo] Namespace /ascamera_hp60c
+[ascamera_node-2] [INFO] [1797073233.209562453] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1830] [getConfigurationParameters] according to the configuration file.
+[ascamera_node-2] [INFO] [1797073233.209676575] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1535] [parseConfigFileParameter] moduleName:AS_CAM_HP60C
+[ascamera_node-2] [INFO] [1797073233.209831655] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1562] [parseConfigFileParameter] Parsing config file /home/iflytek/ros2_ws/src/xflz_eai_car1/examples/camera/HP60C/src/ascamera/configurationfiles/hp60c_v2_00_20260601_configEncrypt.json
+[ascamera_node-2] [INFO] [1797073233.214086571] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1627] [parseConfigFileParameter] configuration protocol Version: v2.x
+[ascamera_node-2] [INFO] [1797073233.214200339] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1638] [parseConfigFileParameter] configuration Version: v2.0.0.20230704
+[ascamera_node-2] [INFO] [1797073233.218710593] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:33[INFO] [CameraHp60c.cpp] [1803] [setParamersAfterOpenCam] Camera confiParaEnable true, setting configuration parameter
+[mission_orchestrator-7] [0m[INFO] [1797073233.620502432] [mission_orchestrator]: STATE: IDLE[0m
+[mission_orchestrator-7] [0m[INFO] [1797073233.689347048] [mission_orchestrator]: mission_orchestrator 就绪。dry_run=False auto_start=False loops=3。启动: /mission_orchestrator/start (service)[0m
+[cube_detector-6] /home/iflytek/ros2_venv/lib/python3.10/site-packages/rknnlite/api/rknn_lite.py:41: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[cube_detector-6]   import pkg_resources
+[ascamera_node-2] [INFO] [1797073234.704124921] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[ERROR] [XuCmdCameraHp60c.cpp] [454] [getMjpegSize] get mjpeg from xu command failed
+[ascamera_node-2] [INFO] [1797073234.704308422] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [XuCmdCameraHp60c.cpp] [458] [getMjpegSize] mjpeg size:640x480
+[ascamera_node-2] [INFO] [1797073234.704356598] [ascamera_hp60c.camera_publisher]: camera opened
+[ascamera_node-2] [INFO] [1797073234.715314242] [ascamera_hp60c.camera_publisher]: get config info, ret 0, is_Registration 1
+[ascamera_node-2] [INFO] [1797073234.716987409] [ascamera_hp60c.camera_publisher]: #camera[0x558a268cb0] SN[ASC60CG19C00149]'s firmware version:DLS_VERc20865=:V01.09_2024110714:V01.19_2024110714:L01
+[ascamera_node-2] [INFO] [1797073234.717698009] [ascamera_hp60c.camera_publisher]: set depth resolution: 640 x 480 @ 15fps
+[ascamera_node-2] [INFO] [1797073234.718337425] [ascamera_hp60c.camera_publisher]: set rgb resolution: 640 x 480 @ 15fps
+[ascamera_node-2] [INFO] [1797073234.721988754] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [CameraHp60c.cpp] [259] [startStreaming] start streaming
+[ascamera_node-2] [INFO] [1797073234.722110144] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:34[INFO] [CameraSrv.cpp] [206] [onAttached] attached end
+[cube_detector-6] W rknn-toolkit-lite2 version: 2.3.2
+[cube_detector-6] I RKNN: [19:00:35.048] RKNN Runtime Information, librknnrt version: 2.3.2 (429f97ae6b@2025-04-09T09:09:27)
+[cube_detector-6] I RKNN: [19:00:35.049] RKNN Driver Information, version: 0.9.8
+[cube_detector-6] I RKNN: [19:00:35.054] RKNN Model Information, version: 6, toolkit version: 2.3.0(compiler version: 2.3.0 (c949ad889d@2024-11-07T11:39:30)), target: RKNPU f2, target platform: rk3576, framework name: ONNX, framework layout: NCHW, model inference type: static_shape
+[cube_detector-6] W RKNN: [19:00:35.109] query RKNN_QUERY_INPUT_DYNAMIC_RANGE error, rknn model is static shape type, please export rknn with dynamic_shapes
+[cube_detector-6] W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+[cube_detector-6] [0m[INFO] [1797073235.242901520] [cube_detector]: cube_detector ready, model=/home/iflytek/ros2_ws/install/car1_yolo_perception/share/car1_yolo_perception/models/item_detect.rknn, labels=18[0m
+[mission_orchestrator-7] [0m[INFO] [1797073236.045437847] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[ascamera_node-2] [INFO] [1797073236.263131010] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:36[INFO] [CameraHp60c.cpp] [911] [setInternalParameter] mjpeg info: size(640x480)
+[ascamera_node-2] [INFO] [1797073236.718312932] [ascamera_hp60c.camera_publisher]: SN [ ASC60CG19C00149 ]'s parameter:
+[ascamera_node-2] [INFO] [1797073236.718736553] [ascamera_hp60c.camera_publisher]: irfx: 450.407
+[ascamera_node-2] [INFO] [1797073236.718800104] [ascamera_hp60c.camera_publisher]: irfy: 450.76
+[ascamera_node-2] [INFO] [1797073236.718834203] [ascamera_hp60c.camera_publisher]: ircx: 319.206
+[ascamera_node-2] [INFO] [1797073236.718867356] [ascamera_hp60c.camera_publisher]: ircy: 240.215
+[ascamera_node-2] [INFO] [1797073236.718899985] [ascamera_hp60c.camera_publisher]: rgbfx: 595.659
+[ascamera_node-2] [INFO] [1797073236.718932723] [ascamera_hp60c.camera_publisher]: rgbfy: 596.597
+[ascamera_node-2] [INFO] [1797073236.718964665] [ascamera_hp60c.camera_publisher]: rgbcx: 342.945
+[ascamera_node-2] [INFO] [1797073236.718998739] [ascamera_hp60c.camera_publisher]: rgbcy: 239.532
+[ascamera_node-2] 
+[wake_word_node-3] 2026-12-12 19:00:36,728 KWS: KWS 引擎就绪
+[ascamera_node-2] [INFO] [1797073236.807713144] [ascamera_hp60c.camera_publisher]: 2026-12-12 19:00:36[INFO] [CameraHp60c.cpp] [1148] [streamCallback] set gain ret 0, gain 1
+[ascamera_node-2] [INFO] [1797073236.838680471] [ascamera_hp60c.camera_publisher]: publish depth info
+[ascamera_node-2] [INFO] [1797073236.842272669] [ascamera_hp60c.camera_publisher]: publish pointcloud
+[ascamera_node-2] [INFO] [1797073236.861321052] [ascamera_hp60c.camera_publisher]: publish color(rgb) info
+[mission_orchestrator-7] [0m[INFO] [1797073237.052262784] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[mission_orchestrator-7] [0m[INFO] [1797073238.060833591] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[wake_word_node-3] 2026-12-12 19:00:38,658 ASR: ASR 引擎就绪（modified_beam_search，已加载热词）
+[wake_word_node-3] [INFO] [1797073238.729484182] [wake_word_node]: 启动 LLM 服务（端口 8080）
+[mission_orchestrator-7] [0m[INFO] [1797073239.067254136] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[mission_orchestrator-7] [0m[INFO] [1797073240.077947472] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[tts_node-4] [INFO] [1797073240.530176329] [tts_node]: TTS 引擎就绪（Matcha-TTS）: /home/iflytek/models/tts
+[mission_orchestrator-7] [0m[INFO] [1797073241.083841050] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[tts_node-4] [ERROR] [1797073241.266886678] [tts_node]: 无法打开播放设备 plughw:0,0，播放禁用
+[tts_node-4] [INFO] [1797073241.270684548] [tts_node]: TTS node started. engine=sherpa voice=xiaoyan speed=1.0 gain=3.0 vol=100
+[mission_orchestrator-7] [0m[INFO] [1797073242.094647574] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[mission_orchestrator-7] [0m[INFO] [1797073243.101683136] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[mission_orchestrator-7] [0m[INFO] [1797073244.107565018] [mission_orchestrator]: [STARTUP] 核心模块未就绪，等待: ['LLM'][0m
+[wake_word_node-3] [INFO] [1797073244.977998686] [wake_word_node]: LLM 服务就绪
+[wake_word_node-3] [INFO] [1797073244.983387114] [wake_word_node]: wake_word_node 就绪。唤醒="小飞小飞" 设备=plughw:0,0 LLM=http://127.0.0.1:8080 触发 service=/mission_orchestrator/start
+[wake_word_node-3] [INFO] [1797073244.984661687] [wake_word_node]: 录音线程: plughw:0,0
+[wake_word_node-3] Unable to open: plughw:0,0. Device or resource busy
+[wake_word_node-3] 
+[wake_word_node-3] Please use the command:
+[wake_word_node-3] 
+[wake_word_node-3]   arecord -l
+[wake_word_node-3] 
+[wake_word_node-3] to list all available devices. For instance, if the output is:
+[wake_word_node-3] 
+[wake_word_node-3] **** List of CAPTURE Hardware Devices ****
+[wake_word_node-3] card 3: UACDemoV10 [UACDemoV1.0], device 0: USB Audio [USB Audio]
+[wake_word_node-3]   Subdevices: 1/1
+[wake_word_node-3]   Subdevice #0: subdevice #0
+[wake_word_node-3] 
+[wake_word_node-3] and if you want to select card 3 and device 0 on that card, please use:
+[wake_word_node-3] 
+[wake_word_node-3]   plughw:3,0
+[wake_word_node-3] 
+[wake_word_node-3]   
+[ERROR] [wake_word_node-3]: process has died [pid 2160, exit code 255, cmd '/home/iflytek/ros2_ws/install/car1_speech/lib/car1_speech/wake_word_node --ros-args -r __node:=wake_word_node --params-file /home/iflytek/ros2_ws/install/car1_speech/share/car1_speech/config/wake_word.yaml'].
+[mission_orchestrator-7] [0m[INFO] [1797073245.142604677] [mission_orchestrator]: ========== [STARTUP] 模块就绪自检 ==========[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.144174029] [mission_orchestrator]:   [STARTUP] NAV    ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.145412029] [mission_orchestrator]:   [STARTUP] ARM    ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.146743682] [mission_orchestrator]:   [STARTUP] CAMERA ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.148507590] [mission_orchestrator]:   [STARTUP] OCR    ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.150552913] [mission_orchestrator]:   [STARTUP] CUBE   ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.153234336] [mission_orchestrator]:   [STARTUP] KWS    ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.165549046] [mission_orchestrator]:   [STARTUP] ASR    ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.166886251] [mission_orchestrator]:   [STARTUP] TTS    ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.168099635] [mission_orchestrator]:   [STARTUP] LLM    ✔  就绪[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.169401440] [mission_orchestrator]: ========== [STARTUP] 自检结束 ==========[0m
+[mission_orchestrator-7] [0m[INFO] [1797073245.170545119] [mission_orchestrator]: [STARTUP] ✔✔ 核心模块就绪，可正常执行任务[0m
+[mission_orchestrator-7] [0m[INFO] [1797073353.287420664] [mission_orchestrator]: STATE: INIT[0m
+[mission_orchestrator-7] [0m[INFO] [1797073353.818302559] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073353.820496194] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073356.528784229] [mission_orchestrator]: [arm] navigation 到位（最大偏差 12 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073356.530174176] [mission_orchestrator]: STATE: LEAVE_PARKING  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073356.541038908] [mission_orchestrator]: [nav] -> pickup_1[0m
+[mission_orchestrator-7] [0m[INFO] [1797073370.288305094] [mission_orchestrator]: [nav] pickup_1 到达（偏差 4cm < 10cm）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073370.290536484] [mission_orchestrator]: STATE: GOTO_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073370.904708073] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073370.906526044] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073373.617845747] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073373.619745875] [mission_orchestrator]: STATE: LOCATE_CUBE  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073373.680887973] [mission_orchestrator]: [LOCATE_CUBE] 机械臂搜索档位 [][0m
+[mission_orchestrator-7] [33m[WARN] [1797073377.787634813] [mission_orchestrator]: [LOCATE_CUBE] 看不到目标，机械臂补扫 0 个视角[0m
+[mission_orchestrator-7] [0m[INFO] [1797073378.301187994] [mission_orchestrator]: [arm] set_pose located_cube (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073378.302873163] [mission_orchestrator]: [arm] 等待 located_cube 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073380.708390395] [mission_orchestrator]: [arm] located_cube 到位（最大偏差 6 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073380.709937751] [mission_orchestrator]: [LOCATE_CUBE] 切换斜视位重新采样[0m
+[mission_orchestrator-7] [0m[INFO] [1797073384.785907346] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073385.397021846] [mission_orchestrator]: [arm] set_pose pickup_far (dur=1.4s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073385.398417342] [mission_orchestrator]: [arm] 等待 pickup_far 运动完成 (1.4s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073387.706226486] [mission_orchestrator]: [arm] pickup_far 到位（最大偏差 8 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073390.726673222] [mission_orchestrator]: [SEARCH_PICKUP] 远景找到 2 个方块[0m
+[mission_orchestrator-7] [0m[INFO] [1797073391.245896299] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073391.247508527] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073393.657005120] [mission_orchestrator]: [arm] navigation 到位（最大偏差 13 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073393.704315797] [mission_orchestrator]: [nav] -> (0.618724219531943, -0.48400383246485473, -0.04449152383105492)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073397.888215911] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073398.499254017] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073398.501049808] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073401.212760779] [mission_orchestrator]: [arm] located_item 到位（最大偏差 12 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073401.376844047] [cube_detector]: detect: backpack conf=0.811 bbox=[269 135 344 230][0m
+[cube_detector-6] [0m[INFO] [1797073401.554592190] [cube_detector]: detect: backpack conf=0.807 bbox=[269 135 343 230][0m
+[cube_detector-6] [0m[INFO] [1797073401.866124390] [cube_detector]: detect: backpack conf=0.780 bbox=[269 135 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073402.065713565] [cube_detector]: detect: backpack conf=0.784 bbox=[269 135 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073402.269782547] [cube_detector]: detect: backpack conf=0.784 bbox=[269 135 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073402.476025649] [cube_detector]: detect: backpack conf=0.826 bbox=[268 136 344 227][0m
+[cube_detector-6] [0m[INFO] [1797073402.776374022] [cube_detector]: detect: backpack conf=0.830 bbox=[269 137 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073402.969440648] [cube_detector]: detect: backpack conf=0.815 bbox=[268 138 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073403.259554683] [cube_detector]: detect: backpack conf=0.857 bbox=[269 137 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073403.465469532] [cube_detector]: detect: backpack conf=0.841 bbox=[268 137 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073403.664169097] [cube_detector]: detect: backpack conf=0.872 bbox=[269 137 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073403.864885830] [cube_detector]: detect: backpack conf=0.864 bbox=[268 137 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073404.182217936] [cube_detector]: detect: backpack conf=0.849 bbox=[268 137 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073404.470054639] [cube_detector]: detect: backpack conf=0.864 bbox=[268 137 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073404.675400572] [cube_detector]: detect: backpack conf=0.864 bbox=[268 137 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073404.870043817] [cube_detector]: detect: backpack conf=0.876 bbox=[268 137 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073405.272573759] [cube_detector]: detect: backpack conf=0.864 bbox=[268 137 344 230][0m
+[mission_orchestrator-7] [0m[INFO] [1797073405.800282690] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073405.802765858] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073408.211320774] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073408.213802066] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073408.263488229] [mission_orchestrator]: [nav] -> (0.6037390633007986, -0.4833366797625474, -0.04449152383105492)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073408.586495138] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073409.196932817] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073409.198384626] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073411.611888546] [mission_orchestrator]: [arm] located_item 到位（最大偏差 11 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073411.962795183] [cube_detector]: detect: backpack conf=0.849 bbox=[267 136 345 229][0m
+[cube_detector-6] [0m[INFO] [1797073412.165748345] [cube_detector]: detect: backpack conf=0.860 bbox=[268 136 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073412.366071596] [cube_detector]: detect: backpack conf=0.891 bbox=[267 136 345 229][0m
+[cube_detector-6] [0m[INFO] [1797073412.567940244] [cube_detector]: detect: backpack conf=0.857 bbox=[268 137 345 228][0m
+[cube_detector-6] [0m[INFO] [1797073412.761892792] [cube_detector]: detect: backpack conf=0.826 bbox=[268 137 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073412.962237636] [cube_detector]: detect: backpack conf=0.864 bbox=[269 136 344 228][0m
+[cube_detector-6] [0m[INFO] [1797073413.665928852] [cube_detector]: detect: backpack conf=0.879 bbox=[268 137 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073413.872491769] [cube_detector]: detect: backpack conf=0.887 bbox=[269 136 345 228][0m
+[cube_detector-6] [0m[INFO] [1797073414.062115900] [cube_detector]: detect: backpack conf=0.891 bbox=[268 137 344 227][0m
+[cube_detector-6] [0m[INFO] [1797073414.572392427] [cube_detector]: detect: backpack conf=0.845 bbox=[268 137 345 229][0m
+[cube_detector-6] [0m[INFO] [1797073414.764866495] [cube_detector]: detect: backpack conf=0.860 bbox=[269 136 345 231][0m
+[cube_detector-6] [0m[INFO] [1797073414.975038816] [cube_detector]: detect: backpack conf=0.826 bbox=[268 137 345 229][0m
+[cube_detector-6] [0m[INFO] [1797073415.375897032] [cube_detector]: detect: backpack conf=0.857 bbox=[268 136 344 229][0m
+[cube_detector-6] [0m[INFO] [1797073415.565299118] [cube_detector]: detect: backpack conf=0.857 bbox=[268 137 345 228][0m
+[mission_orchestrator-7] [0m[INFO] [1797073416.196036134] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073416.197998042] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073418.606480158] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073418.607826994] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073418.636131283] [mission_orchestrator]: [nav] -> (0.6337093757630873, -0.484670985167162, -0.04449152383105492)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073419.686769854] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073420.297608502] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073420.299130693] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073422.710036213] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073422.964295359] [cube_detector]: detect: backpack conf=0.868 bbox=[250 267 334 380][0m
+[cube_detector-6] [0m[INFO] [1797073423.475401609] [cube_detector]: detect: backpack conf=0.883 bbox=[250 268 337 380][0m
+[cube_detector-6] [0m[INFO] [1797073423.669487130] [cube_detector]: detect: backpack conf=0.898 bbox=[249 268 337 379][0m
+[cube_detector-6] [0m[INFO] [1797073423.890195294] [cube_detector]: detect: backpack conf=0.864 bbox=[251 268 335 379][0m
+[cube_detector-6] [0m[INFO] [1797073424.160035298] [cube_detector]: detect: backpack conf=0.879 bbox=[249 269 335 380][0m
+[cube_detector-6] [0m[INFO] [1797073424.579019314] [cube_detector]: detect: backpack conf=0.895 bbox=[248 268 337 380][0m
+[cube_detector-6] [0m[INFO] [1797073424.777175658] [cube_detector]: detect: backpack conf=0.864 bbox=[251 268 335 380][0m
+[cube_detector-6] [0m[INFO] [1797073424.966665946] [cube_detector]: detect: backpack conf=0.872 bbox=[249 268 337 380][0m
+[cube_detector-6] [0m[INFO] [1797073425.164152670] [cube_detector]: detect: backpack conf=0.853 bbox=[252 268 335 380][0m
+[cube_detector-6] [0m[INFO] [1797073425.467973413] [cube_detector]: detect: backpack conf=0.887 bbox=[251 267 335 380][0m
+[cube_detector-6] [0m[INFO] [1797073425.660259244] [cube_detector]: detect: backpack conf=0.891 bbox=[249 268 337 379][0m
+[cube_detector-6] [0m[INFO] [1797073425.865060070] [cube_detector]: detect: backpack conf=0.883 bbox=[251 267 335 380][0m
+[cube_detector-6] [0m[INFO] [1797073426.065409890] [cube_detector]: detect: backpack conf=0.902 bbox=[249 268 338 379][0m
+[cube_detector-6] [0m[INFO] [1797073426.258036146] [cube_detector]: detect: backpack conf=0.883 bbox=[250 268 335 380][0m
+[cube_detector-6] [0m[INFO] [1797073426.474745942] [cube_detector]: detect: backpack conf=0.845 bbox=[248 268 337 380][0m
+[mission_orchestrator-7] [0m[INFO] [1797073427.294126931] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073427.296473158] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073430.007056443] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073430.008928752] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073430.035112019] [mission_orchestrator]: [nav] -> (0.6364442151421293, -0.7569281182895119, -0.5871514568398065)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073438.886757423] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073439.503948372] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073439.505381512] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073441.916200829] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073442.172566454] [cube_detector]: detect: watermelon conf=0.902 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073442.371583053] [cube_detector]: detect: watermelon conf=0.914 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073442.676651914] [cube_detector]: detect: watermelon conf=0.910 bbox=[341 266 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073442.966407043] [cube_detector]: detect: watermelon conf=0.914 bbox=[341 266 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073443.173606412] [cube_detector]: detect: watermelon conf=0.891 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073443.775039934] [cube_detector]: detect: watermelon conf=0.910 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073443.953391706] [cube_detector]: detect: watermelon conf=0.914 bbox=[341 266 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073444.169117717] [cube_detector]: detect: watermelon conf=0.910 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073444.465442559] [cube_detector]: detect: watermelon conf=0.918 bbox=[341 265 421 349][0m
+[cube_detector-6] [0m[INFO] [1797073444.666922676] [cube_detector]: detect: watermelon conf=0.895 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073444.878007399] [cube_detector]: detect: watermelon conf=0.910 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073445.277049025] [cube_detector]: detect: watermelon conf=0.902 bbox=[341 266 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073445.560946255] [cube_detector]: detect: watermelon conf=0.906 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073445.765885248] [cube_detector]: detect: watermelon conf=0.910 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073445.963969636] [cube_detector]: detect: watermelon conf=0.891 bbox=[341 264 420 349][0m
+[mission_orchestrator-7] [0m[INFO] [1797073446.506295365] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073446.508420493] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073448.917107380] [mission_orchestrator]: [arm] navigation 到位（最大偏差 8 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073448.918825239] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073448.963081073] [mission_orchestrator]: [nav] -> (0.6239563832800751, -0.7486182413117786, -0.5871514568398065)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073449.287434591] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073449.896983245] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073449.898397505] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073452.308400486] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073452.664845134] [cube_detector]: detect: watermelon conf=0.864 bbox=[341 262 421 349][0m
+[cube_detector-6] [0m[INFO] [1797073452.861686247] [cube_detector]: detect: watermelon conf=0.860 bbox=[341 263 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073453.175805832] [cube_detector]: detect: watermelon conf=0.864 bbox=[341 262 421 349][0m
+[cube_detector-6] [0m[INFO] [1797073453.588358426] [cube_detector]: detect: watermelon conf=0.856 bbox=[341 262 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073454.055783412] [cube_detector]: detect: watermelon conf=0.887 bbox=[341 264 421 350][0m
+[cube_detector-6] [0m[INFO] [1797073454.368036160] [cube_detector]: detect: watermelon conf=0.914 bbox=[341 267 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073454.679758747] [cube_detector]: detect: watermelon conf=0.922 bbox=[341 267 420 350][0m
+[cube_detector-6] [0m[INFO] [1797073455.278007030] [cube_detector]: detect: watermelon conf=0.922 bbox=[341 267 420 350][0m
+[cube_detector-6] [0m[INFO] [1797073455.567449801] [cube_detector]: detect: watermelon conf=0.918 bbox=[341 268 419 350][0m
+[cube_detector-6] [0m[INFO] [1797073455.766890387] [cube_detector]: detect: watermelon conf=0.929 bbox=[341 267 420 350][0m
+[cube_detector-6] [0m[INFO] [1797073456.160947466] [cube_detector]: detect: watermelon conf=0.929 bbox=[341 267 420 350][0m
+[cube_detector-6] [0m[INFO] [1797073456.373990175] [cube_detector]: detect: watermelon conf=0.918 bbox=[340 268 419 350][0m
+[mission_orchestrator-7] [0m[INFO] [1797073456.897493278] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073456.899055543] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073459.607172599] [mission_orchestrator]: [arm] navigation 到位（最大偏差 8 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073459.609188309] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073459.665099366] [mission_orchestrator]: [nav] -> (0.6489320470041835, -0.7652379952672452, -0.5871514568398065)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073459.987180371] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073460.594403849] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073460.595706542] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073463.305069685] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073463.478366913] [cube_detector]: detect: watermelon conf=0.856 bbox=[340 261 420 348][0m
+[cube_detector-6] [0m[INFO] [1797073463.765797826] [cube_detector]: detect: watermelon conf=0.849 bbox=[340 262 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073463.964671614] [cube_detector]: detect: watermelon conf=0.852 bbox=[340 261 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073464.162227309] [cube_detector]: detect: watermelon conf=0.849 bbox=[340 261 421 349][0m
+[cube_detector-6] [0m[INFO] [1797073464.573210340] [cube_detector]: detect: watermelon conf=0.856 bbox=[340 260 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073464.764818076] [cube_detector]: detect: watermelon conf=0.860 bbox=[340 261 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073464.970121189] [cube_detector]: detect: watermelon conf=0.852 bbox=[340 260 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073465.160600986] [cube_detector]: detect: watermelon conf=0.856 bbox=[340 261 421 349][0m
+[cube_detector-6] [0m[INFO] [1797073465.352055532] [cube_detector]: detect: watermelon conf=0.864 bbox=[340 260 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073465.648253479] [cube_detector]: detect: watermelon conf=0.841 bbox=[341 261 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073465.866777269] [cube_detector]: detect: watermelon conf=0.845 bbox=[340 261 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073466.081003311] [cube_detector]: detect: watermelon conf=0.841 bbox=[340 260 421 349][0m
+[cube_detector-6] [0m[INFO] [1797073466.361540850] [cube_detector]: detect: watermelon conf=0.899 bbox=[340 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073466.672537286] [cube_detector]: detect: watermelon conf=0.906 bbox=[340 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073466.863435285] [cube_detector]: detect: watermelon conf=0.906 bbox=[340 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073467.065549209] [cube_detector]: detect: watermelon conf=0.899 bbox=[341 265 420 349][0m
+[cube_detector-6] [0m[INFO] [1797073467.254214376] [cube_detector]: detect: watermelon conf=0.914 bbox=[341 265 420 349][0m
+[mission_orchestrator-7] [0m[INFO] [1797073467.386827494] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073467.489400112] [mission_orchestrator]: STATE: SKIP_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073468.095389962] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073468.098257601] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073470.507159124] [mission_orchestrator]: [arm] navigation 到位（最大偏差 11 ticks ≤ 30）[0m
+[mission_orchestrator-7] [33m[WARN] [1797073470.510240261] [mission_orchestrator]: [SKIP_PICKUP] 第 1 块: SEARCH_PICKUP: no reachable verified station[0m
+[mission_orchestrator-7] [0m[INFO] [1797073470.512921588] [mission_orchestrator]: --- 下一块 2/3 ---[0m
+[mission_orchestrator-7] [0m[INFO] [1797073470.516055171] [mission_orchestrator]: STATE: GOTO_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073470.522323492] [mission_orchestrator]: [nav] -> pickup_2[0m
+[mission_orchestrator-7] [0m[INFO] [1797073481.987884569] [mission_orchestrator]: [nav] pickup_2 到达（偏差 5cm < 10cm）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073482.499344737] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073482.501052188] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073485.213429702] [mission_orchestrator]: [arm] located_item 到位（最大偏差 12 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073485.215014842] [mission_orchestrator]: STATE: LOCATE_CUBE  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073485.270924367] [mission_orchestrator]: [LOCATE_CUBE] 机械臂搜索档位 [][0m
+[mission_orchestrator-7] [33m[WARN] [1797073489.286768323] [mission_orchestrator]: [LOCATE_CUBE] 看不到目标，机械臂补扫 0 个视角[0m
+[mission_orchestrator-7] [0m[INFO] [1797073489.801465192] [mission_orchestrator]: [arm] set_pose located_cube (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073489.802885506] [mission_orchestrator]: [arm] 等待 located_cube 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073492.510110830] [mission_orchestrator]: [arm] located_cube 到位（最大偏差 6 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073492.511618689] [mission_orchestrator]: [LOCATE_CUBE] 切换斜视位重新采样[0m
+[mission_orchestrator-7] [0m[INFO] [1797073496.588875458] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073497.201723816] [mission_orchestrator]: [arm] set_pose pickup_far (dur=1.4s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073497.203479549] [mission_orchestrator]: [arm] 等待 pickup_far 运动完成 (1.4s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073499.513098125] [mission_orchestrator]: [arm] pickup_far 到位（最大偏差 6 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073502.927310382] [mission_orchestrator]: [SEARCH_PICKUP] 远景找到 1 个方块[0m
+[mission_orchestrator-7] [0m[INFO] [1797073503.445263649] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073503.447941217] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073506.158373778] [mission_orchestrator]: [arm] navigation 到位（最大偏差 13 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073506.204342789] [mission_orchestrator]: [nav] -> (1.1463274149801577, -0.6321788281110277, 2.480392947163799)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073513.287210331] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073513.905426262] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073513.907401710] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073516.314234047] [mission_orchestrator]: [arm] located_item 到位（最大偏差 11 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073516.580304797] [cube_detector]: detect: backpack conf=0.902 bbox=[434 160 537 254][0m
+[cube_detector-6] [0m[INFO] [1797073516.764521112] [cube_detector]: detect: backpack conf=0.910 bbox=[434 160 536 255][0m
+[cube_detector-6] [0m[INFO] [1797073516.767419959] [cube_detector]: detect: toothbrush conf=0.327 bbox=[416 216 474 282][0m
+[cube_detector-6] [0m[INFO] [1797073516.957497298] [cube_detector]: detect: backpack conf=0.891 bbox=[434 161 536 253][0m
+[cube_detector-6] [0m[INFO] [1797073517.262345206] [cube_detector]: detect: backpack conf=0.895 bbox=[434 160 537 253][0m
+[cube_detector-6] [0m[INFO] [1797073517.264523959] [cube_detector]: detect: toothbrush conf=0.312 bbox=[414 216 474 282][0m
+[cube_detector-6] [0m[INFO] [1797073517.467241392] [cube_detector]: detect: backpack conf=0.898 bbox=[434 161 536 253][0m
+[cube_detector-6] [0m[INFO] [1797073517.668739102] [cube_detector]: detect: backpack conf=0.902 bbox=[434 161 537 253][0m
+[cube_detector-6] [0m[INFO] [1797073517.874717577] [cube_detector]: detect: backpack conf=0.891 bbox=[434 161 537 254][0m
+[cube_detector-6] [0m[INFO] [1797073518.067201562] [cube_detector]: detect: backpack conf=0.895 bbox=[434 161 537 253][0m
+[cube_detector-6] [0m[INFO] [1797073518.268229822] [cube_detector]: detect: backpack conf=0.906 bbox=[434 160 537 253][0m
+[cube_detector-6] [0m[INFO] [1797073518.673567711] [cube_detector]: detect: backpack conf=0.895 bbox=[434 162 536 255][0m
+[cube_detector-6] [0m[INFO] [1797073518.861551108] [cube_detector]: detect: backpack conf=0.902 bbox=[434 160 537 254][0m
+[cube_detector-6] [0m[INFO] [1797073519.183188189] [cube_detector]: detect: backpack conf=0.917 bbox=[434 161 537 254][0m
+[cube_detector-6] [0m[INFO] [1797073519.185407564] [cube_detector]: detect: toothbrush conf=0.312 bbox=[414 216 474 284][0m
+[cube_detector-6] [0m[INFO] [1797073519.665608783] [cube_detector]: detect: backpack conf=0.906 bbox=[434 162 537 255][0m
+[cube_detector-6] [0m[INFO] [1797073519.853807402] [cube_detector]: detect: backpack conf=0.895 bbox=[434 161 537 254][0m
+[cube_detector-6] [0m[INFO] [1797073519.855821837] [cube_detector]: detect: toothbrush conf=0.343 bbox=[411 217 474 282][0m
+[cube_detector-6] [0m[INFO] [1797073520.067827652] [cube_detector]: detect: backpack conf=0.891 bbox=[435 160 537 254][0m
+[cube_detector-6] [0m[INFO] [1797073520.069756244] [cube_detector]: detect: toothbrush conf=0.263 bbox=[415 215 474 283][0m
+[cube_detector-6] [0m[INFO] [1797073520.265323856] [cube_detector]: detect: backpack conf=0.891 bbox=[434 161 537 254][0m
+[mission_orchestrator-7] [0m[INFO] [1797073520.899042610] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073520.901382709] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073523.613915786] [mission_orchestrator]: [arm] navigation 到位（最大偏差 8 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073523.615078730] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073523.653409163] [mission_orchestrator]: [nav] -> (1.1581662565241158, -0.6413897906501465, 2.480392947163799)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073523.992117268] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073524.602258878] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073524.604856587] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073527.311818218] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073527.563968084] [cube_detector]: detect: backpack conf=0.902 bbox=[435 161 538 254][0m
+[cube_detector-6] [0m[INFO] [1797073528.196433419] [cube_detector]: detect: backpack conf=0.891 bbox=[434 161 537 256][0m
+[cube_detector-6] [0m[INFO] [1797073528.475135700] [cube_detector]: detect: backpack conf=0.902 bbox=[434 160 537 253][0m
+[cube_detector-6] [0m[INFO] [1797073528.477493581] [cube_detector]: detect: toothbrush conf=0.251 bbox=[419 219 475 284][0m
+[cube_detector-6] [0m[INFO] [1797073528.968903020] [cube_detector]: detect: backpack conf=0.921 bbox=[435 164 537 257][0m
+[cube_detector-6] [0m[INFO] [1797073528.971128733] [cube_detector]: detect: toothbrush conf=0.259 bbox=[414 217 477 286][0m
+[cube_detector-6] [0m[INFO] [1797073529.166250387] [cube_detector]: detect: backpack conf=0.902 bbox=[436 164 537 257][0m
+[cube_detector-6] [0m[INFO] [1797073529.366774846] [cube_detector]: detect: backpack conf=0.917 bbox=[435 164 536 257][0m
+[cube_detector-6] [0m[INFO] [1797073529.565692682] [cube_detector]: detect: backpack conf=0.929 bbox=[436 164 536 257][0m
+[cube_detector-6] [0m[INFO] [1797073529.568132502] [cube_detector]: detect: toothbrush conf=0.301 bbox=[411 219 476 287][0m
+[cube_detector-6] [0m[INFO] [1797073529.764942583] [cube_detector]: detect: backpack conf=0.921 bbox=[435 164 537 256][0m
+[cube_detector-6] [0m[INFO] [1797073529.767434944] [cube_detector]: detect: toothbrush conf=0.297 bbox=[408 217 476 288][0m
+[cube_detector-6] [0m[INFO] [1797073529.965479027] [cube_detector]: detect: backpack conf=0.914 bbox=[436 164 536 257][0m
+[cube_detector-6] [0m[INFO] [1797073530.178545199] [cube_detector]: detect: backpack conf=0.929 bbox=[436 164 537 257][0m
+[cube_detector-6] [0m[INFO] [1797073530.354886634] [cube_detector]: detect: backpack conf=0.914 bbox=[436 164 537 257][0m
+[cube_detector-6] [0m[INFO] [1797073530.356912398] [cube_detector]: detect: toothbrush conf=0.263 bbox=[412 218 477 288][0m
+[cube_detector-6] [0m[INFO] [1797073530.556713124] [cube_detector]: detect: backpack conf=0.921 bbox=[436 164 537 256][0m
+[cube_detector-6] [0m[INFO] [1797073530.766334251] [cube_detector]: detect: backpack conf=0.936 bbox=[436 164 536 257][0m
+[cube_detector-6] [0m[INFO] [1797073530.768396616] [cube_detector]: detect: toothbrush conf=0.282 bbox=[410 217 475 287][0m
+[cube_detector-6] [0m[INFO] [1797073530.978008753] [cube_detector]: detect: backpack conf=0.921 bbox=[436 164 537 257][0m
+[cube_detector-6] [0m[INFO] [1797073530.980294074] [cube_detector]: detect: toothbrush conf=0.255 bbox=[408 218 476 287][0m
+[cube_detector-6] [0m[INFO] [1797073531.161894074] [cube_detector]: detect: backpack conf=0.921 bbox=[436 164 537 256][0m
+[cube_detector-6] [0m[INFO] [1797073531.365511817] [cube_detector]: detect: backpack conf=0.921 bbox=[436 164 537 257][0m
+[mission_orchestrator-7] [0m[INFO] [1797073531.900872272] [mission_orchestrator]: [arm] set_pose navigation (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073531.902369504] [mission_orchestrator]: [arm] 等待 navigation 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073534.612974578] [mission_orchestrator]: [arm] navigation 到位（最大偏差 7 ticks ≤ 30）[0m
+[mission_orchestrator-7] [0m[INFO] [1797073534.615566903] [mission_orchestrator]: STATE: SEARCH_PICKUP  (redo)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073534.666992185] [mission_orchestrator]: [nav] -> (1.1344885734361996, -0.622967865571909, 2.480392947163799)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073536.490082485] [mission_orchestrator]: STATE: VERIFY_PICKUP  (succeeded)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073537.094488211] [mission_orchestrator]: [arm] set_pose located_item (dur=1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073537.095859838] [mission_orchestrator]: [arm] 等待 located_item 运动完成 (1.5s)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073539.509339462] [mission_orchestrator]: [arm] located_item 到位（最大偏差 13 ticks ≤ 30）[0m
+[cube_detector-6] [0m[INFO] [1797073539.875906229] [cube_detector]: detect: backpack conf=0.902 bbox=[472 262 585 366][0m
+[cube_detector-6] [0m[INFO] [1797073540.057154636] [cube_detector]: detect: backpack conf=0.902 bbox=[471 261 585 367][0m
+[cube_detector-6] [0m[INFO] [1797073540.278520034] [cube_detector]: detect: backpack conf=0.891 bbox=[471 261 586 366][0m
+[cube_detector-6] [0m[INFO] [1797073540.589779329] [cube_detector]: detect: backpack conf=0.902 bbox=[473 262 582 370][0m
+[cube_detector-6] [0m[INFO] [1797073540.923522069] [cube_detector]: detect: backpack conf=0.906 bbox=[471 264 585 368][0m
+[cube_detector-6] [0m[INFO] [1797073541.569758805] [cube_detector]: detect: backpack conf=0.887 bbox=[473 264 583 371][0m
+[mission_orchestrator-7] [0m[INFO] [1797073541.950075062] [mission_orchestrator]: STATE: FAILED  (aborted)[0m
+[mission_orchestrator-7] [0m[INFO] [1797073542.411737744] [mission_orchestrator]: STATE: IDLE[0m
+[mission_orchestrator-7] Traceback (most recent call last):
+[mission_orchestrator-7]   File "/home/iflytek/ros2_upgrade_ws/install/car1_brics_task_upgrade/lib/car1_brics_task_upgrade/mission_orchestrator", line 33, in <module>
+[mission_orchestrator-7]     sys.exit(load_entry_point('car1-brics-task-upgrade', 'console_scripts', 'mission_orchestrator')())
+[mission_orchestrator-7]   File "/home/iflytek/ros2_upgrade_ws/build/car1_brics_task_upgrade/car1_brics_task_upgrade/mission_orchestrator.py", line 564, in main
+[mission_orchestrator-7]     executor.spin()
+[mission_orchestrator-7]   File "/home/iflytek/ros2_venv/lib/python3.10/site-packages/rclpy/executors.py", line 323, in spin
+[mission_orchestrator-7]     self.spin_once()
+[mission_orchestrator-7]   File "/home/iflytek/ros2_venv/lib/python3.10/site-packages/rclpy/executors.py", line 808, in spin_once
+[mission_orchestrator-7]     self._spin_once_impl(timeout_sec)
+[mission_orchestrator-7]   File "/home/iflytek/ros2_venv/lib/python3.10/site-packages/rclpy/executors.py", line 797, in _spin_once_impl
+[mission_orchestrator-7]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[mission_orchestrator-7]   File "/home/iflytek/ros2_venv/lib/python3.10/site-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+[mission_orchestrator-7]     return next(self._cb_iter)
+[mission_orchestrator-7]   File "/home/iflytek/ros2_venv/lib/python3.10/site-packages/rclpy/executors.py", line 653, in _wait_for_ready_callbacks
+[mission_orchestrator-7]     wait_set = _rclpy.WaitSet(
+[mission_orchestrator-7] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[ERROR] [mission_orchestrator-7]: process has died [pid 2173, exit code 1, cmd '/home/iflytek/ros2_upgrade_ws/install/car1_brics_task_upgrade/lib/car1_brics_task_upgrade/mission_orchestrator --ros-args -r __node:=mission_orchestrator --params-file /home/iflytek/ros2_upgrade_ws/install/car1_brics_task_upgrade/share/car1_brics_task_upgrade/config/mission.yaml --params-file /tmp/launch_params_tw_qffdx'].
+[cube_detector-6] [0m[INFO] [1797075415.835159312] [cube_detector]: detect: grape conf=0.722 bbox=[411 270 504 363][0m
+[cube_detector-6] [0m[INFO] [1797075416.041847607] [cube_detector]: detect: grape conf=0.691 bbox=[411 270 504 363][0m
+[tts_node-4] [INFO] [1797075416.269738868] [tts_node]: Speaking: "葡萄属于食品类"
+[ocr_node-5] [ WARN:0] global ./modules/core/src/matrix_expressions.cpp (1333) assign OpenCV/MatExpr: processing of multi-channel arrays might be changed in the future: https://github.com/opencv/opencv/issues/16739
+[ocr_node-5] [0m[INFO] [1797075441.320326493] [ocr_node]: OCR done: 3 lines, 144.8 ms[0m
+[ocr_node-5] [0m[INFO] [1797075441.320577996] [ocr_node]:   [0.71] 日用品仓库[0m
+[ocr_node-5] [0m[INFO] [1797075441.320629852] [ocr_node]:   [0.71] 电子品仓库[0m
+[ocr_node-5] [0m[INFO] [1797075441.320666120] [ocr_node]:   [0.70] 食品仓库[0m
+[ocr_node-5] [0m[INFO] [1797075450.559528214] [ocr_node]: OCR done: 2 lines, 93.1 ms[0m
+[ocr_node-5] [0m[INFO] [1797075450.559690559] [ocr_node]:   [0.71] 电子品仓库[0m
+[ocr_node-5] [0m[INFO] [1797075450.559758042] [ocr_node]:   [0.71] 食品仓库[0m

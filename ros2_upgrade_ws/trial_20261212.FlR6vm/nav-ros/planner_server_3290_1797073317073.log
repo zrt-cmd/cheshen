@@ -1,0 +1,54 @@
+[INFO] [1797073317.485413916] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797073317.616477999] [planner_server]: Creating
+[INFO] [1797073320.032308466] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797073320.043147204] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1797073320.725245556] [planner_server]: Configuring
+[INFO] [1797073320.725444033] [global_costmap.global_costmap]: Configuring
+[INFO] [1797073320.774356511] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1797073320.787561467] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1797073320.800692536] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1797073320.800912232] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797073320.804442594] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1797073320.840299547] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797073320.840421555] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1797073320.847337569] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797073320.943900238] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 190 X 100 at 0.020000 m/pix
+[INFO] [1797073320.945684259] [planner_server]: Created global planner plugin GridBased of type nav2_theta_star_planner/ThetaStarPlanner
+[INFO] [1797073320.954269252] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1797073322.190835129] [planner_server]: Activating
+[INFO] [1797073322.190997820] [global_costmap.global_costmap]: Activating
+[INFO] [1797073322.191051234] [global_costmap.global_costmap]: Checking transform
+[INFO] [1797073322.191378274] [global_costmap.global_costmap]: start
+[INFO] [1797073323.195308008] [planner_server]: Activating plugin GridBased of type nav2_theta_star_planner
+[INFO] [1797073323.202552841] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[ERROR] [1797075378.367377905] [planner_server]: Either of the start or goal pose are an obstacle! 
+[WARN] [1797075378.375665794] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.22, -0.51)
+[WARN] [1797075378.375907846] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1797075378.397020428] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1797075379.194396051] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 1.2645 Hz
+[ERROR] [1797075623.986501982] [planner_server]: Either of the start or goal pose are an obstacle! 
+[WARN] [1797075623.991016937] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.59, -1.30)
+[WARN] [1797075623.991274665] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1797075624.005658297] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[ERROR] [1797075624.198058122] [planner_server]: Either of the start or goal pose are an obstacle! 
+[WARN] [1797075624.200479567] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.59, -1.30)
+[WARN] [1797075624.200612640] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1797075624.239316246] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[ERROR] [1797075625.201480171] [planner_server]: Either of the start or goal pose are an obstacle! 
+[WARN] [1797075625.207701366] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.59, -1.30)
+[WARN] [1797075625.207847540] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1797075625.222975483] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[ERROR] [1797075626.194888407] [planner_server]: Either of the start or goal pose are an obstacle! 
+[WARN] [1797075626.198107896] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.59, -1.30)
+[WARN] [1797075626.198298055] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1797075627.943762188] [planner_server]: Either of the start or goal pose are an obstacle! 
+[WARN] [1797075627.946197889] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.59, -1.30)
+[WARN] [1797075627.946352016] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1797075627.963803137] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1797075628.196484371] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 4.3439 Hz
